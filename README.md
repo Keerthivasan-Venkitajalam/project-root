@@ -1,5 +1,22 @@
+<div align="center">
+
 # Multi-Agent Design System
 
+### Five AI agents that review a design together
+
+**A coordinator routes design tasks to aesthetic, UX-flow, accessibility and persona agents (OpenAI), which share state through Redis and can record their contributions on Solana; a React UI, Docker Compose, Prometheus/Grafana monitoring and CI.**
+
+[![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)](#)
+[![OpenAI](https://img.shields.io/badge/OpenAI-agents-412991?style=for-the-badge&logo=openai&logoColor=white)](#)
+[![Redis](https://img.shields.io/badge/Redis-shared%20memory-DC382D?style=for-the-badge&logo=redis&logoColor=white)](#)
+[![license](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
+[![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-1F6FEB?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik00IDRoMTF2MmgtMTF6TTQgOWgxNnYyaC0xNnpNNCAxNGgxNnYyaC0xNnpNNCAxOWgxMXYyaC0xMXoiLz48L3N2Zz4=&logoColor=white)](https://deepwiki.com/Keerthivasan-Venkitajalam/project-root)
+
+[Features](#features) • [Architecture](#architecture) • [Prerequisites](#prerequisites) • [Environment Setup](#environment-setup) • [Running the System](#running-the-system) • [Running Tests](#running-tests)
+
+</div>
+
+---
 A collaborative design assistance system powered by specialized AI agents communicating through a Model Communication Protocol (MCP) server.
 
 ## Features
@@ -44,8 +61,8 @@ A collaborative design assistance system powered by specialized AI agents commun
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-org/multi-agent-design-system.git
-   cd multi-agent-design-system
+   git clone https://github.com/Keerthivasan-Venkitajalam/project-root.git
+   cd project-root
    ```
 
 2. Create a `.env` file with your OpenAI API key:
