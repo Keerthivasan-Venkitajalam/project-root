@@ -139,6 +139,8 @@ async function photograph(stage: Stage, f: Finding, draw: (p: Pixels) => string)
 export interface Options {
   version: string;
   only?: readonly ReviewerId[];
+  /** Press the buttons that are safe to press, and measure what they open. */
+  interact?: boolean;
   /** Turns pixels into a picture, for one picture of each finding. */
   draw?: (p: Pixels) => string;
   /** Called when something happens, for a page that shows the review as it goes. */
@@ -149,6 +151,7 @@ export interface Options {
 export async function review(stage: Stage, o: Options): Promise<Review> {
   const started = performance.now();
   const board = new Board();
+  board.interact = o.interact ?? false;
   const team = REVIEWERS.filter((r) => !o.only || o.only.includes(r.id));
   const page = await stage.at({}, (p) => p.probe('page'));
   if (!team.some((r) => r.id === 'flow')) board.tell('main', null);

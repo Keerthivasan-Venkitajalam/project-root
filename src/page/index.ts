@@ -4,6 +4,7 @@ import { access } from './access.ts';
 import { find, rectOf, squash, walk, type Win } from './dom.ts';
 import { flow, tabbable } from './flow.ts';
 import { look } from './look.ts';
+import { dialogs, focusAt, focusOn, focusTrigger, menus, messages, openers, shownIn, watch } from './open.ts';
 import { bigger, bring, colourAlone, cutText, focusLooks, motion, mouseOnly, order, pointers, push, reflow, stop, tabstops, targets, texts } from './use.ts';
 
 /** Letter, word, line and paragraph spacing from WCAG 1.4.12. */
@@ -33,6 +34,15 @@ export const PROBES = {
   bigger,
   tabstops,
   bring,
+  openers,
+  dialogs,
+  focusAt,
+  focusOn,
+  menus,
+  shownIn,
+  focusTrigger,
+  watch,
+  messages,
   /** Takes focus away for a picture without it, and gives it back, so that the next key goes where it should. */
   focus: (win: Win, on: boolean) => {
     const w = win as Win & { __critwallWas?: HTMLElement | null };

@@ -17,6 +17,8 @@ export interface Ask {
   /** An address, a path to an HTML file, or HTML itself. */
   page: string;
   only?: ReviewerId[];
+  /** Press the buttons that are safe to press. */
+  interact?: boolean;
   /** Folder for the memory, or null to keep nothing. */
   memory: string | null;
   channel?: string;
@@ -56,7 +58,7 @@ export async function crit(ask: Ask): Promise<Review> {
             return { src: `data:image/jpeg;base64,${jpg.toString('base64')}`, w: width, h };
           })
         : undefined;
-      const r = await review(stage, { version: VERSION, draw, ...(ask.only?.length ? { only: ask.only } : {}) });
+      const r = await review(stage, { version: VERSION, draw, ...(ask.only?.length ? { only: ask.only } : {}), ...(ask.interact ? { interact: true } : {}) });
       if (shot) r.shot = shot;
       if (ask.memory && !('html' in open) && !ask.only?.length) {
         const since = remember(r, ask.memory);

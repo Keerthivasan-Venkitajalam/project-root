@@ -33,9 +33,52 @@ export interface Pair {
   alsoGood?: string[];
   /** Only a real browser can see this one. */
   browser?: boolean;
+  /** Buttons have to be pressed to see it. */
+  interact?: boolean;
 }
 
+/** A button and a dialog, with the script given. What is not said is left undone. */
+const dialog = (script: string, inner = '<button id="x">Close</button>') =>
+  sheet(
+    `<button class="btn" id="o" type="button">Opening hours</button><dialog id="d" aria-label="Opening hours"><p>Tuesdays, six to nine.</p>${inner}</dialog><script>const o=document.getElementById('o'),d=document.getElementById('d'),x=document.getElementById('x');${script}</script>`,
+  );
+const WELL = 'o.onclick=()=>d.showModal();x.onclick=()=>d.close();';
+const MENU = '.sub{display:none;list-style:none}';
+const sub = '<ul class="sub"><li><a href="/juniors">Juniors</a></li><li><a href="/masters">Masters</a></li></ul>';
+const nav2 = (extra: string) =>
+  sheet(`<nav><ul><li class="top"><a href="/crews">Crews</a>${sub}</li></ul></nav>`, { css: `${MENU}.top:hover .sub{display:block}${extra}` });
+const flash = (ms: number) =>
+  sheet(
+    `<button class="btn" type="button" onclick="const n=document.getElementById('n');n.textContent='Your place is held for one hour';setTimeout(()=>n.textContent='',${ms})">Hold a place</button><p id="n" role="status"></p>`,
+  );
+
 export const PAIRS: Record<RuleId, Pair> = {
+  'dialog-focus': {
+    interact: true,
+    bad: sheet(
+      `<button class="btn" id="o" type="button">Opening hours</button><div role="dialog" aria-modal="true" aria-label="Hours" id="d" hidden><button id="x">Close</button></div><script>const o=document.getElementById('o'),d=document.getElementById('d');o.onclick=()=>d.hidden=false;document.addEventListener('keydown',e=>{if(e.key==='Escape')d.hidden=true})</script>`,
+    ),
+    good: dialog(WELL),
+  },
+  'dialog-leak': {
+    interact: true,
+    bad: sheet(
+      `<button class="btn" id="o" type="button">Opening hours</button><div role="dialog" aria-modal="true" aria-label="Hours" id="d" hidden><button id="x">Close</button></div><p><a href="/a">Boats</a></p><script>const o=document.getElementById('o'),d=document.getElementById('d'),x=document.getElementById('x');o.onclick=()=>{d.hidden=false;x.focus()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){d.hidden=true;o.focus()}})</script>`,
+    ),
+    good: dialog(WELL),
+  },
+  'dialog-escape': {
+    interact: true,
+    bad: dialog(`${WELL}d.addEventListener('cancel',e=>e.preventDefault());d.addEventListener('keydown',e=>{if(e.key==='Escape')e.preventDefault()});`),
+    good: dialog(WELL),
+  },
+  'dialog-return': {
+    interact: true,
+    bad: dialog(`${WELL}d.addEventListener('close',()=>{o.hidden=true;setTimeout(()=>o.hidden=false,0)});`),
+    good: dialog(WELL),
+  },
+  'hover-only': { interact: true, bad: nav2(''), good: nav2('.top:focus-within .sub{display:block}') },
+  'message-gone': { interact: true, bad: flash(1500), good: flash(60_000) },
   'type-near': { bad: sheet(`${paras(6)}<p style="font-size:15.5px">Odd one</p>`), good: sheet(`${paras(6)}<p>Odd one</p>`) },
   'type-count': {
     bad: sheet([13, 14.5, 16, 18, 20, 22, 26, 30, 34, 38].map((s) => `<p style="font-size:${s}px">Size</p>`).join('')),

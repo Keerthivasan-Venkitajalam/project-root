@@ -34,7 +34,7 @@ export function build(memory = join(tmpdir(), 'critwall')): McpServer {
     { name: 'critwall', version: VERSION },
     {
       instructions:
-        'Four reviewers look at one web page in a real browser. Every finding has an element, a measurement and a limit. After changing the page, review it again: the answer says what is fixed, new and still there. It opens the page and presses Tab. It never clicks, types or sends a form.',
+        'Four reviewers look at one web page in a real browser. Every finding has an element, a measurement and a limit. After changing the page, review it again: the answer says what is fixed, new and still there. It opens the page and presses Tab. It never types or sends a form, and presses buttons only when asked with interact.',
     },
   );
   let last: Review | null = null;
@@ -48,6 +48,7 @@ export function build(memory = join(tmpdir(), 'critwall')): McpServer {
       inputSchema: {
         page: z.string().min(1).describe('An http or https address, the path of an HTML file, or HTML itself'),
         only: z.array(z.enum(TEAM)).optional().describe('Ask only these reviewers. Leave out to ask all four, which is what lets them check each other'),
+        interact: z.boolean().optional().describe('Also press safe buttons and hover menus, to check dialogs, menus and messages'),
       },
       outputSchema: {
         page: z.string(),
@@ -74,9 +75,9 @@ export function build(memory = join(tmpdir(), 'critwall')): McpServer {
       },
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     },
-    async ({ page, only }) => {
+    async ({ page, only, interact }) => {
       try {
-        const r = await crit({ page, memory, ...(only?.length ? { only: [...only] } : {}) });
+        const r = await crit({ page, memory, ...(only?.length ? { only: [...only] } : {}), ...(interact ? { interact } : {}) });
         last = r;
         return {
           content: [{ type: 'text', text: text(r) }],

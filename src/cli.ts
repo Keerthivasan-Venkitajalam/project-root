@@ -22,11 +22,12 @@ Four reviewers look at one web page in the browser you have, check each other, a
   --fail-on <weight>   exit with 1 at: stops (default), slows, look, never
   --memory <folder>    where to keep what the last review said (default .critwall)
   --no-memory          do not compare with the last review, and keep nothing
+  --interact           also press safe buttons and hover menus, to check dialogs, menus and messages
   --browser <name>     chrome, msedge or chromium (default: the first one found)
   --words <model>      let a model rephrase the findings, for example llama3.2 in Ollama
   --endpoint <url>     an OpenAI-compatible address (default http://localhost:11434/v1)
 
-It opens the page once. It never clicks, types, or sends a form.`;
+It never types or sends a form. Without --interact it never presses a button either.`;
 
 const TEAM = ['aesthetic', 'flow', 'accessibility', 'persona'];
 
@@ -76,6 +77,7 @@ export async function main(
       memory: o['no-memory'] ? null : o.memory,
       shot: Boolean(o.html),
       ...(only ? { only: only as ReviewerId[] } : {}),
+      ...(o.interact ? { interact: true } : {}),
       ...(o.browser ? { channel: o.browser } : {}),
     });
     if (o.words) {
@@ -121,6 +123,7 @@ function read(args: string[]) {
       memory: { type: 'string', default: '.critwall' },
       'no-memory': { type: 'boolean', default: false },
       browser: { type: 'string' },
+      interact: { type: 'boolean', default: false },
       words: { type: 'string' },
       endpoint: { type: 'string', default: 'http://localhost:11434/v1' },
       help: { type: 'boolean', short: 'h', default: false },

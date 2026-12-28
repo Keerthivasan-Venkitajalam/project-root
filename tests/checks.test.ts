@@ -10,10 +10,10 @@ import { PAIRS } from './fixtures.ts';
 
 afterAll(quit);
 
-async function look(html: string): Promise<Review> {
+async function look(html: string, interact = false): Promise<Review> {
   const stage = await openStage(await browser(), { html });
   try {
-    return await review(stage, { version: 'test' });
+    return await review(stage, { version: 'test', interact });
   } finally {
     await stage.close();
   }
@@ -26,7 +26,7 @@ describe.concurrent('every check, on a planted flaw and on its clean twin', () =
     const pair = PAIRS[id];
     it(id, async ({ expect }) => {
       for (const html of [pair.bad, ...(pair.alsoBad ?? [])]) {
-        const r = await look(html);
+        const r = await look(html, pair.interact);
         expect(broke(r)).toEqual([]);
         expect(rules(r), html.slice(html.indexOf('<body'))).toContain(id);
         const f = r.findings.find((x) => x.rule === id)!;
@@ -37,7 +37,7 @@ describe.concurrent('every check, on a planted flaw and on its clean twin', () =
         expect(f.places[0]!.selector.length).toBeGreaterThan(0);
       }
       for (const html of [pair.good, ...(pair.alsoGood ?? [])]) {
-        const r = await look(html);
+        const r = await look(html, pair.interact);
         expect(broke(r)).toEqual([]);
         expect(rules(r), html.slice(html.indexOf('<body'))).not.toContain(id);
       }

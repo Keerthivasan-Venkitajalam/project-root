@@ -15,6 +15,8 @@ export interface Shared {
 
 export class Board {
   readonly pins: Pin[] = [];
+  /** Whether buttons may be pressed to see what they open. */
+  interact = false;
   readonly unjudged: Unjudged[] = [];
   readonly looked: Record<ReviewerId, string[]> = { aesthetic: [], flow: [], accessibility: [], persona: [] };
   #facts = new Map<string, { promise: Promise<unknown>; tell: (v: unknown) => void }>();

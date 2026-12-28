@@ -25,6 +25,9 @@ export interface Held {
   probe<K extends ProbeName>(name: K, ...args: Rest<Probes[K]>): Promise<ReturnType<Probes[K]>>;
   /** A real key press. */
   press?(key: string): Promise<void>;
+  /** Rests the real mouse on an element, or takes it out of the way. */
+  hover?(selector: string | null): Promise<void>;
+  wait?(ms: number): Promise<void>;
   /** What the page tried since the last time this was asked: open a window, or leave. All of it was stopped. */
   tried?(): Promise<string[]>;
   /** Pixels of a part of the window. */
@@ -42,6 +45,8 @@ export interface Stage {
   /** One reviewer at a time: sets the page up, lets the work run, and puts everything back. */
   at<T>(state: State, work: (page: Held) => Promise<T>): Promise<T>;
   close(): Promise<void>;
+  /** The same page, opened afresh. */
+  again?(): Promise<Stage>;
 }
 
 export const DESK = { width: 1280, height: 800 };

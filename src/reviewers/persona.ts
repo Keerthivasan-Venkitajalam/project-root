@@ -6,6 +6,7 @@ import { needs, readClose, readContrast, type Reading, unreadable } from '../con
 import type { Stop, TextFact } from '../page/use.ts';
 import { type Held, PHONE, type Pixels, type Stage, ZOOMED } from '../stage/types.ts';
 import type { Raw } from '../types.ts';
+import { open } from './open.ts';
 import { type Answer, lowContrast, once, type Reviewer } from './shared.ts';
 
 const MOST = 200;
@@ -244,6 +245,14 @@ export const persona: Reviewer = {
       );
       board.note('persona', `the pixels behind ${dim.all} pieces of text`);
     }
+
+    if (board.interact && stage.again) await open(stage, board);
+    else
+      board.leave(
+        'persona',
+        'What buttons and menus open: dialogs, mouse menus, messages',
+        stage.how === 'browser' ? 'Nothing is pressed unless you ask. Run it with --interact.' : 'A web page cannot press keys for you.',
+      );
 
     const walk = await walked(stage);
     if (!walk) {

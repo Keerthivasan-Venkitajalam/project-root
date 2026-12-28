@@ -1,5 +1,5 @@
 // The page in a real browser: the Edge or Chrome that is already on the computer.
-// It is opened once, read, and closed. Nothing is clicked, nothing is typed, no form is sent.
+// It is opened, read, and closed. Nothing is typed and no form is sent. Buttons are pressed only when asked for.
 
 import { type Browser, type CDPSession, chromium, type Page } from 'playwright-core';
 import { readPng } from '../png.ts';
@@ -32,7 +32,7 @@ export async function launch(channel?: string): Promise<Browser> {
 /** Longer pages are measured up to here, and the review says so. */
 export const TALLEST = 12_000;
 
-export async function openStage(browser: Browser, open: Open): Promise<Stage & { page: Page }> {
+export async function openStage(browser: Browser, open: Open, sealed = false): Promise<Stage & { page: Page }> {
   const context = await browser.newContext({
     viewport: DESK,
     bypassCSP: true,
@@ -41,6 +41,8 @@ export async function openStage(browser: Browser, open: Open): Promise<Stage & {
     reducedMotion: 'no-preference',
     colorScheme: 'light',
   });
+  // A copy whose buttons get pressed has no live connection either: a WebSocket opens and reaches nobody.
+  if (sealed) await context.routeWebSocket(/.*/, () => undefined);
   const page = await context.newPage();
   page.on('dialog', (d) => void d.dismiss().catch(() => undefined));
   const tried: string[] = [];
@@ -73,9 +75,13 @@ export async function openStage(browser: Browser, open: Open): Promise<Stage & {
     if (page.url().startsWith('chrome-error:')) throw new Error('The page sent the browser to an address that does not answer');
     if (status >= 400) throw new Error(`${page.url()} answered ${status}, so there is no page to review`);
     // From here on the page stays where it is, and nothing leaves it.
-    await page.route('**/*', (route) => {
+    await context.route('**/*', (route) => {
       const q = route.request();
-      const leaves = q.isNavigationRequest() && q.frame() === page.mainFrame();
+      // A new window's first request has no frame to ask about yet. It is closed anyway.
+      let leaves = false;
+      try {
+        leaves = q.isNavigationRequest() && q.frame() === page.mainFrame();
+      } catch {}
       return leaves || q.method() !== 'GET' ? route.abort('aborted') : route.continue();
     });
     await page.evaluate(await pageScript());
@@ -104,6 +110,15 @@ export async function openStage(browser: Browser, open: Open): Promise<Stage & {
     probe: (name, ...args) =>
       page.evaluate(([n, a]) => (globalThis as unknown as { __critwall: (n: unknown, a: unknown) => never }).__critwall(n, a), [name, args] as const),
     press: (key) => page.keyboard.press(key),
+    hover: async (selector) => {
+      if (selector === null) return void (await page.mouse.move(0, 0));
+      await page
+        .locator(selector.replaceAll(' >> ', ' '))
+        .first()
+        .hover({ timeout: 2000 })
+        .catch(() => undefined);
+    },
+    wait: (ms) => page.waitForTimeout(ms),
     tried: async () => {
       // A form is sent a moment after the script that asks for it. Asked on the same line, the answer comes after the notice.
       await cdp.send('Runtime.evaluate', { expression: 'new Promise((r) => setTimeout(() => setTimeout(r, 0), 0))', awaitPromise: true });
@@ -177,5 +192,6 @@ export async function openStage(browser: Browser, open: Open): Promise<Stage & {
         }
       }),
     close: () => context.close(),
+    again: () => openStage(browser, open, true),
   };
 }

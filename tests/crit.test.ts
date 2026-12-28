@@ -228,7 +228,7 @@ describe('the command line', () => {
     expect((await run(file, '--no-memory', '--fail-on', 'slows', '--only', 'accessibility', '--json')).code).toBe(1);
   });
   it('explains itself', async () => {
-    expect((await run('--help')).out).toContain('never clicks');
+    expect((await run('--help')).out).toContain('--interact');
     expect(await run()).toMatchObject({ code: 2 });
     expect(await run('--version')).toMatchObject({ code: 0, out: 'dev' });
     expect((await run('checks')).out.split('\n').length).toBeGreaterThan(50);
