@@ -25,8 +25,7 @@
     "critwall": "dist/cli.mjs"
   },
   "files": [
-    "dist/cli.mjs",
-    "dist/mcp.mjs",
+    "dist",
     "README.md",
     "LICENSE"
   ],
@@ -37,7 +36,7 @@
     "build": "node scripts/build.mjs",
     "build:site": "node scripts/build-site.mjs",
     "prepack": "npm run build",
-    "crit": "tsx src/cli.ts",
+    "crit": "tsx src/main.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "lint": "biome ci .",

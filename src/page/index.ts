@@ -1,0 +1,70 @@
+// The one door into the page. The browser stage puts this file in the page; the website calls it on a frame.
+
+import { access } from './access.ts';
+import { squash, walk, type Win } from './dom.ts';
+import { flow, tabbable } from './flow.ts';
+import { look } from './look.ts';
+import { bigger, colourAlone, cutText, focusLooks, motion, mouseOnly, onTop, order, pointers, push, reflow, stop, tabstops, targets, texts } from './use.ts';
+
+/** Letter, word, line and paragraph spacing from WCAG 1.4.12. */
+const SPACING = '*{letter-spacing:.12em!important;word-spacing:.16em!important;line-height:1.5!important}p{margin-bottom:2em!important}';
+const NO_WORDS = '*,*::before,*::after,*::placeholder{-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;caret-color:transparent!important;transition:none!important}';
+const SHEETS = { spacing: SPACING, 'no-words': NO_WORDS } as const;
+
+export const PROBES = {
+  look,
+  flow,
+  access,
+  texts,
+  targets,
+  reflow,
+  cutText,
+  colourAlone,
+  motion,
+  mouseOnly,
+  order,
+  stop,
+  focusLooks,
+  pointers,
+  push,
+  bigger,
+  tabstops,
+  onTop,
+  blur: (win: Win) => {
+    (win.document.activeElement as HTMLElement | null)?.blur?.();
+  },
+  /** The next Tab starts from the top of the page, as it does for someone who has just arrived. */
+  start: (win: Win) => {
+    const s = win.document.createElement('span');
+    s.tabIndex = -1;
+    win.document.body.prepend(s);
+    s.focus({ preventScroll: true });
+    s.remove();
+  },
+  /** Puts a stylesheet on the page for one measurement, or takes it off again. */
+  sheet: (win: Win, which: keyof typeof SHEETS, on: boolean) => {
+    const id = `critwall-${which}`;
+    win.document.getElementById(id)?.remove();
+    if (!on) return;
+    const s = win.document.createElement('style');
+    s.id = id;
+    s.textContent = SHEETS[which];
+    win.document.documentElement.append(s);
+  },
+  page: (win: Win) => {
+    const root = win.document.documentElement;
+    const all = walk(win.document);
+    return {
+      title: squash(win.document.title),
+      url: win.location.href,
+      width: root.clientWidth,
+      height: Math.max(root.scrollHeight, win.document.body?.scrollHeight ?? 0),
+      words: squash(win.document.body?.innerText).length,
+      elements: all.length,
+      controls: all.filter((e) => tabbable(win, e)).length,
+      frames: win.document.querySelectorAll('iframe').length,
+    };
+  },
+};
+export type Probes = typeof PROBES;
+export type ProbeName = keyof Probes;
