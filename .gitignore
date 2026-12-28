@@ -4,8 +4,8 @@ coverage/
 .env
 .env.*
 *.tgz
-.critroom/
-site/dist/
+.critwall/
 bench/pages/
 sbom.cdx.json
 *.log
+dist-site/

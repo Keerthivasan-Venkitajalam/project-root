@@ -125,7 +125,7 @@ const WHERE: Partial<Record<RuleId, State>> = {
 };
 
 async function photograph(stage: Stage, f: Finding, draw: (p: Pixels) => string): Promise<void> {
-  if (f.places[0]!.rect.w < 1 || ['html', 'head', 'meta'].includes(f.places[0]!.selector.split(/[ >]/)[0]!)) return;
+  if (['html', 'head', 'meta'].includes(f.places[0]!.selector.split(/[ >]/)[0]!)) return;
   await stage.at(WHERE[f.rule as RuleId] ?? {}, async (p) => {
     const at = p.view ? await p.probe('bring', f.places[0]!.selector) : null;
     if (!at || !p.view) return;
@@ -157,7 +157,7 @@ export async function review(stage: Stage, o: Options): Promise<Review> {
       try {
         await r.review(stage, board);
       } catch (e) {
-        board.leave(r.id, `Everything after an error in the ${r.name} review`, String((e as Error).message).split('\n')[0]!);
+        board.leave(r.id, `Everything after an error in the ${r.name} review`, String((e as Error).message).split('\n')[0]!, true);
         board.tell('main', null);
       }
       o.on?.({ kind: 'done', by: r.id, pins: board.pins });
@@ -171,6 +171,17 @@ export async function review(stage: Stage, o: Options): Promise<Review> {
     if (kept) findings.push(kept);
     if (against) objected.push(against);
   }
+  // Some faults were measured in a small window. The marks go on the page at its full width.
+  const places = [...findings, ...objected].flatMap((f) => f.places);
+  const rects = await stage.at({}, (p) =>
+    p.probe(
+      'where',
+      places.map((x) => x.selector),
+    ),
+  );
+  places.forEach((x, i) => {
+    x.rect = rects[i] ?? { x: 0, y: 0, w: 0, h: 0 };
+  });
   if (o.draw) for (const f of [...rank(findings), ...objected].slice(0, PICTURES)) await photograph(stage, f, o.draw).catch(() => undefined);
   if (page.height > 12_000 && stage.how === 'browser')
     board.leave('accessibility', `Pixels below ${12_000} px`, `The page is ${page.height} px tall. Checks that read the page itself covered all of it.`);

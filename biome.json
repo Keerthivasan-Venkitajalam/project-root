@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!**/node_modules", "!**/dist", "!**/coverage", "!**/*.json", "!site/fonts", "!bench/pages"]
+    "includes": ["**", "!**/node_modules", "!**/dist", "!**/coverage", "!**/*.json", "!site/fonts", "!site/examples", "!dist-site", "!bench/pages"]
   },
   "formatter": {
     "enabled": true,
@@ -47,6 +47,14 @@
     }
   },
   "overrides": [
+    {
+      "includes": ["site/index.html"],
+      "linter": { "rules": { "a11y": { "noNoninteractiveTabindex": "off", "useSemanticElements": "off" } } }
+    },
+    {
+      "includes": ["**/*.css", "site/wall.ts"],
+      "linter": { "rules": { "style": { "noDescendingSpecificity": "off" }, "suspicious": { "noFocusedTests": "off" } } }
+    },
     {
       "includes": ["tests/**", "scripts/**"],
       "linter": {

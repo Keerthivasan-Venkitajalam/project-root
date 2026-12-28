@@ -215,6 +215,9 @@ export const PAIRS: Record<RuleId, Pair> = {
       sheet('<main><h1>Bring</h1>* Hat <br>* Water <br>* Towel</main>'),
     ],
     good: sheet('<ul><li>Bring a hat</li><li>Bring water</li><li>Bring a towel</li></ul>'),
+    alsoGood: [
+      sheet('<svg viewBox="0 0 90 90" role="img" aria-label="Three hats"><text y="20">1. Hat</text><text y="40">2. Hat</text><text y="60">3. Hat</text></svg>'),
+    ],
   },
   'role-unknown': { bad: sheet('<div role="buttn" tabindex="0">Join</div>'), good: sheet('<div role="button" tabindex="0">Join</div>') },
   'role-state': {

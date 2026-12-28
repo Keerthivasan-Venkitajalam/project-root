@@ -1,7 +1,7 @@
 // The one door into the page. The browser stage puts this file in the page; the website calls it on a frame.
 
 import { access } from './access.ts';
-import { squash, walk, type Win } from './dom.ts';
+import { find, rectOf, squash, walk, type Win } from './dom.ts';
 import { flow, tabbable } from './flow.ts';
 import { look } from './look.ts';
 import { bigger, bring, colourAlone, cutText, focusLooks, motion, mouseOnly, order, pointers, push, reflow, stop, tabstops, targets, texts } from './use.ts';
@@ -72,6 +72,12 @@ export const PROBES = {
     s.textContent = SHEETS[which];
     win.document.documentElement.append(s);
   },
+  /** Where these are in the page as it stands now. */
+  where: (win: Win, selectors: readonly string[]) =>
+    selectors.map((x) => {
+      const el = find(win, x);
+      return el?.getClientRects().length ? rectOf(win, el) : null;
+    }),
   page: (win: Win) => {
     const root = win.document.documentElement;
     const all = walk(win.document);

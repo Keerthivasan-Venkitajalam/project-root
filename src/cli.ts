@@ -85,7 +85,7 @@ export async function main(
         err(`No words from ${o.words}: ${(e as Error).message}. The findings below are as measured.`);
       }
     }
-    if (o.html) writeFileSync(o.html, htmlReport(r));
+    if (o.html) writeFileSync(o.html, await htmlReport(r));
     const slim = JSON.stringify(
       { ...r, shot: undefined, findings: r.findings.map(({ picture: _, ...f }) => f), objected: r.objected.map(({ picture: _, ...f }) => f) },
       null,
@@ -97,6 +97,9 @@ export async function main(
       out(text(r, process.stdout.isTTY && !process.env.NO_COLOR ? colours : plain));
       if (o.html) out(`Report: ${o.html}`);
     }
+    const broke = r.unjudged.filter((u) => u.broke);
+    for (const u of broke) err(`The review is not complete. ${u.what}: ${u.why}`);
+    if (broke.length) return 2;
     const order: Weight[] = ['stops', 'slows', 'look'];
     const bar = order.indexOf(o['fail-on'] as Weight);
     return r.findings.some((f) => order.indexOf(f.weight) <= bar) ? 1 : 0;

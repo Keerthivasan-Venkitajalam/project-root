@@ -69,6 +69,8 @@ export interface Unjudged {
   by: ReviewerId;
   what: string;
   why: string;
+  /** The reviewer broke down. The review is not complete. */
+  broke?: true;
 }
 
 export interface Review {

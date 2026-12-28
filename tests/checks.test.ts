@@ -19,7 +19,7 @@ async function look(html: string): Promise<Review> {
   }
 }
 const rules = (r: Review) => r.findings.map((f) => f.rule);
-const broke = (r: Review) => r.unjudged.filter((u) => u.what.startsWith('Everything after an error')).map((u) => `${u.by}: ${u.why}`);
+const broke = (r: Review) => r.unjudged.filter((u) => u.broke).map((u) => `${u.by}: ${u.why}`);
 
 describe.concurrent('every check, on a planted flaw and on its clean twin', () => {
   for (const id of RULE_IDS) {

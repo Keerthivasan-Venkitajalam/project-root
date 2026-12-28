@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Checkout</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#14101f;color:#f4f0ff;font:16px/1.5 Georgia,serif}
+.bar{display:flex;justify-content:space-between;padding:20px 64px;border-bottom:1px solid #3a3350}
+.bar b{font-size:20px}.bar a{color:#c9b8ff}
+.two{display:grid;grid-template-columns:1fr 380px;gap:48px;padding:48px 64px}
+h1{font-size:44px;line-height:1.1;margin:0 0 24px}h2{font-size:22px;margin:32px 0 12px}
+.row{margin:0 0 16px}.row label{display:block;font-size:15px;margin-bottom:4px}
+.row input{width:100%;font:inherit;padding:12px;background:#221b34;color:#f4f0ff;border:1px solid #3d3557;border-radius:3px}
+.pay label{display:block;padding:8px 0}
+.go{font:700 17px Georgia,serif;background:#ffd23f;color:#14101f;border:0;border-radius:3px;padding:16px 24px;width:100%}
+.sum{background:#221b34;padding:24px;border-radius:3px}
+.sum p{display:flex;justify-content:space-between;margin:0 0 12px}
+.sum small{display:block;color:#6f6590;font-size:13px}
+.late{height:44px;overflow:hidden;background:#ff5d73;color:#fff;padding:10px 24px;margin:0 0 24px;width:460px}
+.x{color:#c9b8ff;font-size:14px;background:none;border:0;padding:0}
+@media(max-width:700px){.two{grid-template-columns:1fr;padding:24px 20px}.bar{padding:20px}.late{width:auto}}
+</style>
+</head>
+<body>
+<header class="bar"><b>Night Owl Records Live</b><a href="/shows">All shows</a></header>
+<main class="two"><form action="/pay"><h1>Two tickets, nearly yours</h1>
+<p class="late">We keep these seats for you for 9 minutes and 40 seconds.</p>
+<h2>Who is coming</h2>
+<div class="row"><label for="n">Full name</label><input id="n" name="n"></div>
+<div class="row"><label for="e">Email</label><input id="e" name="e"></div>
+<div class="row"><label for="p">Phone</label><input id="p" name="p"></div>
+<h2>How do you want to pay</h2>
+<div class="pay"><label><input type="radio" name="pay"> Card</label><label><input type="radio" name="pay"> Bank transfer</label><label><input type="radio" name="pay"> At the door</label></div>
+<p><button class="go">Pay 64 euros</button></p></form>
+<aside class="sum"><h2>Your order</h2><p><span>Lydia Marsh Trio, 14 March</span><span>58.00</span></p><p><span>Booking fee</span><span>6.00</span></p><p><b>Total</b><b>64.00</b></p><small>Tickets can be returned until two days before the show.</small><p><button class="x" aria-label="Delete">Remove a ticket</button></p></aside></main>
+</body>
+</html>

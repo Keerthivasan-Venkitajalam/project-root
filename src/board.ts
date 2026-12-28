@@ -23,8 +23,8 @@ export class Board {
     for (const raw of raws) this.pins.push({ by, raw });
   }
   /** Says plainly what could not be judged, and why. */
-  leave(by: ReviewerId, what: string, why: string): void {
-    this.unjudged.push({ by, what, why });
+  leave(by: ReviewerId, what: string, why: string, broke = false): void {
+    this.unjudged.push({ by, what, why, ...(broke ? { broke } : {}) });
   }
   note(by: ReviewerId, what: string): void {
     this.looked[by].push(what);

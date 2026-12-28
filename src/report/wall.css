@@ -1,0 +1,406 @@
+/* The wall: homasote board, tracing paper, drafting letters, one red pencil. Shared by the report and the website. */
+:root {
+  color-scheme: light dark;
+  --wall: #d9dddb;
+  --wall-2: #cdd2d0;
+  --sheet: #fff;
+  --ink: #15181a;
+  --soft: #454c4e;
+  --line: #15181a;
+  --hair: #a9b0ae;
+  --trace: #f5dc62;
+  --trace-ink: #15181a;
+  --red: #c02414;
+  --red-pen: #d62b18;
+  --blue-pen: #0c62b8;
+  --black-pen: #15181a;
+  --green-pen: #0b7440;
+  --link: #0b4f96;
+  --draft: "Routed Gothic Wide", "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --text: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --code: "Atkinson Hyperlegible Mono Variable", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --wall: #202426;
+    --wall-2: #2a2f31;
+    --sheet: #16191b;
+    --ink: #eef1ef;
+    --soft: #b4bcba;
+    --line: #dfe4e2;
+    --hair: #525a5b;
+    --trace: #e8c844;
+    --red: #ff8b78;
+    --link: #8fc2ff;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font: 400 17px / 1.5 var(--text);
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--draft);
+  font-weight: 400;
+  text-wrap: balance;
+}
+a {
+  color: var(--link);
+  text-underline-offset: 0.18em;
+}
+code,
+pre {
+  font-family: var(--code);
+  font-size: 14px;
+}
+button,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* The switches: the strip of each tracing sheet that sticks out over the page. */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 0 24px;
+}
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 0;
+  background: var(--trace);
+  color: var(--trace-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.25s;
+}
+.tab b {
+  margin-left: auto;
+  font-family: var(--draft);
+  font-weight: 400;
+}
+.tab .pen {
+  flex: none;
+  width: 44px;
+  height: 28px;
+}
+.tab[aria-pressed="false"] {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+.tab[aria-pressed="false"] .pen {
+  opacity: 0.35;
+}
+.tab:focus-visible {
+  outline-offset: -5px;
+  outline-color: currentColor;
+}
+
+/* The pinned page and the four sheets over it. */
+.pinned {
+  position: relative;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.35),
+    0 18px 34px -18px rgb(0 0 0 / 0.55);
+}
+.pinned > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.trace {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--trace) 2%, transparent);
+  transform-origin: 50% 0;
+  transition:
+    transform 0.45s cubic-bezier(0.3, 0.1, 0.2, 1),
+    opacity 0.3s;
+}
+.trace.off {
+  transform: translateY(-14%) rotate(-1.5deg);
+  opacity: 0;
+}
+.trace svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.mark,
+.pen {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mark {
+  stroke-width: calc(3px / var(--k, 1));
+  filter: drop-shadow(0 0 calc(1.5px / var(--k, 1)) #fff) drop-shadow(0 0 calc(1px / var(--k, 1)) #fff);
+  transition: opacity 0.2s;
+}
+.mark.look {
+  stroke-width: calc(2px / var(--k, 1));
+}
+.pen {
+  stroke-width: 2.5;
+}
+.trace-aesthetic .mark,
+.pen-aesthetic {
+  stroke: var(--blue-pen);
+}
+.trace-flow .mark,
+.pen-flow {
+  stroke: #15181a;
+}
+.trace-accessibility .mark,
+.pen-accessibility {
+  stroke: var(--red-pen);
+}
+.trace-persona .mark,
+.pen-persona {
+  stroke: var(--green-pen);
+}
+.mark .dash,
+.pen .dash {
+  stroke-dasharray: calc(9px / var(--k, 1)) calc(7px / var(--k, 1));
+}
+.tag > g {
+  transform: scale(calc(var(--tag, 0.8) / var(--k, 1)));
+}
+.tag {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.tag circle {
+  fill: #15181a;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.tag text {
+  fill: #fff;
+  stroke: none;
+  font: 17px var(--draft);
+  text-anchor: middle;
+}
+.stops .tag circle {
+  fill: var(--red-pen);
+}
+.picking .mark:not(.on) {
+  opacity: 0.12;
+}
+
+/* The one list: the schedule on a drawing. */
+.w {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.w.half circle,
+.w.open circle {
+  fill: none;
+}
+.w.half path {
+  stroke: none;
+}
+.tally,
+.list,
+.said,
+.aside ul,
+.since ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 16px;
+}
+.tally li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.since {
+  padding: 16px;
+  background: var(--trace);
+  color: var(--trace-ink);
+}
+.since summary {
+  cursor: pointer;
+}
+.since li {
+  margin-top: 4px;
+}
+.list {
+  border-top: 2px solid var(--line);
+}
+.finding,
+.none {
+  border-bottom: 1px solid var(--hair);
+}
+.none {
+  padding: 16px;
+}
+.finding.on {
+  box-shadow: inset 8px 0 0 var(--trace);
+}
+.finding summary {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  gap: 8px;
+  align-items: start;
+  padding: 12px 16px;
+  cursor: pointer;
+  list-style: none;
+}
+.finding summary::-webkit-details-marker {
+  display: none;
+}
+.finding summary:hover .what {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.finding summary:focus-visible,
+.aside summary:focus-visible {
+  outline-offset: -4px;
+}
+.num {
+  font-family: var(--draft);
+}
+.what small {
+  display: block;
+  font-size: 14px;
+  color: var(--soft);
+}
+.weight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 25px;
+  font-size: 14px;
+  color: var(--soft);
+}
+.stops .weight,
+.stops .num {
+  color: var(--red);
+}
+.proof {
+  padding: 0 16px 16px 56px;
+}
+.proof img {
+  display: block;
+  max-width: 100%;
+  max-height: 180px;
+  margin-bottom: 12px;
+  border: 1px solid var(--hair);
+  background: #fff;
+}
+.proof p {
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+.proof code {
+  color: var(--soft);
+}
+.proof dl {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 4px 8px;
+  margin: 0 0 12px;
+}
+.proof dt {
+  color: var(--soft);
+}
+.proof dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.said {
+  padding-left: 12px;
+  border-left: 2px solid var(--hair);
+}
+.said i {
+  font-style: normal;
+  font-weight: 700;
+}
+.objects i {
+  color: var(--red);
+}
+.aside {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--hair);
+}
+.aside summary {
+  cursor: pointer;
+}
+.aside li {
+  margin-top: 12px;
+}
+
+@media (max-width: 760px) {
+  .pinned {
+    --tag: 0.55;
+  }
+  .tabs {
+    grid-template-columns: 1fr 1fr;
+    padding: 0;
+  }
+  .tab {
+    padding: 8px 12px;
+  }
+  .tab .pen {
+    display: none;
+  }
+  .finding summary {
+    grid-template-columns: 24px 1fr;
+  }
+  .weight {
+    grid-column: 2;
+  }
+  .proof {
+    padding-left: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab,
+  .trace,
+  .mark {
+    transition: none;
+  }
+}
+@media print {
+  body {
+    background: #fff;
+  }
+}

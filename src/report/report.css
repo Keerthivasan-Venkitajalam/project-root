@@ -1,0 +1,92 @@
+.drawing {
+  max-width: 1720px;
+  margin: 0 auto;
+  padding: 24px;
+}
+/* The title block, as in the corner of a drawing. */
+.block {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  margin-bottom: 32px;
+  border: 2px solid var(--line);
+  background: var(--sheet);
+}
+.block > * {
+  padding: 12px 16px;
+  border-left: 1px solid var(--line);
+}
+.block > :first-child {
+  border-left: 0;
+}
+.block h1 {
+  font-size: 28px;
+  line-height: 1.2;
+}
+.block p {
+  margin: 0;
+}
+.block .label {
+  display: block;
+  font-size: 14px;
+  color: var(--soft);
+}
+.block a {
+  overflow-wrap: anywhere;
+}
+.room {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(380px, 2fr);
+  gap: 32px;
+  align-items: start;
+}
+.wall {
+  position: sticky;
+  top: 16px;
+}
+.view {
+  max-height: calc(100vh - 96px);
+  overflow: auto;
+}
+.agreed {
+  background: var(--sheet);
+  border: 2px solid var(--line);
+}
+.words {
+  margin: 0;
+  padding: 16px;
+  border-bottom: 1px solid var(--hair);
+}
+@media (max-width: 1000px) {
+  .room {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wall {
+    position: static;
+  }
+  .view {
+    max-height: 60vh;
+  }
+  .block {
+    grid-template-columns: 1fr 1fr;
+  }
+  .block > :first-child {
+    grid-column: 1 / -1;
+  }
+  .block > :nth-child(n + 2) {
+    border-top: 1px solid var(--line);
+  }
+  .block > :nth-child(2) {
+    border-left: 0;
+  }
+}
+@media (max-width: 760px) {
+  .drawing {
+    padding: 16px;
+  }
+}
+@media print {
+  .view {
+    max-height: none;
+    overflow: visible;
+  }
+}

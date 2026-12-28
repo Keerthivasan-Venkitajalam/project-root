@@ -46,6 +46,7 @@ function images(win: Win, all: Element[]): Raw[] {
       // A control with only this picture in it is one fault, told once, as a control with no name.
       if (control) continue;
       const src = squash(el.getAttribute('src') ?? el.getAttribute('data'))
+        .replace(/^data:.*/, '')
         .split(/[?#]/)[0]!
         .split('/')
         .pop()!;
@@ -387,7 +388,7 @@ function structure(win: Win, all: Element[]): Raw[] {
     }
     if (!['li', 'pre', 'code', 'textarea', 'option', 'button', 'a'].includes(t) && seen(win, el) && ownText(el)) {
       const mark = /^\s*([•·‣▪●○*–—-]|\(?\d{1,2}[.)])\s+\S/;
-      const lines = (el as HTMLElement).innerText.split('\n').filter((l) => l.trim());
+      const lines = ((el as HTMLElement).innerText ?? '').split('\n').filter((l) => l.trim());
       const peers = Array.from(up(el)?.children ?? []).filter((p) => tag(p) === t && mark.test((p as HTMLElement).innerText ?? ''));
       const n = Math.max(lines.filter((l) => mark.test(l)).length, peers[0] === el ? peers.length : 0);
       if (n >= 3)
