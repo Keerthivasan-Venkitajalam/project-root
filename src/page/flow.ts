@@ -103,12 +103,23 @@ function links(win: Win, all: Element[]): Raw[] {
     if (!seen(win, el) && !within(el, (e) => e.id !== '' && css(win, e).position === 'absolute')) continue;
     const href = el.getAttribute('href')!.trim();
     const words = name(win, el);
-    const dead = (measured: string, fix: string) => out.push(raw(win, 'link-dead', el, { measured, limit: 'an address that exists', fix }));
+    const dead = (measured: string, fix: string, group = 'missing') =>
+      out.push(raw(win, 'link-dead', el, { measured, limit: 'an address that exists', fix, group }));
     if (role(el) === 'link') {
       if (href === '' || href === '#') {
-        if (!/\btop\b/i.test(words)) dead(`href="${href}"`, `Give “${cut(words, 40)}” an address, or make it a <button> if it does something on this page.`);
+        if (!/\btop\b/i.test(words))
+          dead(`href="${href}"`, `Give “${cut(words, 40)}” an address, or make it a <button> if it does something on this page.`, 'empty');
       } else if (/^javascript:\s*(void\(?0?\)?|;|\/\/)?;?$/i.test(href)) {
-        dead(`href="${cut(href, 40)}"`, 'Make it a <button>.');
+        dead(`href="${cut(href, 40)}"`, 'Make it a <button>.', 'empty');
+      } else if (/^javascript:/i.test(href)) {
+        out.push(
+          raw(win, 'link-script', el, {
+            measured: `href="${cut(href, 40)}"`,
+            limit: 'an address, which can be opened in a new tab or copied',
+            fix: 'Make it a <button> and attach the script to it.',
+            group: 'page',
+          }),
+        );
       } else if (href.startsWith('#') && href !== '#top') {
         let id = href.slice(1);
         try {
@@ -121,14 +132,16 @@ function links(win: Win, all: Element[]): Raw[] {
       }
     }
     if (!words || silent(win, el)) continue;
-    if (VAGUE.test(words) || /^(https?:\/\/|www\.)\S+$/i.test(words)) {
-      const address = !VAGUE.test(words);
+    const bare = !/[\p{L}\p{N}]/u.test(words);
+    if (bare || VAGUE.test(words) || /^(https?:\/\/|www\.)\S+$/i.test(words)) {
+      const address = !bare && !VAGUE.test(words);
       out.push(
         raw(win, 'link-vague', el, {
           measured: `the link reads “${cut(words, 60)}”`,
           limit: 'words that name the destination',
           fix: address ? 'Write the name of the page instead of its address.' : 'Say what is behind the link, for example “Read the 2026 report”.',
           group: words.toLowerCase(),
+          weight: bare ? 'slows' : 'look',
         }),
       );
     }
@@ -222,7 +235,8 @@ function fields(win: Win, all: Element[]): Raw[] {
       role(el) === 'searchbox' ||
       within(el, (e) => e.getAttribute('role') === 'search' || tag(e) === 'search') !== null ||
       /^(q|s|query|search)$/i.test(el.getAttribute('name') ?? '');
-    if (!visible && !search && !['checkbox', 'radio'].includes(type)) {
+    // A list with a name shows its first choice, which says what it is for.
+    if (!visible && !search && !['checkbox', 'radio'].includes(type) && !(t === 'select' && spoken)) {
       out.push(
         raw(win, 'field-label', el, {
           measured: hint

@@ -81,6 +81,7 @@ export const PAIRS: Record<RuleId, Pair> = {
     good: sheet('<p><a href="#prices">Prices</a></p><h2 id="prices">Prices</h2>'),
     alsoGood: [sheet('<p><a href="#">Back to top</a></p>')],
   },
+  'link-script': { bad: sheet('<p><a href="javascript:show()">Show prices</a></p>'), good: sheet('<p><button class="btn">Show prices</button></p>') },
   'same-words': {
     bad: sheet('<p>Boats <a href="/boats">Read more</a></p><p>Oars <a href="/oars">Read more</a></p>'),
     good: sheet('<p>Boats <a href="/boats">Read more about boats</a></p><p>Oars <a href="/oars">Read more about oars</a></p>'),
@@ -96,6 +97,7 @@ export const PAIRS: Record<RuleId, Pair> = {
   'field-label': {
     bad: sheet('<form><input name="boat" placeholder="Name of your boat"><button class="btn">Send</button></form>'),
     good: sheet('<form><label for="b">Name of your boat</label><input id="b" name="boat"><button class="btn">Send</button></form>'),
+    alsoGood: [sheet('<form><select aria-label="Boat"><option>Choose a boat</option><option>Skiff</option></select><button class="btn">Go</button></form>')],
   },
   'input-type': {
     bad: sheet('<form><label for="e">Email</label><input id="e" autocomplete="email"><button class="btn">Send</button></form>'),
@@ -172,8 +174,10 @@ export const PAIRS: Record<RuleId, Pair> = {
   'label-in-name': {
     bad: sheet('<button class="btn" aria-label="Submit form">Join today</button>'),
     good: sheet('<button class="btn" aria-label="Join today, step 1 of 2">Join today</button>'),
+    alsoGood: [sheet('<button class="btn" aria-label="Skip to content, shortcut Alt + 0">Skip to content (Alt+0)</button>')],
   },
   'heading-none': { bad: sheet(`<main><p>${LONG}</p></main>`), good: sheet(`<main><h1>Join</h1><p>${LONG}</p></main>`) },
+  'heading-first': { bad: sheet('<main><h2>Prices</h2><p>From 10 a month.</p></main>'), good: sheet('<main><h1>Prices</h1><p>From 10 a month.</p></main>') },
   'heading-skip': { bad: sheet('<h4>Prices</h4><p>From 10 a month.</p>'), good: sheet('<h2>Prices</h2><p>From 10 a month.</p>') },
   'heading-empty': { bad: sheet('<h2></h2><p>From 10 a month.</p>', { css: 'h2{min-height:20px}' }), good: sheet('<h2>Prices</h2><p>From 10 a month.</p>') },
   'heading-fake': {
@@ -204,7 +208,12 @@ export const PAIRS: Record<RuleId, Pair> = {
   },
   'list-shape': {
     bad: sheet('<p>- Bring a hat<br>- Bring water<br>- Bring a towel</p>'),
-    alsoBad: [sheet('<div><li>Hat</li><li>Water</li></div>'), sheet('<ul><div>Hat</div><li>Water</li></ul>')],
+    alsoBad: [
+      sheet('<div><li>Hat</li><li>Water</li></div>'),
+      sheet('<ul><div>Hat</div><li>Water</li></ul>'),
+      sheet('<dt>Skiff</dt><dd>A small boat</dd>'),
+      sheet('<main><h1>Bring</h1>* Hat <br>* Water <br>* Towel</main>'),
+    ],
     good: sheet('<ul><li>Bring a hat</li><li>Bring water</li><li>Bring a towel</li></ul>'),
   },
   'role-unknown': { bad: sheet('<div role="buttn" tabindex="0">Join</div>'), good: sheet('<div role="button" tabindex="0">Join</div>') },
@@ -226,6 +235,7 @@ export const PAIRS: Record<RuleId, Pair> = {
   },
   'group-name': {
     bad: sheet('<p>Can you swim?</p><label><input type="radio" name="s"> Yes</label><label><input type="radio" name="s"> No</label>'),
+    alsoBad: [sheet('<fieldset><label for="b">Boat</label><input id="b"></fieldset>')],
     good: sheet(
       '<fieldset><legend>Can you swim?</legend><label><input type="radio" name="s"> Yes</label><label><input type="radio" name="s"> No</label></fieldset>',
     ),
@@ -252,6 +262,11 @@ export const PAIRS: Record<RuleId, Pair> = {
 
   'keyboard-trap': {
     browser: true,
+    alsoBad: [
+      sheet(
+        '<button class="btn">One</button> <button class="btn" onkeydown="if(event.key===\'Tab\')event.preventDefault()">Two</button> <button class="btn">Three</button>',
+      ),
+    ],
     bad: sheet(
       '<button class="btn">One</button><textarea aria-label="Notes" onkeydown="if(event.key===\'Tab\')event.preventDefault()"></textarea><button class="btn">Two</button>',
     ),
@@ -269,6 +284,16 @@ export const PAIRS: Record<RuleId, Pair> = {
     ],
     good: sheet('<div style="display:flex;gap:12px"><a href="/a" class="btn">First</a><a href="/b" class="btn quiet">Second</a></div>'),
   },
+  'focus-acts': {
+    browser: true,
+    bad: sheet('<a href="/map" class="btn" onkeydown="window.open(\'about:blank\')">Map</a> <a href="/a">Boats</a>'),
+    alsoBad: [
+      sheet(
+        '<form action="https://example.org/send"><label for="b">Boat</label><input id="b" onfocus="this.form.submit()"><button class="btn">Send</button></form>',
+      ),
+    ],
+    good: sheet('<a href="/map" class="btn" onclick="window.open(\'about:blank\')">Map</a> <a href="/a">Boats</a>'),
+  },
   'focus-covered': {
     browser: true,
     bad: sheet(
@@ -281,6 +306,7 @@ export const PAIRS: Record<RuleId, Pair> = {
   },
   'sideways-scroll': {
     bad: sheet('<div style="width:600px;background:#eee">Opening hours</div>'),
+    alsoBad: [sheet(`<div style="overflow:auto"><p style="width:900px">${P}</p></div>`)],
     good: sheet('<div style="max-width:600px;background:#eee">Opening hours</div>'),
     alsoGood: [sheet('<table style="width:600px"><tr><th>Day</th></tr><tr><td>Tuesday</td></tr></table>')],
   },
@@ -304,6 +330,7 @@ export const PAIRS: Record<RuleId, Pair> = {
   },
   'link-colour-only': {
     bad: sheet(`<p>${P} <a href="/hats" style="text-decoration:none;color:#0a5c36">Bring a hat</a> when the sun is out.</p>`),
+    alsoBad: [sheet(`<p>${P} <a href="/hats" style="text-decoration:none;color:inherit">Bring a hat</a> when the sun is out.</p>`)],
     good: sheet(`<p>${P} <a href="/hats">Bring a hat</a> when the sun is out.</p>`),
     alsoGood: [sheet(`<p style="color:#000">${P} <a href="/hats" style="text-decoration:none;color:#2f7bff">Bring a hat</a> when the sun is out.</p>`)],
   },

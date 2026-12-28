@@ -27,15 +27,29 @@ export function changed(a: Pixels, b: Pixels): number {
   return n;
 }
 
-async function press(p: Required<Pick<Held, 'press' | 'view'>> & Held): Promise<Walk> {
+async function press(p: Required<Pick<Held, 'press' | 'view' | 'tried'>> & Held): Promise<Walk> {
   const out: Walk = { stops: [], raws: [], whole: false };
   const due = await p.probe('tabstops');
   await p.probe('start');
+  await p.tried();
+  let before: Stop | null = null;
   let same = 0;
   let empty = 0;
   for (let i = 0; i < MOST; i++) {
     await p.press('Tab');
     const s = await p.probe('stop');
+    const did = await p.tried();
+    const cause = before ?? s;
+    if (did.length && cause)
+      out.raws.push({
+        rule: 'focus-acts',
+        place: cause.place,
+        measured: `Tab ${before && s ? `from “${before.place.text.slice(0, 30)}” to “${s.place.text.slice(0, 30)}”` : 'here'} ${[...new Set(did)].join(' and ')}`,
+        limit: 'nothing, until the person asks',
+        fix: 'Act on click or Enter, not on focus or keydown.',
+        group: 'page',
+      });
+    before = s;
     if (!s) {
       if (out.stops.length || ++empty > 2) {
         out.whole = true;
@@ -100,8 +114,10 @@ async function press(p: Required<Pick<Held, 'press' | 'view'>> & Held): Promise<
     ) {
       const box = { x: s.box.x - 10, y: s.box.y - 10, w: Math.min(s.box.w, 900) + 20, h: Math.min(s.box.h, 500) + 20 };
       const on = await p.view(box);
-      await p.probe('blur');
+      await p.probe('focus', false);
       const n = changed(on, await p.view(box));
+      await p.probe('focus', true);
+      await p.tried();
       if (n < 12)
         out.raws.push({
           rule: 'focus-unseen',
@@ -116,7 +132,8 @@ async function press(p: Required<Pick<Held, 'press' | 'view'>> & Held): Promise<
   return out;
 }
 
-const walked = (stage: Stage) => once(stage, 'walk', () => stage.at({}, async (p) => (p.press && p.view ? press(p as Parameters<typeof press>[0]) : null)));
+const walked = (stage: Stage) =>
+  once(stage, 'walk', () => stage.at({}, async (p) => (p.press && p.view && p.tried ? press(p as Parameters<typeof press>[0]) : null)));
 
 interface Low {
   text: TextFact;

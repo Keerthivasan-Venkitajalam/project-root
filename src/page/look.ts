@@ -188,7 +188,7 @@ function prose(win: Win, runs: TextRun[]): Raw[] {
     const left = el.getBoundingClientRect().left;
     const full = lines - 1 + Math.min(1, Math.max(0.05, (last - left) / Math.max(1, widest - left)));
     const each = Math.round(text.length / full);
-    if (lines >= 3 && text.length > 160 && each > 80 && !Array.from(el.children).some((c) => css(win, c).display === 'block'))
+    if (lines >= 2 && text.length > 160 && each > 80 && !Array.from(el.children).some((c) => css(win, c).display === 'block'))
       out.push(
         raw(win, 'line-long', el, {
           measured: `about ${each} characters on a line`,
@@ -199,7 +199,7 @@ function prose(win: Win, runs: TextRun[]): Raw[] {
       );
     const size = px(s.fontSize);
     const lead = s.lineHeight === 'normal' ? null : px(s.lineHeight) / size;
-    if (lines >= 3 && text.length > 160 && lead !== null && lead < 1.295 && size < 24)
+    if (lines >= 2 && text.length > 160 && lead !== null && lead < 1.295 && size < 24)
       out.push(
         raw(win, 'lines-tight', el, {
           measured: `line height ${round(lead, 2)}`,
@@ -214,7 +214,7 @@ function prose(win: Win, runs: TextRun[]): Raw[] {
     const letters = text.replace(/[^\p{L}]/gu, '');
     if (letters.length > 60 && (s.textTransform === 'uppercase' || (letters === letters.toUpperCase() && letters !== letters.toLowerCase())))
       slow('all capitals', 'Write it in ordinary case. Capitals take away the shape of the words.');
-    if (lines >= 3 && s.fontStyle === 'italic') slow('all italic', 'Set the block upright and keep italics for a few words.');
+    if (lines >= 2 && text.length > 160 && s.fontStyle === 'italic') slow('all italic', 'Set the block upright and keep italics for a few words.');
   }
   return out;
 }

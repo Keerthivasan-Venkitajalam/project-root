@@ -25,6 +25,8 @@ export interface Held {
   probe<K extends ProbeName>(name: K, ...args: Rest<Probes[K]>): Promise<ReturnType<Probes[K]>>;
   /** A real key press. */
   press?(key: string): Promise<void>;
+  /** What the page tried since the last time this was asked: open a window, or leave. All of it was stopped. */
+  tried?(): Promise<string[]>;
   /** Pixels of a part of the window. */
   view?(box: Rect): Promise<Pixels>;
   /** Pixels of the whole page, from the top. */

@@ -30,7 +30,8 @@ export const aesthetic: Reviewer = {
       const same = again.raws.find((r) => r.rule === 'actions-compete' && r.place.selector === f.places[0]!.selector);
       return same ? { verdict: 'confirms', how: 'weighed them again at phone width', measured: same.measured } : null;
     },
-    async 'sideways-scroll'(stage) {
+    async 'sideways-scroll'(stage, f) {
+      if (f.measured.startsWith('lines')) return null;
       const at = await once(stage, 'reflow at 360', () => stage.at({ width: 360, height: 640 }, (p) => p.probe('reflow')));
       return at.page > at.window + 1 ? { verdict: 'confirms', how: 'tried a 360 px phone as well', measured: `${at.page} px wide in ${at.window} px` } : null;
     },

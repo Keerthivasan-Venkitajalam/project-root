@@ -64,9 +64,10 @@ function images(win: Win, all: Element[]): Raw[] {
     }
     if (alt === null || alt === '') continue;
     const file = /^[\w\-. ]+\.(png|jpe?g|gif|svg|webp|avif|bmp)$/i.test(alt.trim());
-    const empty = /^(an? )?(image|photo|photograph|picture|graphic|icon|logo|img|pic|spacer|banner|untitled|button|alt|alt text|placeholder|image ?\d+)$/i.test(
-      alt.trim(),
-    );
+    const empty =
+      /^(an? )?(image|photo|photograph|picture|graphic|icon|logo|img|pic|click|click here|spacer|banner|untitled|button|alt|alt text|placeholder|image ?\d+)$/i.test(
+        alt.trim(),
+      );
     if (file || empty) {
       out.push(
         raw(win, 'alt-words', el, {
@@ -184,8 +185,17 @@ function controls(win: Win, all: Element[]): Raw[] {
         );
       } else if (!field && el.hasAttribute('aria-label')) {
         const words = squash((el as HTMLElement).innerText).toLowerCase();
-        const plain = (s: string) => s.replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-        if (words.length > 2 && /\p{L}{2}/u.test(words) && !plain(said.toLowerCase()).includes(plain(words)))
+        // Words in brackets are an aside: WCAG 2.5.3 does not ask for them. The rest has to be there, in order.
+        const plain = (s: string) =>
+          s
+            .replace(/\([^)]*\)/g, ' ')
+            .replace(/[^\p{L}\p{N}]+/gu, ' ')
+            .trim()
+            .split(' ');
+        const name2 = plain(said.toLowerCase());
+        let at = 0;
+        for (const w of name2) if (w === plain(words)[at]) at++;
+        if (words.length > 2 && /\p{L}{2}/u.test(words) && at < plain(words).length)
           out.push(
             raw(win, 'label-in-name', el, {
               measured: `shows “${cut(words, 40)}”, is called “${cut(said, 40)}”`,
@@ -209,10 +219,12 @@ function groups(win: Win, all: Element[]): Raw[] {
     if (tag(el) === 'input' && (t === 'radio' || t === 'checkbox') && n && !silent(win, el)) sets.set(`${t} ${n}`, [...(sets.get(`${t} ${n}`) ?? []), el]);
   }
   const out: Raw[] = [];
+  const told = new Set<Element | null>();
   for (const [key, l] of sets) {
     if (l.length < 2) continue;
     const box = within(l[0]!, (e) => ['fieldset'].includes(tag(e)) || ['group', 'radiogroup'].includes(e.getAttribute('role') ?? ''));
     if (box && l.every((e) => box.contains(e)) && name(win, box)) continue;
+    told.add(box);
     out.push(
       raw(win, 'group-name', l[0]!, {
         measured: `${l.length} ${key.split(' ')[0] === 'radio' ? 'radio buttons' : 'checkboxes'} named “${cut(key.split(' ').slice(1).join(' '), 30)}”, ${box ? 'in a group with no name' : 'in no group'}`,
@@ -221,6 +233,15 @@ function groups(win: Win, all: Element[]): Raw[] {
       }),
     );
   }
+  for (const el of all)
+    if (tag(el) === 'fieldset' && !name(win, el) && !silent(win, el) && !told.has(el))
+      out.push(
+        raw(win, 'group-name', el, {
+          measured: '<fieldset> with no words in a <legend>',
+          limit: 'a group that is read with its question',
+          fix: 'Put the question in <legend>, or drop the fieldset.',
+        }),
+      );
   return out;
 }
 
@@ -254,6 +275,15 @@ function structure(win: Win, all: Element[]): Raw[] {
       );
     before = level;
   }
+  if (heads.length && !heads.some((h) => (Number(h.getAttribute('aria-level')) || Number(tag(h)[1])) === 1))
+    out.push(
+      raw(win, 'heading-first', heads[0]!, {
+        measured: `${heads.length} ${heads.length === 1 ? 'heading' : 'headings'}, none of level 1`,
+        limit: 'one <h1> that says what the page is',
+        fix: 'Make the title of the page the <h1>.',
+        group: 'page',
+      }),
+    );
   const mains = all.filter((e) => role(e) === 'main' && !silent(win, e));
   if (!mains.length && words > 400)
     out.push(
@@ -267,6 +297,15 @@ function structure(win: Win, all: Element[]): Raw[] {
 
   for (const el of all) {
     const t = tag(el);
+    if ((t === 'dt' || t === 'dd') && !within(el, (e) => tag(e) === 'dl') && seen(win, el))
+      out.push(
+        raw(win, 'list-shape', el, {
+          measured: `<${t}> outside <dl>`,
+          limit: '<dt> and <dd> inside <dl>',
+          fix: 'Put the terms and their descriptions in a <dl>.',
+          group: 'dl',
+        }),
+      );
     if (['p', 'div', 'span', 'strong', 'b', 'font'].includes(t) && seen(win, el)) {
       const text = squash((el as HTMLElement).innerText);
       const block = within(el, (e) => !css(win, e).display.startsWith('inline'))!;
@@ -346,7 +385,7 @@ function structure(win: Win, all: Element[]): Raw[] {
           raw(win, 'list-shape', odd, { measured: `<${tag(odd)}> straight inside <${t}>`, limit: 'only <li>', fix: `Put it inside an <li>.`, group: 'child' }),
         );
     }
-    if (['p', 'div', 'td', 'span'].includes(t) && seen(win, el) && ownText(el)) {
+    if (!['li', 'pre', 'code', 'textarea', 'option', 'button', 'a'].includes(t) && seen(win, el) && ownText(el)) {
       const mark = /^\s*([•·‣▪●○*–—-]|\(?\d{1,2}[.)])\s+\S/;
       const lines = (el as HTMLElement).innerText.split('\n').filter((l) => l.trim());
       const peers = Array.from(up(el)?.children ?? []).filter((p) => tag(p) === t && mark.test((p as HTMLElement).innerText ?? ''));

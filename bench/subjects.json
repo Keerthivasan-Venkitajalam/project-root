@@ -24,5 +24,6 @@
     "identical-links-same-purpose": ["link-same-words"], "target-size": ["target-size"], "tabindex": ["tabindex", "focus-order"], "focus-order-semantics": ["focusable-nonsense"], "scrollable-region-focusable": ["keyboard-reach"],
     "duplicate-id": ["duplicate-id"], "duplicate-id-active": ["duplicate-id", "label-target"], "duplicate-id-aria": ["duplicate-id", "label-target"], "frame-title": ["frame-title"], "frame-title-unique": ["frame-title-words"],
     "hidden-content": ["hidden-text"], "avoid-inline-spacing": ["inline-style"], "label-content-name-mismatch": ["label-in-name"], "meta-refresh": ["timing"], "region": ["landmarks"], "landmark-one-main": ["landmarks"], "bypass": ["landmarks", "heading-missing"]
-  }
+  },
+  "critwall-tuned": {"heading-first": ["heading-missing"], "link-script": ["link-address"], "focus-acts": ["trap", "context-change"]}
 }

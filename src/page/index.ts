@@ -33,8 +33,14 @@ export const PROBES = {
   bigger,
   tabstops,
   bring,
-  blur: (win: Win) => {
-    (win.document.activeElement as HTMLElement | null)?.blur?.();
+  /** Takes focus away for a picture without it, and gives it back, so that the next key goes where it should. */
+  focus: (win: Win, on: boolean) => {
+    const w = win as Win & { __critwallWas?: HTMLElement | null };
+    if (on) w.__critwallWas?.focus({ preventScroll: true });
+    else {
+      w.__critwallWas = win.document.activeElement as HTMLElement | null;
+      w.__critwallWas?.blur?.();
+    }
   },
   /** The next Tab starts from the top of the page, as it does for someone who has just arrived. */
   start: (win: Win) => {
@@ -43,6 +49,18 @@ export const PROBES = {
     win.document.body.prepend(s);
     s.focus({ preventScroll: true });
     s.remove();
+  },
+  /** Counts the windows a script asks for, in place of opening them. Returns how many since the last call. */
+  windows: (win: Win): number => {
+    const w = win as Win & { __critwallOpened?: number };
+    const n = w.__critwallOpened ?? 0;
+    if (w.__critwallOpened === undefined)
+      win.open = () => {
+        w.__critwallOpened = (w.__critwallOpened ?? 0) + 1;
+        return null;
+      };
+    w.__critwallOpened = 0;
+    return n;
   },
   /** Puts a stylesheet on the page for one measurement, or takes it off again. */
   sheet: (win: Win, which: keyof typeof SHEETS, on: boolean) => {

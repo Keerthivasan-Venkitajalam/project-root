@@ -1,0 +1,5652 @@
+{
+ "label": "tuned",
+ "engine": "6e9ce306c33d637436ba0eb6609c4adf56006f51",
+ "engineChangedSince": true,
+ "axe": "4.14.1",
+ "browser": "159.0.4402.78",
+ "rows": [
+  {
+   "category": "Content",
+   "name": "Content identified by location",
+   "page": "tests/content-content-identified-by-location.html",
+   "subjects": [
+    "location-words"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Content",
+   "name": "Plain language is not used",
+   "page": "tests/content-plain-language-is-not-used.html",
+   "subjects": [
+    "plain-language"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "line-long",
+     "weight": "look",
+     "at": "body > main",
+     "says": "about 193 characters on a line",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Content",
+   "name": "Content is not in correct reading order in source code",
+   "page": "tests/content-content-is-not-in-correct-reading-order-in-source-code.html",
+   "subjects": [
+    "reading-order",
+    "focus-order"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "heading-skip",
+     "weight": "look",
+     "at": "div > h4",
+     "says": "level 4 straight after level 1",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "heading-order",
+     "weight": "moderate",
+     "at": "h4",
+     "says": "Heading order invalid",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Content",
+   "name": "Content is not organised into well-defined groups or chunks, using headings, lists, and other visual mechanisms",
+   "page": "example-pages/unorganised_content.html",
+   "subjects": [
+    "heading-missing",
+    "list"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "line-long",
+     "weight": "look",
+     "at": "body > p:nth-of-type(2)",
+     "says": "about 197 characters on a line",
+     "places": 9,
+     "here": true
+    },
+    {
+     "rule": "main-missing",
+     "weight": "look",
+     "at": "html > body",
+     "says": "no <main>",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 11,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Content",
+   "name": "First instance of abbreviation not expanded",
+   "page": "tests/content-first-instance-of-abbreviation-not-expanded.html",
+   "subjects": [
+    "abbreviation"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Page Layout",
+   "name": "Wide page forces users to scroll horizontally",
+   "page": "tests/page-layout-wide-page-forces-users-to-scroll-horizontally.html",
+   "subjects": [
+    "sideways-scroll"
+   ],
+   "found": {
+    "critwall": [
+     "sideways-scroll"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "sideways-scroll",
+     "weight": "slows",
+     "at": "div > p:nth-of-type(1)",
+     "says": "lines 1600 px long in a box 304 px wide that scrolls sideways",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "scrollable-region-focusable",
+     "weight": "serious",
+     "at": "div",
+     "says": "Element should have focusable content   Element should be focusable",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axeAsks": [
+    "color-contrast"
+   ]
+  },
+  {
+   "category": "Colour and Contrast",
+   "name": "Colour alone is used to convey content",
+   "page": "tests/colour-and-contrast-colour-alone-is-used-to-convey-content.html",
+   "subjects": [
+    "colour-alone"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Colour and Contrast",
+   "name": "Small text does not have a contrast ratio of at least 4.5:1 so does not meet AA",
+   "page": "tests/colour-and-contrast-small-text-does-not-have-a-contrast-ratio-of-at-least-45-1-so-does-not-meet-aa.html",
+   "subjects": [
+    "contrast"
+   ],
+   "found": {
+    "critwall": [
+     "contrast"
+    ],
+    "axe": [
+     "color-contrast"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "contrast",
+     "weight": "slows",
+     "at": "main > p",
+     "says": "4.37:1, #757980 on #ffffff, 12 px",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "color-contrast",
+     "weight": "serious",
+     "at": "p",
+     "says": "Element has insufficient color contrast of 4.37 (foreground color: #757980, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Colour and Contrast",
+   "name": "Large text does not have a contrast ratio of at least 3:1 so does not meet AA",
+   "page": "tests/colour-and-contrast-large-text-does-not-have-a-contrast-ratio-of-at-least-31-so-does-not-meet-aa.html",
+   "subjects": [
+    "contrast"
+   ],
+   "found": {
+    "critwall": [
+     "contrast"
+    ],
+    "axe": [
+     "color-contrast"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "contrast",
+     "weight": "slows",
+     "at": "main > p",
+     "says": "3.4:1, #878c8c on #ffffff, 20 px",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "color-contrast",
+     "weight": "serious",
+     "at": "p",
+     "says": "Element has insufficient color contrast of 3.4 (foreground color: #878c8c, background color: #ffffff, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Colour and Contrast",
+   "name": "Small text does not have a contrast ratio of at least 7:1 so does not meet AAA",
+   "page": "tests/colour-and-contrast-small-text-does-not-have-a-contrast-ratio-of-at-least-71-so-does-not-meet-aaa.html",
+   "subjects": [
+    "contrast",
+    "contrast-aaa"
+   ],
+   "found": {
+    "critwall": [
+     "contrast"
+    ],
+    "axe": [
+     "color-contrast"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "contrast",
+     "weight": "stops",
+     "at": "main > p",
+     "says": "2.86:1, #9499a1 on #ffffff, 12 px",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "color-contrast",
+     "weight": "serious",
+     "at": "p",
+     "says": "Element has insufficient color contrast of 2.86 (foreground color: #9499a1, background color: #ffffff, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Colour and Contrast",
+   "name": "Large text does not have a contrast ratio of at least 4.5:1 so does not meet AAA",
+   "page": "tests/colour-and-contrast-large-text-does-not-have-a-contrast-ratio-of-at-least-45-1-so-does-not-meet-aaa.html",
+   "subjects": [
+    "contrast",
+    "contrast-aaa"
+   ],
+   "found": {
+    "critwall": [
+     "contrast"
+    ],
+    "axe": [
+     "color-contrast"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "contrast",
+     "weight": "slows",
+     "at": "main > p",
+     "says": "3.4:1, #878c8c on #ffffff, 20 px",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "color-contrast",
+     "weight": "serious",
+     "at": "p",
+     "says": "Element has insufficient color contrast of 3.4 (foreground color: #878c8c, background color: #ffffff, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Colour and Contrast",
+   "name": "Focus not visible",
+   "page": "tests/colour-and-contrast-focus-not-visible.html",
+   "subjects": [
+    "focus-visible"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "link-dead",
+     "weight": "slows",
+     "at": "main > a",
+     "says": "href=\"#\"",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Typography",
+   "name": "Inadequate line height used",
+   "page": "tests/typography-inadequate-line-height-used.html",
+   "subjects": [
+    "line-height"
+   ],
+   "found": {
+    "critwall": [
+     "lines-tight"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "line-long",
+     "weight": "look",
+     "at": "main > p",
+     "says": "about 199 characters on a line",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "lines-tight",
+     "weight": "look",
+     "at": "main > p",
+     "says": "line height 0.9",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Typography",
+   "name": "All caps text found",
+   "page": "tests/typography-all-caps-text-found.html",
+   "subjects": [
+    "capitals"
+   ],
+   "found": {
+    "critwall": [
+     "text-slow"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "line-long",
+     "weight": "look",
+     "at": "main > p",
+     "says": "about 137 characters on a line",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "text-slow",
+     "weight": "look",
+     "at": "main > p",
+     "says": "all capitals, 492 characters",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Typography",
+   "name": "Blink element found",
+   "page": "tests/typography-blink-element-found.html",
+   "subjects": [
+    "moving",
+    "deprecated"
+   ],
+   "found": {
+    "critwall": [
+     "motion"
+    ],
+    "axe": [
+     "blink"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "motion",
+     "weight": "slows",
+     "at": "main > blink",
+     "says": "<blink>",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "line-long",
+     "weight": "look",
+     "at": "body > main",
+     "says": "about 205 characters on a line",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "blink",
+     "weight": "serious",
+     "at": "blink",
+     "says": "Element is visible",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Typography",
+   "name": "Italics used on long sections of text",
+   "page": "tests/typography-italics-used-on-long-sections-of-text.html",
+   "subjects": [
+    "italics"
+   ],
+   "found": {
+    "critwall": [
+     "text-slow"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "line-long",
+     "weight": "look",
+     "at": "main > p",
+     "says": "about 202 characters on a line",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "text-slow",
+     "weight": "look",
+     "at": "main > p",
+     "says": "all italic, 330 characters",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Typography",
+   "name": "Marquee element found",
+   "page": "tests/typography-marquee-element-found.html",
+   "subjects": [
+    "moving",
+    "deprecated"
+   ],
+   "found": {
+    "critwall": [
+     "motion"
+    ],
+    "axe": [
+     "marquee"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "motion",
+     "weight": "slows",
+     "at": "main > marquee",
+     "says": "<marquee>",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "marquee",
+     "weight": "serious",
+     "at": "marquee",
+     "says": "Element is visible",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Typography",
+   "name": "Long lines of text",
+   "page": "tests/typography-long-lines-of-text.html",
+   "subjects": [
+    "line-length"
+   ],
+   "found": {
+    "critwall": [
+     "line-long"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "line-long",
+     "weight": "look",
+     "at": "main > p",
+     "says": "about 199 characters on a line",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Typography",
+   "name": "Very small text found",
+   "page": "tests/typography-very-small-text-found.html",
+   "subjects": [
+    "small-text"
+   ],
+   "found": {
+    "critwall": [
+     "text-tiny"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "text-tiny",
+     "weight": "look",
+     "at": "main > p",
+     "says": "8 px",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Typography",
+   "name": "Justified text found",
+   "page": "tests/typography-justified-text-found.html",
+   "subjects": [
+    "justified"
+   ],
+   "found": {
+    "critwall": [
+     "text-slow"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "line-long",
+     "weight": "look",
+     "at": "main > p",
+     "says": "about 199 characters on a line",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "text-slow",
+     "weight": "look",
+     "at": "main > p",
+     "says": "justified, 303 characters",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Language of content",
+   "name": "Text language changed without required change in direction",
+   "page": "tests/language-of-content-text-language-changed-without-required-change-in-direction.html",
+   "subjects": [
+    "direction"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Language of content",
+   "name": "html element has an empty lang attribute",
+   "page": "example-pages/empty.html",
+   "subjects": [
+    "language-page"
+   ],
+   "found": {
+    "critwall": [
+     "lang-missing"
+    ],
+    "axe": [
+     "html-has-lang"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "heading-empty",
+     "weight": "slows",
+     "at": "body > h1",
+     "says": "a heading with nothing in it",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "lang-missing",
+     "weight": "slows",
+     "at": "html",
+     "says": "no lang on <html>",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "title-missing",
+     "weight": "slows",
+     "at": "html",
+     "says": "no title",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "document-title",
+     "weight": "serious",
+     "at": "html",
+     "says": "Document does not have a non-empty <title> element",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "empty-heading",
+     "weight": "minor",
+     "at": "h1",
+     "says": "Element does not have text that is visible to screen readers   aria-label attribute does not exist or is empty   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty   Element has no title attribute",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "html-has-lang",
+     "weight": "serious",
+     "at": "html",
+     "says": "The <html> element does not have a lang attribute",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": ".h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 12,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Language of content",
+   "name": "lang attribute not used to identify change of language",
+   "page": "tests/language-of-content-lang-attribute-not-used-to-identify-change-of-language.html",
+   "subjects": [
+    "language-part"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Language of content",
+   "name": "Text language is in the wrong direction",
+   "page": "tests/language-of-content-text-language-is-in-the-wrong-direction.html",
+   "subjects": [
+    "direction"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Language of content",
+   "name": "html element has an invalid value in the lang attribute",
+   "page": "example-pages/invalid.html",
+   "subjects": [
+    "language-page"
+   ],
+   "found": {
+    "critwall": [
+     "lang-missing"
+    ],
+    "axe": [
+     "html-lang-valid"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "lang-missing",
+     "weight": "slows",
+     "at": "html",
+     "says": "lang=\"foobar\", which is no language",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "html-lang-valid",
+     "weight": "serious",
+     "at": "html",
+     "says": "Value of lang attribute not included in the list of valid languages",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 4,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Language of content",
+   "name": "lang attribute used to identify change of language, but with invalid value",
+   "page": "tests/language-of-content-lang-attribute-used-to-identify-change-of-language-but-with-invalid-value.html",
+   "subjects": [
+    "language-part"
+   ],
+   "found": {
+    "critwall": [
+     "lang-part"
+    ],
+    "axe": [
+     "valid-lang"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "lang-part",
+     "weight": "slows",
+     "at": "p > span",
+     "says": "lang=\"frrr\", which is no language",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "valid-lang",
+     "weight": "serious",
+     "at": "span",
+     "says": "Value of lang attribute not included in the list of valid languages",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Language of content",
+   "name": "html element is missing a lang attribute",
+   "page": "example-pages/missing.html",
+   "subjects": [
+    "language-page"
+   ],
+   "found": {
+    "critwall": [
+     "lang-missing"
+    ],
+    "axe": [
+     "html-has-lang"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "lang-missing",
+     "weight": "slows",
+     "at": "html",
+     "says": "no lang on <html>",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "title-missing",
+     "weight": "slows",
+     "at": "html",
+     "says": "no title",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "heading-first",
+     "weight": "look",
+     "at": "body > h2:nth-of-type(1)",
+     "says": "7 headings, none of level 1",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "document-title",
+     "weight": "serious",
+     "at": "html",
+     "says": "Document does not have a non-empty <title> element",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "html-has-lang",
+     "weight": "serious",
+     "at": "html",
+     "says": "The <html> element does not have a lang attribute",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "page-has-heading-one",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Page must have a level-one heading",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": ".h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 12,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Language of content",
+   "name": "html element has lang attribute set to wrong language",
+   "page": "example-pages/inappropriate.html",
+   "subjects": [
+    "language-page"
+   ],
+   "found": {
+    "critwall": [
+     "lang-wrong"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "lang-wrong",
+     "weight": "stops",
+     "at": "html",
+     "says": "lang=\"fr\", and 12 of 58 words are common en words",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "heading-first",
+     "weight": "look",
+     "at": "body > h2:nth-of-type(1)",
+     "says": "7 headings, none of level 1",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "page-has-heading-one",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Page must have a level-one heading",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h2:nth-child(1)",
+     "says": "Some page content is not contained by landmarks",
+     "places": 11,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Language of content",
+   "name": "lang attribute used to identify change of language, but with wrong language",
+   "page": "tests/language-of-content-lang-attribute-used-to-identify-change-of-language-but-with-wrong-language.html",
+   "subjects": [
+    "language-part"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Page Title",
+   "name": "Inappropriate page title",
+   "page": "example-pages/inappropriate.html",
+   "subjects": [
+    "title"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "lang-wrong",
+     "weight": "stops",
+     "at": "html",
+     "says": "lang=\"fr\", and 12 of 58 words are common en words",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "heading-first",
+     "weight": "look",
+     "at": "body > h2:nth-of-type(1)",
+     "says": "7 headings, none of level 1",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "page-has-heading-one",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Page must have a level-one heading",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h2:nth-child(1)",
+     "says": "Some page content is not contained by landmarks",
+     "places": 11,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Page Title",
+   "name": "Empty page title",
+   "page": "example-pages/empty.html",
+   "subjects": [
+    "title"
+   ],
+   "found": {
+    "critwall": [
+     "title-missing"
+    ],
+    "axe": [
+     "document-title"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "heading-empty",
+     "weight": "slows",
+     "at": "body > h1",
+     "says": "a heading with nothing in it",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "lang-missing",
+     "weight": "slows",
+     "at": "html",
+     "says": "no lang on <html>",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "title-missing",
+     "weight": "slows",
+     "at": "html",
+     "says": "no title",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "document-title",
+     "weight": "serious",
+     "at": "html",
+     "says": "Document does not have a non-empty <title> element",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "empty-heading",
+     "weight": "minor",
+     "at": "h1",
+     "says": "Element does not have text that is visible to screen readers   aria-label attribute does not exist or is empty   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty   Element has no title attribute",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "html-has-lang",
+     "weight": "serious",
+     "at": "html",
+     "says": "The <html> element does not have a lang attribute",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": ".h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 12,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Page Title",
+   "name": "Missing page title",
+   "page": "example-pages/missing.html",
+   "subjects": [
+    "title"
+   ],
+   "found": {
+    "critwall": [
+     "title-missing"
+    ],
+    "axe": [
+     "document-title"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "lang-missing",
+     "weight": "slows",
+     "at": "html",
+     "says": "no lang on <html>",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "title-missing",
+     "weight": "slows",
+     "at": "html",
+     "says": "no title",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "heading-first",
+     "weight": "look",
+     "at": "body > h2:nth-of-type(1)",
+     "says": "7 headings, none of level 1",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "document-title",
+     "weight": "serious",
+     "at": "html",
+     "says": "Document does not have a non-empty <title> element",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "html-has-lang",
+     "weight": "serious",
+     "at": "html",
+     "says": "The <html> element does not have a lang attribute",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "page-has-heading-one",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Page must have a level-one heading",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": ".h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 12,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Headings",
+   "name": "Empty heading",
+   "page": "tests/headings-empty-heading.html",
+   "subjects": [
+    "heading-empty"
+   ],
+   "found": {
+    "critwall": [
+     "heading-empty"
+    ],
+    "axe": [
+     "empty-heading"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "heading-empty",
+     "weight": "slows",
+     "at": "main > h4",
+     "says": "a heading with nothing in it",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "heading-skip",
+     "weight": "look",
+     "at": "main > h4",
+     "says": "level 4 straight after level 1",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "empty-heading",
+     "weight": "minor",
+     "at": "h4",
+     "says": "Element does not have text that is visible to screen readers   aria-label attribute does not exist or is empty   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty   Element has no title attribute",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "heading-order",
+     "weight": "moderate",
+     "at": "h4",
+     "says": "Heading order invalid",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Headings",
+   "name": "Missing H1",
+   "page": "example-pages/missing.html",
+   "subjects": [
+    "heading-missing"
+   ],
+   "found": {
+    "critwall": [
+     "heading-first"
+    ],
+    "axe": [
+     "page-has-heading-one"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "lang-missing",
+     "weight": "slows",
+     "at": "html",
+     "says": "no lang on <html>",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "title-missing",
+     "weight": "slows",
+     "at": "html",
+     "says": "no title",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "heading-first",
+     "weight": "look",
+     "at": "body > h2:nth-of-type(1)",
+     "says": "7 headings, none of level 1",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "document-title",
+     "weight": "serious",
+     "at": "html",
+     "says": "Document does not have a non-empty <title> element",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "html-has-lang",
+     "weight": "serious",
+     "at": "html",
+     "says": "The <html> element does not have a lang attribute",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "page-has-heading-one",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Page must have a level-one heading",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": ".h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 12,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Headings",
+   "name": "Text formatting used instead of an actual heading",
+   "page": "tests/headings-text-formatting-used-instead-of-an-actual-heading.html",
+   "subjects": [
+    "heading-fake"
+   ],
+   "found": {
+    "critwall": [
+     "heading-fake"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "heading-fake",
+     "weight": "slows",
+     "at": "main > div",
+     "says": "bold, above 73 characters of text, in a <div>",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Headings",
+   "name": "Headings not structured in a hierarchical manner",
+   "page": "tests/headings-headings-not-structured-in-a-hierarchical-manner.html",
+   "subjects": [
+    "heading-order"
+   ],
+   "found": {
+    "critwall": [
+     "heading-skip",
+     "heading-skip"
+    ],
+    "axe": [
+     "heading-order"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "line-long",
+     "weight": "look",
+     "at": "main > p:nth-of-type(1)",
+     "says": "about 194 characters on a line",
+     "places": 2,
+     "here": true
+    },
+    {
+     "rule": "heading-skip",
+     "weight": "look",
+     "at": "main > h5",
+     "says": "level 5 straight after level 3",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "heading-skip",
+     "weight": "look",
+     "at": "main > h3",
+     "says": "level 3 straight after level 1",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "heading-order",
+     "weight": "moderate",
+     "at": "h3",
+     "says": "Heading order invalid",
+     "places": 2,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Lists",
+   "name": "LI element with no parent",
+   "page": "tests/lists-li-element-with-no-parent.html",
+   "subjects": [
+    "list"
+   ],
+   "found": {
+    "critwall": [
+     "list-shape"
+    ],
+    "axe": [
+     "listitem"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "list-shape",
+     "weight": "slows",
+     "at": "main > li",
+     "says": "<li> inside <main>",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "listitem",
+     "weight": "serious",
+     "at": "li",
+     "says": "List item does not have a <ul> or <ol> parent element. Ensure the <li> is a direct child of a <ul> or <ol>, or that the parent has role=\"list\".",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Lists",
+   "name": "List not marked up as a list",
+   "page": "tests/lists-list-not-marked-up-as-a-list.html",
+   "subjects": [
+    "list"
+   ],
+   "found": {
+    "critwall": [
+     "list-shape"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "list-shape",
+     "weight": "slows",
+     "at": "body > main",
+     "says": "4 lines start with a typed mark like “* ”",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Lists",
+   "name": "DT or DD elements that are not contained within a DL element",
+   "page": "tests/lists-dt-or-dd-elements-that-are-not-contained-within-a-dl-element.html",
+   "subjects": [
+    "definition-list",
+    "list"
+   ],
+   "found": {
+    "critwall": [
+     "list-shape"
+    ],
+    "axe": [
+     "dlitem"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "list-shape",
+     "weight": "slows",
+     "at": "main > dt",
+     "says": "<dt> outside <dl>",
+     "places": 2,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "dlitem",
+     "weight": "serious",
+     "at": "dt",
+     "says": "Description list item does not have a <dl> parent element",
+     "places": 2,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Lists",
+   "name": "Improperly nested lists",
+   "page": "tests/lists-improperly-nested-lists.html",
+   "subjects": [
+    "list"
+   ],
+   "found": {
+    "critwall": [
+     "list-shape"
+    ],
+    "axe": [
+     "list"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "list-shape",
+     "weight": "slows",
+     "at": "ul > ul",
+     "says": "<ul> straight inside <ul>",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "list",
+     "weight": "serious",
+     "at": "main > ul",
+     "says": "List element has direct children that are not allowed: ul",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Tables",
+   "name": "Table with column headers and double row headers",
+   "page": "tests/tables-table-with-column-headers-and-double-row-headers.html",
+   "subjects": [
+    "table-headers",
+    "table-scope"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Tables",
+   "name": "Table has no scope attributes",
+   "page": "tests/tables-table-has-no-scope-attributes.html",
+   "subjects": [
+    "table-scope",
+    "table-headers"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Tables",
+   "name": "Table nested within table header",
+   "page": "tests/tables-table-nested-within-table-header.html",
+   "subjects": [
+    "table-nested"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Tables",
+   "name": "Table nested within table",
+   "page": "tests/tables-table-nested-within-table.html",
+   "subjects": [
+    "table-nested"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Tables",
+   "name": "Table has no table headings",
+   "page": "tests/tables-table-has-no-table-headings.html",
+   "subjects": [
+    "table-headers"
+   ],
+   "found": {
+    "critwall": [
+     "table-heads"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "table-heads",
+     "weight": "slows",
+     "at": "main > table",
+     "says": "3 rows, 3 columns, no <th>",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Tables",
+   "name": "Table with inconsistent numbers of columns in rows",
+   "page": "tests/tables-table-with-inconsistent-numbers-of-columns-in-rows.html",
+   "subjects": [
+    "table-structure"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Tables",
+   "name": "Table that only has TH elements in it",
+   "page": "tests/tables-table-that-only-has-th-elements-in-it.html",
+   "subjects": [
+    "table-structure"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": [
+     "th-has-data-cells"
+    ]
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": [
+    "th-has-data-cells"
+   ]
+  },
+  {
+   "category": "Tables",
+   "name": "Table is missing a caption",
+   "page": "tests/tables-table-is-missing-a-caption.html",
+   "subjects": [
+    "table-caption"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Tables",
+   "name": "Table used for layout",
+   "page": "tests/tables-table-used-for-layout.html",
+   "subjects": [
+    "table-layout"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "target-small",
+     "weight": "slows",
+     "at": "li:nth-of-type(1) > a",
+     "says": "39 × 17 px, with “About us” 8 px from its middle",
+     "places": 2,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Tables",
+   "name": "Table has an empty table header",
+   "page": "tests/tables-table-has-an-empty-table-header.html",
+   "subjects": [
+    "table-empty-header"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [
+     "empty-table-header"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "empty-table-header",
+     "weight": "minor",
+     "at": "thead > tr > th:nth-child(1)",
+     "says": "Element does not have text that is visible to screen readers   Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Tables",
+   "name": "Table with some empty cells",
+   "page": "tests/tables-table-with-some-empty-cells.html",
+   "subjects": [
+    "table-empty-cells"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Images",
+   "name": "Image has alt and title that are different",
+   "page": "tests/images-image-has-alt-and-title-that-are-different.html",
+   "subjects": [
+    "image-title"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Images",
+   "name": "Image with presentation role has non-empty alt",
+   "page": "tests/images-image-with-presentation-role-has-non-empty-alt.html",
+   "subjects": [
+    "image-presentational"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "sideways-scroll",
+     "weight": "slows",
+     "at": "main > img",
+     "says": "the page is 376 px wide in a 320 px window. This reaches 376 px",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "aria-allowed-role",
+     "weight": "minor",
+     "at": "img",
+     "says": "ARIA role presentation is not allowed for given element",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Images",
+   "name": "Image with no alt attribute",
+   "page": "tests/images-image-with-no-alt-attribute.html",
+   "subjects": [
+    "image-alt"
+   ],
+   "found": {
+    "critwall": [
+     "image-alt"
+    ],
+    "axe": [
+     "image-alt"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "image-alt",
+     "weight": "stops",
+     "at": "main > img",
+     "says": "no alt text, so “bbc-blocks-dark.png” may be read out",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "image-alt",
+     "weight": "critical",
+     "at": "img",
+     "says": "Element does not have an alt attribute   aria-label attribute does not exist or is empty   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty   Element has no title attribute   Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Images",
+   "name": "Background image that conveys information does not have a text alternative",
+   "page": "tests/images-background-image-that-conveys-information-does-not-have-a-text-alternative.html",
+   "subjects": [
+    "css-image"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "sideways-scroll",
+     "weight": "slows",
+     "at": "main > div",
+     "says": "the page is 528 px wide in a 320 px window. This reaches 528 px",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": [
+    "color-contrast"
+   ]
+  },
+  {
+   "category": "Images",
+   "name": "Image has empty alt and non-empty title",
+   "page": "tests/images-image-has-empty-alt-and-non-empty-title.html",
+   "subjects": [
+    "image-title",
+    "image-alt"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Images",
+   "name": "A distraction is present, an animated gif",
+   "page": "tests/images-a-distraction-is-present-an-animated-gif.html",
+   "subjects": [
+    "moving"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Images",
+   "name": "Image that conveys information has an empty alt attribute",
+   "page": "tests/images-image-that-conveys-information-has-an-empty-alt-attribute.html",
+   "subjects": [
+    "image-alt"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Images",
+   "name": "Image that conveys information has inappropriate alt text",
+   "page": "tests/images-image-that-conveys-information-has-inappropriate-alt-text.html",
+   "subjects": [
+    "image-alt-words"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Images",
+   "name": "Image alt attribute contains image file name",
+   "page": "tests/images-image-alt-attribute-contains-image-file-name.html",
+   "subjects": [
+    "image-alt-words"
+   ],
+   "found": {
+    "critwall": [
+     "alt-words"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "alt-words",
+     "weight": "slows",
+     "at": "main > img",
+     "says": "alt=\"bbc-blocks-dark.png\"",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Images",
+   "name": "Image with partial text alternative",
+   "page": "tests/images-image-with-partial-text-alternative.html",
+   "subjects": [
+    "image-alt-words"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "sideways-scroll",
+     "weight": "slows",
+     "at": "main > img",
+     "says": "the page is 444 px wide in a 320 px window. This reaches 444 px",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Multimedia",
+   "name": "Embedded video file is missing text alternative",
+   "page": "tests/multimedia-embedded-video-file-is-missing-text-alternative.html",
+   "subjects": [
+    "captions",
+    "transcript"
+   ],
+   "found": {
+    "critwall": [
+     "captions"
+    ],
+    "axe": [],
+    "axeAsks": [
+     "video-caption"
+    ]
+   },
+   "critwall": [
+    {
+     "rule": "captions",
+     "weight": "slows",
+     "at": "main > video",
+     "says": "no <track kind=\"captions\">",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": [
+    "video-caption"
+   ]
+  },
+  {
+   "category": "Multimedia",
+   "name": "Flashing content doesn't have warning",
+   "page": "tests/multimedia-flashing-content-doesnt-have-warning.html",
+   "subjects": [
+    "flashing"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": [
+    "frame-tested"
+   ]
+  },
+  {
+   "category": "Multimedia",
+   "name": "Embedded audio file is missing text alternative",
+   "page": "tests/multimedia-embedded-audio-file-is-missing-text-alternative.html",
+   "subjects": [
+    "transcript",
+    "captions"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Links",
+   "name": "Image link with no alternative text",
+   "page": "tests/links-image-link-with-no-alternative-text.html",
+   "subjects": [
+    "link-name",
+    "image-alt"
+   ],
+   "found": {
+    "critwall": [
+     "control-name"
+    ],
+    "axe": [
+     "link-name"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "control-name",
+     "weight": "stops",
+     "at": "main > a",
+     "says": "no name, only a picture inside. A screen reader says “link”",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "link-name",
+     "weight": "serious",
+     "at": "a",
+     "says": "Element is in tab order and does not have accessible text  Fix any of the following:   Element does not have text that is visible to screen readers   aria-label attribute does not exist or is empty   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty   Element has no title attribute",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Links",
+   "name": "Link to javascript, invalid hypertext reference",
+   "page": "tests/links-link-to-javascript-invalid-hypertext-reference.html",
+   "subjects": [
+    "link-address"
+   ],
+   "found": {
+    "critwall": [
+     "link-script"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "link-script",
+     "weight": "look",
+     "at": "main > a",
+     "says": "href=\"javascript:alert('Hello world!')\"",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Links",
+   "name": "Uninformative link text",
+   "page": "tests/links-uninformative-link-text.html",
+   "subjects": [
+    "link-words",
+    "link-same-words"
+   ],
+   "found": {
+    "critwall": [
+     "link-vague"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "heading-skip",
+     "weight": "look",
+     "at": "main > h4",
+     "says": "level 4 straight after level 1",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "link-vague",
+     "weight": "look",
+     "at": "main > a",
+     "says": "the link reads “Read more”",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "heading-order",
+     "weight": "moderate",
+     "at": "h4",
+     "says": "Heading order invalid",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Links",
+   "name": "Link launches new window with no warning",
+   "page": "tests/links-link-launches-new-window-with-no-warning.html",
+   "subjects": [
+    "link-new-window"
+   ],
+   "found": {
+    "critwall": [
+     "new-window"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "new-window",
+     "weight": "look",
+     "at": "main > a",
+     "says": "target=\"_blank\", and the words do not say so",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Links",
+   "name": "Links not separated by printable characters",
+   "page": "tests/links-links-not-separated-by-printable-characters.html",
+   "subjects": [
+    "link-separate"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Links",
+   "name": "Link text with identical title",
+   "page": "tests/links-link-text-with-identical-title.html",
+   "subjects": [
+    "link-title"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Links",
+   "name": "Links to a sound file, no transcript",
+   "page": "tests/links-links-to-a-sound-file-no-transcript.html",
+   "subjects": [
+    "transcript",
+    "link-file"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Links",
+   "name": "Identifying links by colour alone",
+   "page": "tests/links-identifying-links-by-colour-alone.html",
+   "subjects": [
+    "colour-alone-link"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "link-dead",
+     "weight": "slows",
+     "at": "p > a:nth-of-type(1)",
+     "says": "href=\"#\"",
+     "places": 2,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Links",
+   "name": "Link to PDF does not include information on file format and file size",
+   "page": "tests/links-link-to-pdf-does-not-include-information-on-file-format-and-file-size.html",
+   "subjects": [
+    "link-file"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Links",
+   "name": "Link to #, invalid hypertext reference",
+   "page": "tests/links-link-to-,-invalid-hypertext-reference.html",
+   "subjects": [
+    "link-address"
+   ],
+   "found": {
+    "critwall": [
+     "link-dead"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "link-dead",
+     "weight": "slows",
+     "at": "main > a",
+     "says": "href=\"#\"",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Links",
+   "name": "Blank link text",
+   "page": "tests/links-blank-link-text.html",
+   "subjects": [
+    "link-name"
+   ],
+   "found": {
+    "critwall": [
+     "control-name"
+    ],
+    "axe": [
+     "link-name"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "control-name",
+     "weight": "stops",
+     "at": "main > a",
+     "says": "no name. A screen reader says “link”",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "link-name",
+     "weight": "serious",
+     "at": "a",
+     "says": "Element is in tab order and does not have accessible text  Fix any of the following:   Element does not have text that is visible to screen readers   aria-label attribute does not exist or is empty   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty   Element has no title attribute",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Links",
+   "name": "Links with the same text go to different pages",
+   "page": "tests/links-links-with-the-same-text-go-to-different-pages.html",
+   "subjects": [
+    "link-same-words"
+   ],
+   "found": {
+    "critwall": [
+     "same-words"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "line-long",
+     "weight": "look",
+     "at": "body > main",
+     "says": "about 194 characters on a line",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "same-words",
+     "weight": "look",
+     "at": "main > a:nth-of-type(1)",
+     "says": "2 links read “lions” and go to 2 addresses",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Links",
+   "name": "Link text does not make sense out of context",
+   "page": "tests/links-link-text-does-not-make-sense-out-of-context.html",
+   "subjects": [
+    "link-words"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Links",
+   "name": "Adjacent links going to the same destination",
+   "page": "tests/links-adjacent-links-going-to-the-same-destination.html",
+   "subjects": [
+    "link-duplicate"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Links",
+   "name": "Link contains only a full stop",
+   "page": "tests/links-link-contains-only-a-full-stop.html",
+   "subjects": [
+    "link-name",
+    "link-words"
+   ],
+   "found": {
+    "critwall": [
+     "link-vague"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "link-vague",
+     "weight": "slows",
+     "at": "main > a",
+     "says": "the link reads “.”",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Links",
+   "name": "Image link alt text repeats text in the link",
+   "page": "tests/links-image-link-alt-text-repeats-text-in-the-link.html",
+   "subjects": [
+    "image-alt-words"
+   ],
+   "found": {
+    "critwall": [
+     "alt-words"
+    ],
+    "axe": [
+     "image-redundant-alt"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "alt-words",
+     "weight": "look",
+     "at": "a > img",
+     "says": "alt=\"Red Panda\" repeats the words beside it",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "image-redundant-alt",
+     "weight": "minor",
+     "at": "img",
+     "says": "Element contains <img> element with alt text that duplicates existing text",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Links",
+   "name": "Link not clearly identifiable and distinguishable from surrounding text",
+   "page": "tests/links-link-not-clearly-identifiable-and-distinguishable-from-surrounding-text.html",
+   "subjects": [
+    "colour-alone-link"
+   ],
+   "found": {
+    "critwall": [
+     "link-colour-only"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "link-colour-only",
+     "weight": "slows",
+     "at": "p > a",
+     "says": "the colour of the text around it, #000000, and no underline",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Links",
+   "name": "Link to a multimedia file, no transcript",
+   "page": "tests/links-link-to-a-multimedia-file-no-transcript.html",
+   "subjects": [
+    "transcript",
+    "link-file"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Links",
+   "name": "Non-specific link text",
+   "page": "tests/links-non-specific-link-text.html",
+   "subjects": [
+    "link-words"
+   ],
+   "found": {
+    "critwall": [
+     "link-vague"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "link-vague",
+     "weight": "look",
+     "at": "main > a",
+     "says": "the link reads “Click here”",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Links",
+   "name": "Link to an image, no text alternative",
+   "page": "tests/links-link-to-an-image-no-text-alternative.html",
+   "subjects": [
+    "link-file"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Buttons",
+   "name": "Image button has no alt attribute",
+   "page": "tests/buttons-image-button-has-no-alt-attribute.html",
+   "subjects": [
+    "image-alt",
+    "button-name"
+   ],
+   "found": {
+    "critwall": [
+     "image-alt"
+    ],
+    "axe": [
+     "input-image-alt"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "image-alt",
+     "weight": "stops",
+     "at": "main > input",
+     "says": "no alt text, so “submit.png” may be read out",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "input-image-alt",
+     "weight": "critical",
+     "at": "input",
+     "says": "Element has no alt attribute   aria-label attribute does not exist or is empty   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty   Element has no title attribute   Element does not have an implicit (wrapped) <label>   Element does not have an explicit <label>",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Buttons",
+   "name": "Empty button",
+   "page": "tests/buttons-empty-button.html",
+   "subjects": [
+    "button-name"
+   ],
+   "found": {
+    "critwall": [
+     "control-name"
+    ],
+    "axe": [
+     "button-name"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "control-name",
+     "weight": "stops",
+     "at": "main > button",
+     "says": "no name. A screen reader says “button”",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "button-name",
+     "weight": "critical",
+     "at": "button",
+     "says": "Element does not have inner text that is visible to screen readers   aria-label attribute does not exist or is empty   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty   Element has no title attribute   Element does not have an implicit (wrapped) <label>   Element does not have an explicit <label>   Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Buttons",
+   "name": "Uninformative alt attribute value on image button",
+   "page": "tests/buttons-uninformative-alt-attribute-value-on-image-button.html",
+   "subjects": [
+    "image-alt-words"
+   ],
+   "found": {
+    "critwall": [
+     "alt-words"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "alt-words",
+     "weight": "slows",
+     "at": "main > input",
+     "says": "alt=\"click\"",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Buttons",
+   "name": "Empty alt attribute on image button",
+   "page": "tests/buttons-empty-alt-attribute-on-image-button.html",
+   "subjects": [
+    "image-alt",
+    "button-name"
+   ],
+   "found": {
+    "critwall": [
+     "image-alt"
+    ],
+    "axe": [
+     "input-image-alt"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "image-alt",
+     "weight": "stops",
+     "at": "main > input",
+     "says": "empty alt text, so “submit.png” may be read out",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "input-image-alt",
+     "weight": "critical",
+     "at": "input",
+     "says": "Element has an empty alt attribute   aria-label attribute does not exist or is empty   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty   Element has no title attribute   Element does not have an implicit (wrapped) <label>   Element does not have an explicit <label>",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Forms",
+   "name": "Errors identified by colour only",
+   "page": "tests/forms-errors-identified-by-colour-only.html",
+   "subjects": [
+    "colour-alone",
+    "errors"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "autocomplete",
+     "weight": "slows",
+     "at": "label:nth-of-type(2) > input",
+     "says": "no autocomplete",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "form-submit",
+     "weight": "slows",
+     "at": "main > form",
+     "says": "3 fields, no submit button",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Forms",
+   "name": "Labels missing when they would look clumsy for some form controls",
+   "page": "tests/forms-labels-missing-when-they-would-look-clumsy-for-some-form-controls.html",
+   "subjects": [
+    "field-name"
+   ],
+   "found": {
+    "critwall": [
+     "field-name"
+    ],
+    "axe": [
+     "label"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "field-name",
+     "weight": "stops",
+     "at": "#missing-labels-month",
+     "says": "no name. A screen reader says “edit”",
+     "places": 2,
+     "here": true
+    },
+    {
+     "rule": "target-small",
+     "weight": "slows",
+     "at": "#missing-labels-day",
+     "says": "177 × 21 px, with “input” 9 px from its middle",
+     "places": 2,
+     "here": true
+    },
+    {
+     "rule": "form-submit",
+     "weight": "slows",
+     "at": "main > form",
+     "says": "3 fields, no submit button",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "label",
+     "weight": "critical",
+     "at": "#missing-labels-month",
+     "says": "Element does not have an implicit (wrapped) <label>   Element does not have an explicit <label>   aria-label attribute does not exist or is empty   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty   Element has no title attribute   Element has no placeholder attribute   Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+     "places": 2,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Forms",
+   "name": "Error messages - no suggestion for corrections given, e.g. required format",
+   "page": "tests/forms-error-messages-no-suggestion-for-corrections-given-e.g.-required-format.html",
+   "subjects": [
+    "errors"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "autocomplete",
+     "weight": "slows",
+     "at": "label > input",
+     "says": "no autocomplete",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "form-submit",
+     "weight": "slows",
+     "at": "main > form",
+     "says": "1 field, no submit button",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Forms",
+   "name": "Left aligned form labels with too much white space",
+   "page": "tests/forms-left-aligned-form-labels-with-too-much-white-space.html",
+   "subjects": [
+    "label-distance"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "form-submit",
+     "weight": "slows",
+     "at": "main > form",
+     "says": "1 field, no submit button",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Forms",
+   "name": "Group of radio buttons not enclosed in a fieldset",
+   "page": "tests/forms-group-of-radio-buttons-not-enclosed-in-a-fieldset.html",
+   "subjects": [
+    "group-name"
+   ],
+   "found": {
+    "critwall": [
+     "group-name"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "target-small",
+     "weight": "slows",
+     "at": "#radio-inline-1",
+     "says": "48 × 17 px, with “No” 8 px from its middle",
+     "places": 2,
+     "here": true
+    },
+    {
+     "rule": "group-name",
+     "weight": "slows",
+     "at": "#radio-inline-1",
+     "says": "2 radio buttons named “radio-inline-group”, in no group",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "heading-skip",
+     "weight": "look",
+     "at": "form > h4",
+     "says": "level 4 straight after level 1",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "heading-order",
+     "weight": "moderate",
+     "at": "h4",
+     "says": "Heading order invalid",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Forms",
+   "name": "Form element has no label",
+   "page": "tests/forms-form-element-has-no-label.html",
+   "subjects": [
+    "field-name"
+   ],
+   "found": {
+    "critwall": [
+     "field-name"
+    ],
+    "axe": [
+     "label"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "field-name",
+     "weight": "stops",
+     "at": "form > input",
+     "says": "no name. A screen reader says “edit”",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "form-submit",
+     "weight": "slows",
+     "at": "main > form",
+     "says": "1 field, no submit button",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "label",
+     "weight": "critical",
+     "at": "input",
+     "says": "Element does not have an implicit (wrapped) <label>   Element does not have an explicit <label>   aria-label attribute does not exist or is empty   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty   Element has no title attribute   Element has no placeholder attribute   Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Forms",
+   "name": "Fieldset without a legend",
+   "page": "tests/forms-fieldset-without-a-legend.html",
+   "subjects": [
+    "group-name"
+   ],
+   "found": {
+    "critwall": [
+     "group-name"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "group-name",
+     "weight": "slows",
+     "at": "form > fieldset",
+     "says": "<fieldset> with no words in a <legend>",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Forms",
+   "name": "Empty legend",
+   "page": "tests/forms-empty-legend.html",
+   "subjects": [
+    "group-name"
+   ],
+   "found": {
+    "critwall": [
+     "group-name"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "group-name",
+     "weight": "slows",
+     "at": "form > fieldset",
+     "says": "<fieldset> with no words in a <legend>",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Forms",
+   "name": "Label element with for= attribute but not matching id= attribute of form control",
+   "page": "tests/forms-label-element-with-for-attribute-but-not-matching-id=-attribute-of-form-control.html",
+   "subjects": [
+    "label-target",
+    "field-name"
+   ],
+   "found": {
+    "critwall": [
+     "field-name"
+    ],
+    "axe": [
+     "label"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "field-name",
+     "weight": "stops",
+     "at": "#label-for-not-matching",
+     "says": "no name. A screen reader says “edit”",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "label",
+     "weight": "critical",
+     "at": "#label-for-not-matching",
+     "says": "Element does not have an implicit (wrapped) <label>   Element does not have an explicit <label>   aria-label attribute does not exist or is empty   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty   Element has no title attribute   Element has no placeholder attribute   Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Forms",
+   "name": "Group of check boxes not enclosed in a fieldset",
+   "page": "tests/forms-group-of-check-boxes-not-enclosed-in-a-fieldset.html",
+   "subjects": [
+    "group-name"
+   ],
+   "found": {
+    "critwall": [
+     "group-name"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "target-small",
+     "weight": "slows",
+     "at": "#waste-type-1",
+     "says": "209 × 17 px, with “Waste from mines or quarries” 8 px from its middle",
+     "places": 3,
+     "here": true
+    },
+    {
+     "rule": "group-name",
+     "weight": "slows",
+     "at": "#waste-type-1",
+     "says": "3 checkboxes named “waste-types”, in no group",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "heading-skip",
+     "weight": "look",
+     "at": "form > h4",
+     "says": "level 4 straight after level 1",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "heading-order",
+     "weight": "moderate",
+     "at": "h4",
+     "says": "Heading order invalid",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Forms",
+   "name": "Empty label found",
+   "page": "tests/forms-empty-label-found.html",
+   "subjects": [
+    "field-name"
+   ],
+   "found": {
+    "critwall": [
+     "field-name"
+    ],
+    "axe": [
+     "label"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "field-name",
+     "weight": "stops",
+     "at": "#empty",
+     "says": "no name. A screen reader says “edit”",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "form-submit",
+     "weight": "slows",
+     "at": "main > form",
+     "says": "1 field, no submit button",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "label",
+     "weight": "critical",
+     "at": "#empty",
+     "says": "Element does not have an implicit (wrapped) <label>   Element does not have an explicit <label>   aria-label attribute does not exist or is empty   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty   Element has no title attribute   Element has no placeholder attribute   Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Forms",
+   "name": "Two unique labels, but identical for= attributes",
+   "page": "tests/forms-two-unique-labels-but-identical-for=-attributes.html",
+   "subjects": [
+    "label-target",
+    "field-labels",
+    "duplicate-id"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": [
+     "form-field-multiple-labels"
+    ]
+   },
+   "critwall": [
+    {
+     "rule": "target-small",
+     "weight": "slows",
+     "at": "#two-labels-day",
+     "says": "177 × 21 px, with “Month” 11 px from its middle",
+     "places": 3,
+     "here": true
+    },
+    {
+     "rule": "form-submit",
+     "weight": "slows",
+     "at": "main > form",
+     "says": "3 fields, no submit button",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": [
+    "form-field-multiple-labels"
+   ]
+  },
+  {
+   "category": "Forms",
+   "name": "Errors identified with a poor colour contrast",
+   "page": "tests/forms-errors-identified-with-a-poor-colour-contrast.html",
+   "subjects": [
+    "contrast"
+   ],
+   "found": {
+    "critwall": [
+     "contrast"
+    ],
+    "axe": [
+     "color-contrast"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "contrast",
+     "weight": "stops",
+     "at": "form > div",
+     "says": "1.24:1, #ffffff on #fae1e1, 16 px",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "autocomplete",
+     "weight": "slows",
+     "at": "label:nth-of-type(2) > input",
+     "says": "no autocomplete",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "form-submit",
+     "weight": "slows",
+     "at": "main > form",
+     "says": "3 fields, no submit button",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "color-contrast",
+     "weight": "serious",
+     "at": "div",
+     "says": "Element has insufficient color contrast of 1.24 (foreground color: #ffffff, background color: #fae1e1, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Forms",
+   "name": "Non-unique field label found",
+   "page": "tests/forms-non-unique-field-label-found.html",
+   "subjects": [
+    "label-same-words"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "autocomplete",
+     "weight": "slows",
+     "at": "#x_3",
+     "says": "no autocomplete",
+     "places": 2,
+     "here": true
+    },
+    {
+     "rule": "target-small",
+     "weight": "slows",
+     "at": "#x_3",
+     "says": "177 × 21 px, with “Name” 9 px from its middle",
+     "places": 2,
+     "here": true
+    },
+    {
+     "rule": "form-submit",
+     "weight": "slows",
+     "at": "main > form",
+     "says": "2 fields, no submit button",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Forms",
+   "name": "Missing labels in checkboxes",
+   "page": "tests/forms-missing-labels-in-checkboxes.html",
+   "subjects": [
+    "field-name"
+   ],
+   "found": {
+    "critwall": [
+     "field-name"
+    ],
+    "axe": [
+     "label"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "field-name",
+     "weight": "stops",
+     "at": "#nationality_british",
+     "says": "no name. A screen reader says “edit”",
+     "places": 3,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "label",
+     "weight": "critical",
+     "at": "#nationality_british",
+     "says": "Element does not have an implicit (wrapped) <label>   Element does not have an explicit <label>   aria-label attribute does not exist or is empty   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty   Element has no title attribute   Element has no placeholder attribute   Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+     "places": 3,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Forms",
+   "name": "Field hint not associated with input",
+   "page": "tests/forms-field-hint-not-associated-with-input.html",
+   "subjects": [
+    "hint"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "form-submit",
+     "weight": "slows",
+     "at": "main > form",
+     "says": "1 field, no submit button",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Forms",
+   "name": "Placeholder no label",
+   "page": "tests/forms-placeholder-no-label.html",
+   "subjects": [
+    "field-name"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Forms",
+   "name": "Errors are not identified",
+   "page": "tests/forms-errors-are-not-identified.html",
+   "subjects": [
+    "errors"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "autocomplete",
+     "weight": "slows",
+     "at": "label:nth-of-type(1) > input",
+     "says": "no autocomplete",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "autocomplete",
+     "weight": "slows",
+     "at": "label:nth-of-type(2) > input",
+     "says": "no autocomplete",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "form-submit",
+     "weight": "slows",
+     "at": "main > form",
+     "says": "3 fields, no submit button",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Forms",
+   "name": "Form control that changes context without warning",
+   "page": "tests/forms-form-control-that-changes-context-without-warning.html",
+   "subjects": [
+    "context-change"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Navigation",
+   "name": "Inadequately-sized clickable targets found",
+   "page": "tests/navigation-inadequately-sized-clickable-targets-found.html",
+   "subjects": [
+    "target-size"
+   ],
+   "found": {
+    "critwall": [
+     "target-small"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "target-small",
+     "weight": "slows",
+     "at": "main > a:nth-of-type(1)",
+     "says": "7 × 17 px, with “b” 0 px from its middle",
+     "places": 26,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Keyboard Access",
+   "name": "Alert shows for a short time",
+   "page": "tests/keyboard-access-alert-shows-for-a-short-time.html",
+   "subjects": [
+    "timing"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Keyboard Access",
+   "name": "Lightbox - close button doesn't receive focus",
+   "page": "tests/keyboard-access-lightbox-close-button-doesnt-receive-focus.html",
+   "subjects": [
+    "keyboard-reach"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [
+    {
+     "rule": "link-dead",
+     "weight": "slows",
+     "at": "main > a",
+     "says": "href=\"#\"",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Keyboard Access",
+   "name": "Focus order in wrong order",
+   "page": "tests/keyboard-access-focus-order-in-wrong-order.html",
+   "subjects": [
+    "focus-order"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "link-dead",
+     "weight": "slows",
+     "at": "div > a:nth-of-type(1)",
+     "says": "href=\"#\"",
+     "places": 3,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Keyboard Access",
+   "name": "Tabindex greater than 0",
+   "page": "tests/keyboard-access-tabindex-greater-than-0.html",
+   "subjects": [
+    "tabindex"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [
+     "tabindex"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "tabindex",
+     "weight": "serious",
+     "at": "a",
+     "says": "Element has a tabindex greater than 0",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Keyboard Access",
+   "name": "Keyboard focus is not indicated visually",
+   "page": "tests/keyboard-access-keyboard-focus-is-not-indicated-visually.html",
+   "subjects": [
+    "focus-visible"
+   ],
+   "found": {
+    "critwall": [
+     "focus-unseen"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "focus-unseen",
+     "weight": "slows",
+     "at": "main > a",
+     "says": "nothing in its style changes when it takes focus",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Keyboard Access",
+   "name": "Keyboard focus assigned to a non focusable element using tabindex=0",
+   "page": "tests/keyboard-access-keyboard-focus-assigned-to-a-non-focusable-element-using-tabindex0.html",
+   "subjects": [
+    "focusable-nonsense"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Keyboard Access",
+   "name": "Concertina items don't get keyboard focus",
+   "page": "tests/keyboard-access-concertina-items-dont-get-keyboard-focus.html",
+   "subjects": [
+    "keyboard-reach"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Keyboard Access",
+   "name": "Keyboard trap",
+   "page": "example-pages/keyboardtrap.html",
+   "subjects": [
+    "trap"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "target-small",
+     "weight": "slows",
+     "at": "li:nth-of-type(1) > a",
+     "says": "25 × 17 px, with “honey” 7 px from its middle",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "target-small",
+     "weight": "slows",
+     "at": "li:nth-of-type(2) > a",
+     "says": "39 × 17 px, with “trap” 7 px from its middle",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "line-long",
+     "weight": "look",
+     "at": "body > p",
+     "says": "about 192 characters on a line",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 3,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Keyboard Access",
+   "name": "Dropdown navigation - only the top level items receive focus",
+   "page": "tests/keyboard-access-dropdown-navigation-only-the-top-level-items-receive-focus.html",
+   "subjects": [
+    "keyboard-reach"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Keyboard Access",
+   "name": "Lightbox - ESC key doesn't close the lightbox",
+   "page": "tests/keyboard-access-lightbox-esc-key-doesnt-close-the-lightbox.html",
+   "subjects": [
+    "escape"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [
+    {
+     "rule": "link-dead",
+     "weight": "slows",
+     "at": "main > a",
+     "says": "href=\"#\"",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Keyboard Access",
+   "name": "Link with a role=button does not work with space bar",
+   "page": "tests/keyboard-access-link-with-a-rolebutton-does-not-work-with-space-bar.html",
+   "subjects": [
+    "keyboard-keys"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "link-vague",
+     "weight": "look",
+     "at": "main > a",
+     "says": "the link reads “Continue”",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Keyboard Access",
+   "name": "Tooltips don't receive keyboard focus",
+   "page": "tests/keyboard-access-tooltips-dont-receive-keyboard-focus.html",
+   "subjects": [
+    "keyboard-reach"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Keyboard Access",
+   "name": "Accesskey attribute used",
+   "page": "tests/keyboard-access-accesskey-attribute-used.html",
+   "subjects": [
+    "accesskey"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Keyboard Access",
+   "name": "Lightbox - focus is not moved immediately to lightbox",
+   "page": "tests/keyboard-access-lightbox-focus-is-not-moved-immediately-to-lightbox.html",
+   "subjects": [
+    "dialog-focus"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [
+    {
+     "rule": "link-dead",
+     "weight": "slows",
+     "at": "main > a",
+     "says": "href=\"#\"",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Keyboard Access",
+   "name": "Lightbox - focus is not retained within the lightbox",
+   "page": "tests/keyboard-access-lightbox-focus-is-not-retained-within-the-lightbox.html",
+   "subjects": [
+    "dialog-focus"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [
+    {
+     "rule": "link-dead",
+     "weight": "slows",
+     "at": "main > a",
+     "says": "href=\"#\"",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Keyboard Access",
+   "name": "Fake button is not keyboard accessible",
+   "page": "tests/keyboard-access-fake-button-is-not-keyboard-accessible.html",
+   "subjects": [
+    "keyboard-reach"
+   ],
+   "found": {
+    "critwall": [
+     "mouse-only"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "mouse-only",
+     "weight": "stops",
+     "at": "#webchat",
+     "says": "<div> with a click handler and no tabindex",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "Frames",
+   "name": "iframe is missing a title attribute",
+   "page": "tests/frames-iframe-is-missing-a-title-attribute.html",
+   "subjects": [
+    "frame-title"
+   ],
+   "found": {
+    "critwall": [
+     "frame-title"
+    ],
+    "axe": [
+     "frame-title"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "frame-title",
+     "weight": "slows",
+     "at": "main > iframe",
+     "says": "no title",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "frame-title",
+     "weight": "serious",
+     "at": "iframe",
+     "says": "Element has no title attribute   aria-label attribute does not exist or is empty   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty   Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": [
+    "frame-tested"
+   ]
+  },
+  {
+   "category": "Frames",
+   "name": "iframe title attribute does not describe the content or purpose of the iframe",
+   "page": "tests/frames-iframe-title-attribute-does-not-describe-the-content-or-purpose-of-the-iframe.html",
+   "subjects": [
+    "frame-title-words"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": [
+    "frame-tested"
+   ]
+  },
+  {
+   "category": "CSS",
+   "name": "Content is not readable and functional when text is increased",
+   "page": "tests/css-content-is-not-readable-and-functional-when-text-is-increased.html",
+   "subjects": [
+    "text-cut"
+   ],
+   "found": {
+    "critwall": [
+     "cut-at-zoom"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "cut-at-zoom",
+     "weight": "slows",
+     "at": "main > p",
+     "says": "9 px of the text is below the bottom edge",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "CSS",
+   "name": "Non-decorative content inserted using CSS",
+   "page": "tests/css-non-decorative-content-inserted-using-css.html",
+   "subjects": [
+    "css-content"
+   ],
+   "found": {
+    "critwall": [
+     "css-words"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "css-words",
+     "weight": "slows",
+     "at": "#css-generated-text",
+     "says": "“Pizza” in ::after",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "CSS",
+   "name": "visibility:hidden used to visually hide content when it should be available to screenreader",
+   "page": "tests/css-visibilityhidden-used-to-visually-hide-content-when-it-should-be-available-to-screenreader.html",
+   "subjects": [
+    "hidden-text"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "link-vague",
+     "weight": "look",
+     "at": "main > a",
+     "says": "the link reads “Read more”",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "CSS",
+   "name": "display:none used to visually hide content when it should be available to screenreader",
+   "page": "tests/css-displaynone-used-to-visually-hide-content-when-it-should-be-available-to-screenreader.html",
+   "subjects": [
+    "hidden-text"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "link-vague",
+     "weight": "look",
+     "at": "main > a",
+     "says": "the link reads “Read more”",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "CSS",
+   "name": "Page zoom - boxes that don't expand with the text",
+   "page": "tests/css-page-zoom-boxes-that-dont-expand-with-the-text.html",
+   "subjects": [
+    "text-cut"
+   ],
+   "found": {
+    "critwall": [
+     "cut-at-zoom",
+     "cut-at-zoom"
+    ],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "cut-at-zoom",
+     "weight": "slows",
+     "at": "main > div",
+     "says": "16 px of the text is below the bottom edge",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "cut-at-zoom",
+     "weight": "slows",
+     "at": "div > p",
+     "says": "23 px of the text is below the bottom edge",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "sense-words",
+     "weight": "look",
+     "at": "main > div",
+     "says": "“box below”",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "HTML",
+   "name": "Duplicate id",
+   "page": "tests/html-duplicate-id.html",
+   "subjects": [
+    "duplicate-id"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "HTML",
+   "name": "Article element used to mark-up an element that's not an article/blog post etc.",
+   "page": "tests/html-article-element-used-to-mark-up-an-element-thats-not-an-article-blog-post-etc..html",
+   "subjects": [
+    "article"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "target-small",
+     "weight": "slows",
+     "at": "li:nth-of-type(1) > a",
+     "says": "207 × 17 px, with “Advisory, Conciliation and Ar…” 10 px from its middle",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "HTML",
+   "name": "Empty paragraph",
+   "page": "tests/html-empty-paragraph.html",
+   "subjects": [
+    "empty-paragraph"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "HTML",
+   "name": "Deprecated center element",
+   "page": "tests/html-deprecated-center-element.html",
+   "subjects": [
+    "deprecated"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "HTML",
+   "name": "Invalid ARIA role names",
+   "page": "tests/html-invalid-aria-role-names.html",
+   "subjects": [
+    "role"
+   ],
+   "found": {
+    "critwall": [
+     "role-unknown"
+    ],
+    "axe": [
+     "aria-roles"
+    ],
+    "axeAsks": []
+   },
+   "critwall": [
+    {
+     "rule": "role-unknown",
+     "weight": "slows",
+     "at": "#global-breadcrumb > ol",
+     "says": "role=\"breadcrumbs\"",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "colour-near",
+     "weight": "look",
+     "at": "body > h1",
+     "says": "text #000000 (1×) and #0b0c0c (3×), difference 1.9",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "aria-roles",
+     "weight": "critical",
+     "at": "ol",
+     "says": "Role must be one of the valid ARIA roles: breadcrumbs",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": [
+    "color-contrast"
+   ]
+  },
+  {
+   "category": "HTML",
+   "name": "Object not embedded accessibly - wmode parameter not set to window",
+   "page": "tests/html-object-not-embedded-accessibly-wmode-parameter-not-set-to-window.html",
+   "subjects": [
+    "object"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": [
+    "color-contrast"
+   ]
+  },
+  {
+   "category": "HTML",
+   "name": "Spacer image found",
+   "page": "tests/html-spacer-image-found.html",
+   "subjects": [
+    "spacer"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "HTML",
+   "name": "Inline style adds colour",
+   "page": "tests/html-inline-style-adds-colour.html",
+   "subjects": [
+    "inline-style"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "HTML",
+   "name": "Start and close tags don't match",
+   "page": "tests/html-start-and-close-tags-dont-match.html",
+   "subjects": [
+    "parse"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "HTML",
+   "name": "PRE element without CODE element inside it",
+   "page": "tests/html-pre-element-without-code-element-inside-it.html",
+   "subjects": [
+    "pre"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "category": "HTML",
+   "name": "Deprecated font element",
+   "page": "tests/html-deprecated-font-element.html",
+   "subjects": [
+    "deprecated"
+   ],
+   "found": {
+    "critwall": [],
+    "axe": [],
+    "axeAsks": []
+   },
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "h1",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  }
+ ]
+}

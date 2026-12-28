@@ -196,6 +196,7 @@ export function targets(win: Win): Raw[] {
   return out;
 }
 
+const textIn = (win: Win, box: Element) => walk(box).filter((e) => ownText(e) !== '' && !css(win, e).display.startsWith('inline'));
 const TWO_WAYS = ['table', 'pre', 'code', 'svg', 'canvas', 'video', 'iframe', 'math', 'textarea', 'object', 'embed'];
 
 export interface Reflow {
@@ -210,6 +211,27 @@ export function reflow(win: Win): Reflow {
   const root = win.document.scrollingElement ?? win.document.documentElement;
   const wide = win.document.documentElement.clientWidth;
   const facts: Reflow = { page: root.scrollWidth, window: wide, raws: [], allowed: [] };
+  // Running text in a box that scrolls sideways has to be read back and forth, line by line.
+  for (const box of walk(win.document.body)) {
+    const o = css(win, box).overflowX;
+    if ((o !== 'auto' && o !== 'scroll') || box.scrollWidth <= box.clientWidth + 8 || !seen(win, box) || within(box, (e) => TWO_WAYS.includes(tag(e))))
+      continue;
+    const text = textIn(win, box).find(
+      (e) =>
+        e.getBoundingClientRect().width > box.clientWidth + 8 &&
+        squash((e as HTMLElement).innerText).length > 80 &&
+        !within(e, (x) => TWO_WAYS.includes(tag(x))),
+    );
+    if (text)
+      facts.raws.push(
+        raw(win, 'sideways-scroll', text, {
+          measured: `lines ${Math.round(text.getBoundingClientRect().width)} px long in a box ${box.clientWidth} px wide that scrolls sideways`,
+          limit: `${box.clientWidth} px`,
+          fix: 'Let the text wrap to the width of its box.',
+          group: 'box',
+        }),
+      );
+  }
   if (root.scrollWidth <= wide + 1) return facts;
   const past = walk(win.document.body).filter((el) => {
     if (!seen(win, el)) return false;
@@ -280,7 +302,7 @@ export function colourAlone(win: Win): Raw[] {
     while (block && css(win, block).display.startsWith('inline')) block = up(block);
     if (!block || !words || within(el, (e) => tag(e) === 'nav')) continue;
     const beside = ownText(block);
-    if (beside.replace(/[^\p{L}]/gu, '').length < 20 || css(win, el).display !== 'inline') continue;
+    if (beside.replace(/[^\p{L}]/gu, '').length < 8 || css(win, el).display !== 'inline') continue;
     const [s, b] = [css(win, el), css(win, block)];
     const marked = (e: Element) => {
       const c = css(win, e);
@@ -298,10 +320,13 @@ export function colourAlone(win: Win): Raw[] {
     const [mine, theirs] = [parseColour(s.color), parseColour(b.color)];
     if (!mine || !theirs) continue;
     const c = contrast(over(mine, bg), over(theirs, bg));
-    if (c >= 3 || c < 1.02) continue;
+    if (c >= 3) continue;
     out.push(
       raw(win, 'link-colour-only', el, {
-        measured: `${hex(over(mine, bg))} beside ${hex(over(theirs, bg))}: contrast ${ratio(c)}, no underline`,
+        measured:
+          c < 1.02
+            ? `the colour of the text around it, ${hex(over(mine, bg))}, and no underline`
+            : `${hex(over(mine, bg))} beside ${hex(over(theirs, bg))}: contrast ${ratio(c)}, no underline`,
         limit: 'an underline, or contrast 3 with the text around it',
         fix: 'Underline links that sit in text.',
         group: hex(over(mine, bg)),

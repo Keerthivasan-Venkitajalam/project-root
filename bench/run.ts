@@ -50,7 +50,9 @@ async function both(browser: Browser, url: string): Promise<Pick<Row, 'critwall'
   const stage = await openStage(browser, { url });
   try {
     await stage.page.evaluate(readFileSync('node_modules/axe-core/axe.min.js', 'utf8'));
-    const axe = await stage.page.evaluate(() => (globalThis as unknown as { axe: { run: (o: object) => Promise<AxeResults> } }).axe.run({ resultTypes: ['violations', 'incomplete'] }));
+    const axe = await stage.page.evaluate(() =>
+      (globalThis as unknown as { axe: { run: (o: object) => Promise<AxeResults> } }).axe.run({ resultTypes: ['violations', 'incomplete'] }),
+    );
     const r = await review(stage, { version: 'bench' });
     const here = (at: string) => stage.page.evaluate(find, at);
     const ours = async (list: typeof r.findings): Promise<Said[]> => {
@@ -67,7 +69,14 @@ async function both(browser: Browser, url: string): Promise<Pick<Row, 'critwall'
       const at = v.nodes.map((n) => String(n.target.flat()[0]));
       const hits: string[] = [];
       for (const a of at) if (await here(a)) hits.push(a);
-      theirs.push({ rule: v.id, weight: v.impact ?? '', at: hits[0] ?? at[0] ?? '', says: v.nodes[0]?.failureSummary?.split('\n').slice(1).join(' ').trim() || v.help, places: v.nodes.length, here: hits.length > 0 });
+      theirs.push({
+        rule: v.id,
+        weight: v.impact ?? '',
+        at: hits[0] ?? at[0] ?? '',
+        says: v.nodes[0]?.failureSummary?.split('\n').slice(1).join(' ').trim() || v.help,
+        places: v.nodes.length,
+        here: hits.length > 0,
+      });
     }
     return { critwall: await ours(r.findings), objected: await ours(r.objected), axe: theirs, axeAsks: axe.incomplete.map((v) => v.id) };
   } finally {
@@ -79,13 +88,28 @@ function save(what: string, rows: Row[], browser: Browser) {
   mkdirSync('bench/results', { recursive: true });
   const changed = (() => {
     try {
-      execFileSync('git', ['diff', '--quiet', frozen.engine, '--', 'src/page', 'src/reviewers', 'src/coordinator.ts', 'src/contrast.ts', 'src/colour.ts', 'src/rules.ts', 'src/stage/browser.ts']);
+      execFileSync('git', [
+        'diff',
+        '--quiet',
+        frozen.engine,
+        '--',
+        'src/page',
+        'src/reviewers',
+        'src/coordinator.ts',
+        'src/contrast.ts',
+        'src/colour.ts',
+        'src/rules.ts',
+        'src/stage/browser.ts',
+      ]);
       return false;
     } catch {
       return true;
     }
   })();
-  writeFileSync(fileOf(what), `${JSON.stringify({ label, engine: frozen.engine, engineChangedSince: changed, axe: frozen.axe, browser: browser.version(), rows }, null, 1)}\n`);
+  writeFileSync(
+    fileOf(what),
+    `${JSON.stringify({ label, engine: frozen.engine, engineChangedSince: changed, axe: frozen.axe, browser: browser.version(), rows }, null, 1)}\n`,
+  );
 }
 
 async function planted(from: number, to: number) {
@@ -94,7 +118,15 @@ async function planted(from: number, to: number) {
     execFileSync('git', ['clone', '-q', 'https://github.com/alphagov/accessibility-tool-audit', root]);
     execFileSync('git', ['-C', root, 'checkout', '-q', frozen.set]);
   }
-  const types: Record<string, string> = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.gif': 'image/gif', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
+  const types: Record<string, string> = {
+    '.html': 'text/html',
+    '.css': 'text/css',
+    '.js': 'text/javascript',
+    '.png': 'image/png',
+    '.gif': 'image/gif',
+    '.jpg': 'image/jpeg',
+    '.svg': 'image/svg+xml',
+  };
   const server = createServer((q, s) => {
     const file = join(root, normalize(decodeURIComponent(new URL(q.url!, 'http://x').pathname)));
     if (!existsSync(file) || extname(file) === '') {
@@ -108,7 +140,9 @@ async function planted(from: number, to: number) {
   await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
   const cases = read<Case[]>('bench/cases.json');
-  const about = read<Record<'critwall' | 'axe', Record<string, string[]>>>('bench/subjects.json');
+  const about = read<Record<'critwall' | 'critwall-tuned' | 'axe', Record<string, string[]>>>('bench/subjects.json');
+  // Rules made after the frozen first run have their subjects in a list of their own.
+  if (label !== 'first') Object.assign(about.critwall, about['critwall-tuned']);
   const rows: Row[] = existsSync(fileOf('planted')) ? read<{ rows: Row[] }>(fileOf('planted')).rows : [];
   const browser = await launch();
   for (let i = from; i < Math.min(to, cases.length); i++) {
@@ -154,9 +188,15 @@ function score() {
   }
   console.log(`| **All** | **${p.rows.length}** | **${n(p.rows, 'critwall')}** | **${n(p.rows, 'axe')}** |`);
   const only = (a: 'critwall' | 'axe', b: 'critwall' | 'axe') => p.rows.filter((r) => r.found![a].length && !r.found![b].length);
-  console.log(`\nBoth ${p.rows.filter((r) => r.found!.axe.length && r.found!.critwall.length).length}, only ours ${only('critwall', 'axe').length}, only axe ${only('axe', 'critwall').length}, neither ${p.rows.filter((r) => !r.found!.axe.length && !r.found!.critwall.length).length}`);
+  console.log(
+    `\nBoth ${p.rows.filter((r) => r.found!.axe.length && r.found!.critwall.length).length}, only ours ${only('critwall', 'axe').length}, only axe ${only('axe', 'critwall').length}, neither ${p.rows.filter((r) => !r.found!.axe.length && !r.found!.critwall.length).length}`,
+  );
   console.log(`axe asks a person in ${p.rows.filter((r) => !r.found!.axe.length && r.found!.axeAsks.length).length} more`);
-  console.log(`Only axe:\n${only('axe', 'critwall').map((r) => `- ${r.name} (${r.found!.axe.join(', ')})`).join('\n')}`);
+  console.log(
+    `Only axe:\n${only('axe', 'critwall')
+      .map((r) => `- ${r.name} (${r.found!.axe.join(', ')})`)
+      .join('\n')}`,
+  );
 }
 
 const [what, a, b] = process.argv.slice(2);

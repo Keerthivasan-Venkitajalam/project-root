@@ -21,7 +21,8 @@ export const flow: Reviewer = {
       const other = await stage.at(PHONE, (p) => p.probe('bigger', f.places[0]!.selector));
       return other ? { verdict: 'objects', how: 'looked for another way there', measured: `a larger link goes to the same address: ${other}` } : null;
     },
-    async 'sideways-scroll'(stage) {
+    async 'sideways-scroll'(stage, f) {
+      if (f.measured.startsWith('lines')) return null; // a box that scrolls, not the page
       const x = await once(stage, 'push', () => stage.at(ZOOMED, (p) => p.probe('push')));
       return x > 0
         ? { verdict: 'confirms', how: 'pushed the page sideways', measured: `it moved ${x} px` }

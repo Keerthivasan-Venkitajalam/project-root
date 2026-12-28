@@ -43,8 +43,11 @@ export async function openStage(browser: Browser, open: Open): Promise<Stage & {
   });
   const page = await context.newPage();
   page.on('dialog', (d) => void d.dismiss().catch(() => undefined));
+  const tried: string[] = [];
   context.on('page', (p) => {
-    if (p !== page) void p.close().catch(() => undefined);
+    if (p === page) return;
+    tried.push('opened a window');
+    void p.close().catch(() => undefined);
   });
   const timeout = open.timeout ?? 30_000;
   try {
@@ -58,7 +61,9 @@ export async function openStage(browser: Browser, open: Open): Promise<Stage & {
     // From here on the page stays where it is, and nothing leaves it.
     await page.route('**/*', (route) => {
       const q = route.request();
-      return (q.isNavigationRequest() && q.frame() === page.mainFrame()) || q.method() !== 'GET' ? route.abort('aborted') : route.continue();
+      const leaves = q.isNavigationRequest() && q.frame() === page.mainFrame();
+      if (leaves) tried.push(q.method() === 'GET' ? 'went to another page' : 'sent the form');
+      return leaves || q.method() !== 'GET' ? route.abort('aborted') : route.continue();
     });
     await page.evaluate(await pageScript());
     await page.evaluate(() => (globalThis as unknown as { __critwall: (n: string, a: unknown[]) => void }).__critwall('sheet', ['steady', true]));
@@ -79,6 +84,7 @@ export async function openStage(browser: Browser, open: Open): Promise<Stage & {
     probe: (name, ...args) =>
       page.evaluate(([n, a]) => (globalThis as unknown as { __critwall: (n: unknown, a: unknown) => never }).__critwall(n, a), [name, args] as const),
     press: (key) => page.keyboard.press(key),
+    tried: async () => [...tried.splice(0), ...((await held.probe('windows')) ? ['opened a window'] : [])],
     view: async (b) => {
       const { width, height } = page.viewportSize()!;
       const x = Math.max(0, Math.floor(b.x));
