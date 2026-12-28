@@ -8,7 +8,7 @@ Pin up a web page. Four reviewers measure it together, check each other and agre
 </picture>
 
 ```bash
-npx github:Keerthivasan-Venkitajalam/project-root https://example.org
+npx github:Keerthivasan-Venkitajalam/critwall https://example.org
 ```
 
 It uses the Chrome or Edge you already have. No key, no account, nothing uploaded.
@@ -67,7 +67,7 @@ It ends with 1 when something stops someone, and with 2 when the review could no
   "mcpServers": {
     "critwall": {
       "command": "npx",
-      "args": ["github:Keerthivasan-Venkitajalam/project-root", "mcp"]
+      "args": ["github:Keerthivasan-Venkitajalam/critwall", "mcp"]
     }
   }
 }

@@ -17,7 +17,7 @@
 <header class="top">
   <a class="brand" href="#top"><img src="icon.svg" alt="" width="32" height="32">critwall</a>
   <nav aria-label="On this page"><a href="#proof">Proof</a><a href="#use">Use it</a><a href="#limits">Limits</a></nav>
-  <a class="code" href="https://github.com/Keerthivasan-Venkitajalam/project-root"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>GitHub</a>
+  <a class="code" href="https://github.com/Keerthivasan-Venkitajalam/critwall"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>GitHub</a>
 </header>
 
 <main id="top">
@@ -84,7 +84,7 @@
         <tr><th scope="row">False alarms on {{goodPages}} known good pages, first run</th><td>{{falseOurs}} of {{reportsOurs}} reports</td><td>{{falseAxe}} of {{reportsAxe}} reports</td></tr>
       </tbody>
     </table></div>
-    <p class="wide">axe-core raised no false alarm and still does things critwall does not, such as checking empty table headers. Use both. Verdicts on the good pages were given by the people who make critwall, so every one is published with its reason. <a href="https://github.com/Keerthivasan-Venkitajalam/project-root/tree/main/bench">Plan, pages and verdicts</a></p>
+    <p class="wide">axe-core raised no false alarm and still does things critwall does not, such as checking empty table headers. Use both. Verdicts on the good pages were given by the people who make critwall, so every one is published with its reason. <a href="https://github.com/Keerthivasan-Venkitajalam/critwall/tree/main/bench">Plan, pages and verdicts</a></p>
   </section>
 
   <section class="split">
@@ -99,12 +99,12 @@
     <h2>Use it on a real address</h2>
     <div>
     <p>From the command line the page opens in the Chrome or Edge you already have. Only there can the reviewers press keys and read pixels.</p>
-    <pre tabindex="0"><code>npx github:Keerthivasan-Venkitajalam/project-root https://example.org</code></pre>
+    <pre tabindex="0"><code>npx github:Keerthivasan-Venkitajalam/critwall https://example.org</code></pre>
     <p>Add <code>--html review.html</code> for a report with the page, the marks and a picture of every finding.</p>
     <h3>In a coding agent</h3>
     <pre tabindex="0"><code>{ "mcpServers": { "critwall": {
   "command": "npx",
-  "args": ["github:Keerthivasan-Venkitajalam/project-root", "mcp"] } } }</code></pre>
+  "args": ["github:Keerthivasan-Venkitajalam/critwall", "mcp"] } } }</code></pre>
     <h3>In a build</h3>
     <p>It ends with 1 when something stops someone. Choose another bar with <code>--fail-on</code>. A second review of the same page says what is fixed, what is new and what is still there.</p>
     </div>

@@ -14,11 +14,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Keerthivasan-Venkitajalam/project-root.git"
+    "url": "git+https://github.com/Keerthivasan-Venkitajalam/critwall.git"
   },
-  "homepage": "https://github.com/Keerthivasan-Venkitajalam/project-root#readme",
+  "homepage": "https://github.com/Keerthivasan-Venkitajalam/critwall#readme",
   "bugs": {
-    "url": "https://github.com/Keerthivasan-Venkitajalam/project-root/issues"
+    "url": "https://github.com/Keerthivasan-Venkitajalam/critwall/issues"
   },
   "type": "module",
   "bin": {

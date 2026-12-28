@@ -23,6 +23,6 @@ The project starts again as critwall (1.0.0, not released yet). The idea is the 
 Everything below was never finished or never needed for a design review. The last commit that has it is `6a50c6f`.
 
 - The Python agents that asked OpenAI for an opinion. They needed a paid key and could not show what an opinion was based on.
-- The Zig server. It did not build: `docker-compose` copied a `build.zig` that was never in the repository, and with Zig 0.11 the build stopped at `addImport` ([issue 1](https://github.com/Keerthivasan-Venkitajalam/project-root/issues/1)). With the server gone, the reason for that issue is gone.
+- The Zig server. It did not build: `docker-compose` copied a `build.zig` that was never in the repository, and with Zig 0.11 the build stopped at `addImport` ([issue 1](https://github.com/Keerthivasan-Venkitajalam/critwall/issues/1)). With the server gone, the reason for that issue is gone.
 - Redis, the Solana program, Docker Compose, Prometheus, the deployment workflow and the React page. The memory is now a plain file next to your work.
 - Claims in the README that nothing in the repository backed up.
