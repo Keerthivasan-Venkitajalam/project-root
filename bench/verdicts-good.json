@@ -1,0 +1,797 @@
+[
+ {
+  "page": "https://www.w3.org/WAI/demos/bad/after/home.html",
+  "critwall": [
+   {
+    "rule": "target-small",
+    "says": "94 × 20 px, with “Accessible Home Page Report” 8 px from its middle",
+    "at": "li:nth-of-type(1) > a:nth-of-type(2)",
+    "true": true,
+    "why": "Under 24 px, and the 24 px circle meets the next target. The page is older than this rule (WCAG 2.2)."
+   },
+   {
+    "rule": "field-label",
+    "says": "named “Explore Site by Topic:” for screen readers, nothing to see",
+    "at": "#qkmenu",
+    "true": false,
+    "why": "The field is named for screen readers, and its first option or the words around it tell sighted people what it is. W3C counts the page as conforming."
+   },
+   {
+    "rule": "sideways-scroll",
+    "says": "the page is 768 px wide in a 320 px window. This reaches 342 px",
+    "at": "li:nth-of-type(2) > div > ul > li:nth-of-type(1) > a:nth-of-type(1)",
+    "true": true,
+    "why": "The page is wider than a 320 px window and moved when pushed. The rule is from WCAG 2.1."
+   }
+  ],
+  "look": 5,
+  "axe": [
+   {
+    "rule": "landmark-one-main",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "region",
+    "at": "#logos",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ },
+ {
+  "page": "https://www.w3.org/WAI/demos/bad/after/news.html",
+  "critwall": [
+   {
+    "rule": "target-small",
+    "says": "94 × 20 px, with “Accessible News Page Report” 8 px from its middle",
+    "at": "li:nth-of-type(1) > a:nth-of-type(2)",
+    "true": true,
+    "why": "Under 24 px, and the 24 px circle meets the next target. The page is older than this rule (WCAG 2.2)."
+   },
+   {
+    "rule": "field-label",
+    "says": "named “Explore Site by Topic:” for screen readers, nothing to see",
+    "at": "#qkmenu",
+    "true": false,
+    "why": "The field is named for screen readers, and its first option or the words around it tell sighted people what it is. W3C counts the page as conforming."
+   },
+   {
+    "rule": "sideways-scroll",
+    "says": "the page is 768 px wide in a 320 px window. This reaches 423 px",
+    "at": "li:nth-of-type(3) > div > ul > li:nth-of-type(1) > a:nth-of-type(1)",
+    "true": true,
+    "why": "The page is wider than a 320 px window and moved when pushed. The rule is from WCAG 2.1."
+   }
+  ],
+  "look": 5,
+  "axe": [
+   {
+    "rule": "landmark-one-main",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "region",
+    "at": "#logos",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ },
+ {
+  "page": "https://www.w3.org/WAI/demos/bad/after/tickets.html",
+  "critwall": [
+   {
+    "rule": "target-small",
+    "says": "94 × 20 px, with “Accessible Tickets Page Report” 8 px from its middle",
+    "at": "li:nth-of-type(1) > a:nth-of-type(2)",
+    "true": true,
+    "why": "Under 24 px, and the 24 px circle meets the next target. The page is older than this rule (WCAG 2.2)."
+   },
+   {
+    "rule": "field-label",
+    "says": "named “Explore Site by Topic:” for screen readers, nothing to see",
+    "at": "#qkmenu",
+    "true": false,
+    "why": "The field is named for screen readers, and its first option or the words around it tell sighted people what it is. W3C counts the page as conforming."
+   },
+   {
+    "rule": "sideways-scroll",
+    "says": "the page is 768 px wide in a 320 px window. This reaches 331 px",
+    "at": "li:nth-of-type(1) > a:nth-of-type(2)",
+    "true": true,
+    "why": "The page is wider than a 320 px window and moved when pushed. The rule is from WCAG 2.1."
+   }
+  ],
+  "look": 6,
+  "axe": [
+   {
+    "rule": "landmark-one-main",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "region",
+    "at": "#logos",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ },
+ {
+  "page": "https://www.w3.org/WAI/demos/bad/after/survey.html",
+  "critwall": [
+   {
+    "rule": "target-small",
+    "says": "94 × 20 px, with “Accessible Survey Page Report” 8 px from its middle",
+    "at": "li:nth-of-type(1) > a:nth-of-type(2)",
+    "true": true,
+    "why": "Under 24 px, and the 24 px circle meets the next target. The page is older than this rule (WCAG 2.2)."
+   },
+   {
+    "rule": "autocomplete",
+    "says": "no autocomplete",
+    "at": "#n",
+    "true": true,
+    "why": "The field asks for the person’s own name, email or phone and has no autocomplete. The rule is from WCAG 2.1."
+   },
+   {
+    "rule": "autocomplete",
+    "says": "no autocomplete",
+    "at": "#ev",
+    "true": true,
+    "why": "The field asks for the person’s own name, email or phone and has no autocomplete. The rule is from WCAG 2.1."
+   },
+   {
+    "rule": "autocomplete",
+    "says": "no autocomplete",
+    "at": "#em",
+    "true": true,
+    "why": "The field asks for the person’s own name, email or phone and has no autocomplete. The rule is from WCAG 2.1."
+   },
+   {
+    "rule": "field-label",
+    "says": "named “Explore Site by Topic:” for screen readers, nothing to see",
+    "at": "#qkmenu",
+    "true": false,
+    "why": "The field is named for screen readers, and its first option or the words around it tell sighted people what it is. W3C counts the page as conforming."
+   },
+   {
+    "rule": "field-label",
+    "says": "named “cities of the world” for screen readers, nothing to see",
+    "at": "#cc",
+    "true": false,
+    "why": "The field is named for screen readers, and its first option or the words around it tell sighted people what it is. W3C counts the page as conforming."
+   },
+   {
+    "rule": "sideways-scroll",
+    "says": "the page is 768 px wide in a 320 px window. This reaches 412 px",
+    "at": "li:nth-of-type(1) > a:nth-of-type(2)",
+    "true": true,
+    "why": "The page is wider than a 320 px window and moved when pushed. The rule is from WCAG 2.1."
+   }
+  ],
+  "look": 9,
+  "axe": [
+   {
+    "rule": "empty-table-header",
+    "at": "thead > tr > th:nth-child(1)",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "label-title-only",
+    "at": "#cc",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "landmark-one-main",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "region",
+    "at": "#logos",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ },
+ {
+  "page": "https://www.w3.org/WAI/ARIA/apg/patterns/accordion/examples/accordion/",
+  "critwall": [
+   {
+    "rule": "frame-title",
+    "says": "no title",
+    "at": "#at-support > iframe",
+    "true": true,
+    "why": "The frame has no title. axe-core says the same."
+   },
+   {
+    "rule": "autocomplete",
+    "says": "no autocomplete",
+    "at": "#cufc1",
+    "true": true,
+    "why": "The field asks for the person’s own name, email or phone and has no autocomplete. The rule is from WCAG 2.1."
+   },
+   {
+    "rule": "autocomplete",
+    "says": "no autocomplete",
+    "at": "#cufc3",
+    "true": true,
+    "why": "The field asks for the person’s own name, email or phone and has no autocomplete. The rule is from WCAG 2.1."
+   },
+   {
+    "rule": "autocomplete",
+    "says": "no autocomplete",
+    "at": "#cufc2",
+    "true": true,
+    "why": "The field asks for the person’s own name, email or phone and has no autocomplete. The rule is from WCAG 2.1."
+   },
+   {
+    "rule": "label-in-name",
+    "says": "shows “skip to content(alt+0)”, is called “Skip To Content, shortcut Alt + 0”",
+    "at": "#top > skip-to-content >> #id-skip-to-button",
+    "true": false,
+    "why": "The visible words are “Skip to content (Alt + 0)” and the name says the same with other punctuation and the word “shortcut”. Voice control finds it."
+   },
+   {
+    "rule": "sideways-scroll",
+    "says": "the page is 340 px wide in a 320 px window. This reaches 338 px",
+    "at": "#accordion1id",
+    "true": true,
+    "why": "The page is wider than a 320 px window and moved when pushed. The rule is from WCAG 2.1."
+   }
+  ],
+  "look": 9,
+  "axe": [
+   {
+    "rule": "frame-title",
+    "at": "iframe",
+    "true": true,
+    "why": "The frame has no title."
+   },
+   {
+    "rule": "landmark-no-duplicate-contentinfo",
+    "at": "#wai-site-footer",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "region",
+    "at": ".button-backtotop",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ },
+ {
+  "page": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-automatic/",
+  "critwall": [
+   {
+    "rule": "label-in-name",
+    "says": "shows “skip to content(alt+0)”, is called “Skip To Content, shortcut Alt + 0”",
+    "at": "#top > skip-to-content >> #id-skip-to-button",
+    "true": false,
+    "why": "The visible words are “Skip to content (Alt + 0)” and the name says the same with other punctuation and the word “shortcut”. Voice control finds it."
+   },
+   {
+    "rule": "cut-at-zoom",
+    "says": "9 px of the text is past the right edge",
+    "at": "#tab-2",
+    "true": true,
+    "why": "The tab hides what does not fit, and its words do not fit at this width."
+   },
+   {
+    "rule": "cut-at-zoom",
+    "says": "4 px of the text is past the right edge",
+    "at": "#tab-1",
+    "true": true,
+    "why": "The tab hides what does not fit, and its words do not fit at this width."
+   }
+  ],
+  "look": 7,
+  "axe": [
+   {
+    "rule": "landmark-no-duplicate-contentinfo",
+    "at": "#wai-site-footer",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "region",
+    "at": ".button-backtotop",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ },
+ {
+  "page": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/dialog/",
+  "critwall": [
+   {
+    "rule": "frame-title",
+    "says": "no title",
+    "at": "#at-support > iframe",
+    "true": true,
+    "why": "The frame has no title. axe-core says the same."
+   },
+   {
+    "rule": "label-in-name",
+    "says": "shows “skip to content(alt+0)”, is called “Skip To Content, shortcut Alt + 0”",
+    "at": "#top > skip-to-content >> #id-skip-to-button",
+    "true": false,
+    "why": "The visible words are “Skip to content (Alt + 0)” and the name says the same with other punctuation and the word “shortcut”. Voice control finds it."
+   }
+  ],
+  "look": 8,
+  "axe": [
+   {
+    "rule": "frame-title",
+    "at": "iframe",
+    "true": true,
+    "why": "The frame has no title."
+   },
+   {
+    "rule": "landmark-no-duplicate-contentinfo",
+    "at": "#wai-site-footer",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "region",
+    "at": ".button-backtotop",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ },
+ {
+  "page": "https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/examples/checkbox/",
+  "critwall": [
+   {
+    "rule": "label-in-name",
+    "says": "shows “skip to content(alt+0)”, is called “Skip To Content, shortcut Alt + 0”",
+    "at": "#top > skip-to-content >> #id-skip-to-button",
+    "true": false,
+    "why": "The visible words are “Skip to content (Alt + 0)” and the name says the same with other punctuation and the word “shortcut”. Voice control finds it."
+   }
+  ],
+  "look": 6,
+  "axe": [
+   {
+    "rule": "landmark-no-duplicate-contentinfo",
+    "at": "#wai-site-footer",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "region",
+    "at": ".button-backtotop",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ },
+ {
+  "page": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/",
+  "critwall": [
+   {
+    "rule": "label-in-name",
+    "says": "shows “skip to content(alt+0)”, is called “Skip To Content, shortcut Alt + 0”",
+    "at": "#top > skip-to-content >> #id-skip-to-button",
+    "true": false,
+    "why": "The visible words are “Skip to content (Alt + 0)” and the name says the same with other punctuation and the word “shortcut”. Voice control finds it."
+   },
+   {
+    "rule": "target-small",
+    "says": "19 × 30 px, with “State” 10 px from its middle",
+    "at": "#cb1-button",
+    "true": true,
+    "why": "Under 24 px, and the 24 px circle meets the next target. The page is older than this rule (WCAG 2.2)."
+   }
+  ],
+  "look": 6,
+  "axe": [
+   {
+    "rule": "landmark-no-duplicate-contentinfo",
+    "at": "#wai-site-footer",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "region",
+    "at": ".button-backtotop",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ },
+ {
+  "page": "https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/examples/breadcrumb/",
+  "critwall": [
+   {
+    "rule": "label-in-name",
+    "says": "shows “skip to content(alt+0)”, is called “Skip To Content, shortcut Alt + 0”",
+    "at": "#top > skip-to-content >> #id-skip-to-button",
+    "true": false,
+    "why": "The visible words are “Skip to content (Alt + 0)” and the name says the same with other punctuation and the word “shortcut”. Voice control finds it."
+   }
+  ],
+  "look": 7,
+  "axe": [
+   {
+    "rule": "landmark-no-duplicate-contentinfo",
+    "at": "#wai-site-footer",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "region",
+    "at": ".button-backtotop",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ },
+ {
+  "page": "https://design-system.service.gov.uk/components/accordion/default/index.html",
+  "critwall": [],
+  "look": 0,
+  "axe": [
+   {
+    "rule": "landmark-one-main",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "page-has-heading-one",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ },
+ {
+  "page": "https://design-system.service.gov.uk/components/breadcrumbs/default/index.html",
+  "critwall": [
+   {
+    "rule": "link-dead",
+    "says": "href=\"#\"",
+    "at": "li:nth-of-type(2) > a",
+    "true": true,
+    "why": "The address is “#”. It is a placeholder in an example, and it goes nowhere."
+   },
+   {
+    "rule": "link-dead",
+    "says": "href=\"#\"",
+    "at": "li:nth-of-type(3) > a",
+    "true": true,
+    "why": "The address is “#”. It is a placeholder in an example, and it goes nowhere."
+   },
+   {
+    "rule": "link-dead",
+    "says": "href=\"#\"",
+    "at": "li:nth-of-type(1) > a",
+    "true": true,
+    "why": "The address is “#”. It is a placeholder in an example, and it goes nowhere."
+   }
+  ],
+  "look": 0,
+  "axe": [
+   {
+    "rule": "landmark-one-main",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "page-has-heading-one",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ },
+ {
+  "page": "https://design-system.service.gov.uk/components/button/default/index.html",
+  "critwall": [],
+  "look": 0,
+  "axe": [
+   {
+    "rule": "landmark-one-main",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "page-has-heading-one",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ },
+ {
+  "page": "https://design-system.service.gov.uk/components/checkboxes/default/index.html",
+  "critwall": [],
+  "look": 0,
+  "axe": [
+   {
+    "rule": "landmark-one-main",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "region",
+    "at": ".govuk-form-group",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ },
+ {
+  "page": "https://design-system.service.gov.uk/components/date-input/default/index.html",
+  "critwall": [],
+  "look": 0,
+  "axe": [
+   {
+    "rule": "landmark-one-main",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "region",
+    "at": "body > .govuk-form-group",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ },
+ {
+  "page": "https://design-system.service.gov.uk/components/error-summary/default/index.html",
+  "critwall": [],
+  "look": 0,
+  "axe": [
+   {
+    "rule": "landmark-one-main",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "page-has-heading-one",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ },
+ {
+  "page": "https://design-system.service.gov.uk/components/file-upload/default/index.html",
+  "critwall": [],
+  "look": 0,
+  "axe": [
+   {
+    "rule": "landmark-one-main",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "page-has-heading-one",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "region",
+    "at": "div",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ },
+ {
+  "page": "https://design-system.service.gov.uk/components/radios/default/index.html",
+  "critwall": [],
+  "look": 0,
+  "axe": [
+   {
+    "rule": "landmark-one-main",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "region",
+    "at": ".govuk-form-group",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ },
+ {
+  "page": "https://design-system.service.gov.uk/components/select/default/index.html",
+  "critwall": [],
+  "look": 0,
+  "axe": [
+   {
+    "rule": "landmark-one-main",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "page-has-heading-one",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "region",
+    "at": "div",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ },
+ {
+  "page": "https://design-system.service.gov.uk/components/summary-list/default/index.html",
+  "critwall": [
+   {
+    "rule": "link-dead",
+    "says": "href=\"#\"",
+    "at": "li:nth-of-type(2) > a",
+    "true": true,
+    "why": "The address is “#”. It is a placeholder in an example, and it goes nowhere."
+   },
+   {
+    "rule": "link-dead",
+    "says": "href=\"#\"",
+    "at": "div:nth-of-type(1) > dd:nth-of-type(2) > a",
+    "true": true,
+    "why": "The address is “#”. It is a placeholder in an example, and it goes nowhere."
+   },
+   {
+    "rule": "link-dead",
+    "says": "href=\"#\"",
+    "at": "div:nth-of-type(2) > dd:nth-of-type(2) > a",
+    "true": true,
+    "why": "The address is “#”. It is a placeholder in an example, and it goes nowhere."
+   },
+   {
+    "rule": "link-dead",
+    "says": "href=\"#\"",
+    "at": "li:nth-of-type(1) > a",
+    "true": true,
+    "why": "The address is “#”. It is a placeholder in an example, and it goes nowhere."
+   },
+   {
+    "rule": "link-dead",
+    "says": "href=\"#\"",
+    "at": "div:nth-of-type(3) > dd:nth-of-type(2) > a",
+    "true": true,
+    "why": "The address is “#”. It is a placeholder in an example, and it goes nowhere."
+   }
+  ],
+  "look": 0,
+  "axe": [
+   {
+    "rule": "landmark-one-main",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "page-has-heading-one",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "region",
+    "at": "dl",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ },
+ {
+  "page": "https://design-system.service.gov.uk/components/table/default/index.html",
+  "critwall": [],
+  "look": 0,
+  "axe": [
+   {
+    "rule": "landmark-one-main",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "page-has-heading-one",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "region",
+    "at": "table",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ },
+ {
+  "page": "https://design-system.service.gov.uk/components/tabs/default/index.html",
+  "critwall": [],
+  "look": 0,
+  "axe": [
+   {
+    "rule": "landmark-one-main",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "page-has-heading-one",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "region",
+    "at": "#past-day",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ },
+ {
+  "page": "https://design-system.service.gov.uk/components/text-input/default/index.html",
+  "critwall": [],
+  "look": 0,
+  "axe": [
+   {
+    "rule": "landmark-one-main",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "region",
+    "at": "div",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ },
+ {
+  "page": "https://design-system.service.gov.uk/components/textarea/default/index.html",
+  "critwall": [],
+  "look": 0,
+  "axe": [
+   {
+    "rule": "landmark-one-main",
+    "at": "html",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   },
+   {
+    "rule": "region",
+    "at": ".govuk-form-group",
+    "true": true,
+    "why": "The page is as described. This is one of axe-core’s best practices, not a WCAG failure."
+   }
+  ]
+ }
+]

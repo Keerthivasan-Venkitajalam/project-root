@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weir Lane Rowing Club</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.55 "Segoe UI",Helvetica,Arial,sans-serif;color:#001524;background:#fff}
+.top{display:flex;align-items:center;gap:28px;padding:20px 72px}.brand{font-size:22px;font-weight:700;margin-right:auto}
+.wrap{padding:0 72px}
+.top a{color:#98a6ad;text-decoration:none;font-size:15px}
+.hero{display:grid;grid-template-columns:1fr 520px;gap:56px;align-items:center;padding:24px 72px 64px}
+h1{font-size:56px;line-height:1.08;margin:0 0 16px;letter-spacing:-.02em}
+.lead{font-size:20px;color:#8c9aa1;margin:0 0 32px;max-width:30em}
+.btn{display:inline-block;background:#e4572e;color:#fff;font-weight:700;font-size:17px;border:0;padding:14px 28px;border-radius:6px;text-decoration:none}
+.btn.two{background:#e2562c}
+.hero svg,.hero img{width:100%;height:auto;display:block;border-radius:6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{border:1px solid #d5dcdf;border-radius:6px;padding:24px}
+h4{font-size:20px;margin:0 0 8px}.card p{margin:0 0 16px}
+.card a{color:#15616d}
+.times{margin:64px 0;width:100%;border-collapse:collapse}
+.times td{border-bottom:1px solid #d5dcdf;padding:12px 8px}
+.news{background:#001524;color:#fff;padding:40px 72px;display:flex;gap:16px;align-items:center}
+.news p{margin:0 auto 0 0;font-size:20px}
+.news input{font-size:17px;padding:12px;width:300px;border:0;border-radius:6px}
+.foot{padding:24px 72px;font-size:14px;color:#47575f}
+.foot a{color:#47575f;font-size:11px;margin-right:4px}
+@media(max-width:700px){.hero,.cards{grid-template-columns:1fr;padding-left:20px;padding-right:20px}.top,.wrap,.news,.foot{padding-left:20px;padding-right:20px}.top{flex-wrap:wrap}.news{flex-wrap:wrap}h1{font-size:40px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="brand">Weir Lane</div><a href="/boats">Boats</a><a href="/times">Times</a><a href="/crew">Crew</a><a href="/contact">Contact</a></div>
+<div class="hero"><div><h1>Row before the city wakes up</h1><p class="lead">Six in the morning, flat water, eight people breathing in time. New rowers are welcome all year.</p><a class="btn" href="/join">Join the club</a> <a class="btn two" href="#trial">Book a trial</a></div><img src="data:image/svg+xml,%3Csvg%20viewBox=%220%200%20560%20420%22%20xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect%20width=%22560%22%20height=%22420%22%20fill=%22%23f7c59f%22/%3E%3Ccircle%20cx=%22418%22%20cy=%22120%22%20r=%2254%22%20fill=%22%23fff3e2%22/%3E%3Cpath%20d=%22M0%20190l90-46%2070%2034%2096-62%20110%2070%2084-36%20110%2044v60H0z%22%20fill=%22%232f5d62%22/%3E%3Crect%20y=%22222%22%20width=%22560%22%20height=%22198%22%20fill=%22%2315616d%22/%3E%3Cpath%20d=%22M0%20262h210M260%20250h300M60%20300h180M330%20312h230M0%20352h140M200%20370h260%22%20stroke=%22%237fb7be%22%20stroke-width=%225%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M70%20330c120%2026%20300%2026%20430-6-20%2034-120%2046-220%2046S100%20362%2070%20330z%22%20fill=%22%23fff%22/%3E%3Cpath%20d=%22M150%20322l-60%2066M250%20332l-56%2072M350%20332l-50%2072M440%20322l-44%2066%22%20stroke=%22%23ffe8d1%22%20stroke-width=%227%22%20stroke-linecap=%22round%22/%3E%3Cg%20fill=%22%23001524%22%3E%3Ccircle%20cx=%22176%22%20cy=%22276%22%20r=%2215%22/%3E%3Ccircle%20cx=%22276%22%20cy=%22284%22%20r=%2215%22/%3E%3Ccircle%20cx=%22376%22%20cy=%22282%22%20r=%2215%22/%3E%3Cpath%20d=%22M156%20336l10-42h24l16%2044zM256%20344l10-42h24l16%2042zM356%20342l10-42h24l16%2040z%22/%3E%3C/g%3E%3C/svg%3E"></div>
+<div class="wrap"><div class="cards">
+<div class="card"><h4>Learn to row</h4><p>Four Saturdays with a coach and a very stable boat.</p><a href="/learn">Read more</a></div>
+<div class="card"><h4>Masters crew</h4><p>For people over 27 who still like to lose sleep.</p><a href="/masters">Read more</a></div>
+<div class="card"><h4>Hire a boat</h4><p>Doubles and quads, by the hour, from April on.</p><a href="/hire">Read more</a></div>
+</div>
+<table class="times"><tr><td>Day</td><td>Learn to row</td><td>Masters crew</td><td>Open water</td></tr><tr><td>Tuesday</td><td>18:00</td><td>06:00</td><td>19:30</td></tr><tr><td>Saturday</td><td>09:00</td><td>07:00</td><td>11:00</td></tr></table></div>
+<form class="news" action="/news"><p>One letter a month, about the river.</p><input name="mail" placeholder="Your email"><button class="btn">Send it to me</button></form>
+<div class="foot">Weir Lane 4, by the lock. <a href="/i">IG</a><a href="/f">FB</a><a href="/s">ST</a></div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Normalise text to LF in the repository; binaries are never touched.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
+package-lock.json linguist-generated=true -diff

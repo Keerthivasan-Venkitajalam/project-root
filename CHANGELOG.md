@@ -1,0 +1,28 @@
+# Changelog
+
+The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+The project starts again as critwall (1.0.0, not released yet). The idea is the same: a coordinator and four specialists look at one design together, share what they see and agree on one answer. What changed is that they may only say what they measured.
+
+### Added
+
+- One engine that runs inside a real page: 67 checks by four reviewers (aesthetic, UX flow, accessibility, persona). Every finding names the element, the measurement, the limit with its source, and the change to make.
+- A coordinator that runs the four at once over a shared board, merges what is the same, asks a second reviewer to measure in its own way, takes contradicted findings off the list and says why, and ranks by who is stopped and how hard the repair is.
+- A command line that uses the Chrome or Edge you have, with a report as one HTML file, JSON, exit codes for a build, and a memory: a second review says what is fixed, new and still there.
+- An MCP server over stdin and stdout: `review_page`, `show_finding`, `list_checks`.
+- A website where the reviewers work on an example or on pasted HTML, inside the tab.
+- `--words`: a model may rephrase the findings. A sentence that does not point at a finding, or has a number the finding does not have, is dropped. Off by default.
+- Pages that send you on by themselves are followed, and the one they end on is reviewed.
+- Text from a reviewed page cannot steer a terminal, and a report runs no script but its own.
+- A comparison with axe-core on 142 pages with planted faults and 24 known good pages, with the plan committed before the first run, and every verdict published.
+
+### Removed
+
+Everything below was never finished or never needed for a design review. The last commit that has it is `6a50c6f`.
+
+- The Python agents that asked OpenAI for an opinion. They needed a paid key and could not show what an opinion was based on.
+- The Zig server. It did not build: `docker-compose` copied a `build.zig` that was never in the repository, and with Zig 0.11 the build stopped at `addImport` ([issue 1](https://github.com/Keerthivasan-Venkitajalam/project-root/issues/1)). With the server gone, the reason for that issue is gone.
+- Redis, the Solana program, Docker Compose, Prometheus, the deployment workflow and the React page. The memory is now a plain file next to your work.
+- Claims in the README that nothing in the repository backed up.

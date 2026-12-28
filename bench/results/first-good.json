@@ -1,0 +1,1627 @@
+{
+ "label": "first",
+ "engine": "6e9ce306c33d637436ba0eb6609c4adf56006f51",
+ "engineChangedSince": false,
+ "axe": "4.14.1",
+ "browser": "159.0.4402.78",
+ "rows": [
+  {
+   "page": "https://www.w3.org/WAI/demos/bad/after/home.html",
+   "critwall": [
+    {
+     "rule": "target-small",
+     "weight": "slows",
+     "at": "li:nth-of-type(1) > a:nth-of-type(2)",
+     "says": "94 × 20 px, with “Accessible Home Page Report” 8 px from its middle",
+     "places": 2,
+     "here": true
+    },
+    {
+     "rule": "field-label",
+     "weight": "slows",
+     "at": "#qkmenu",
+     "says": "named “Explore Site by Topic:” for screen readers, nothing to see",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "sideways-scroll",
+     "weight": "slows",
+     "at": "li:nth-of-type(2) > div > ul > li:nth-of-type(1) > a:nth-of-type(1)",
+     "says": "the page is 768 px wide in a 320 px window. This reaches 342 px",
+     "places": 39,
+     "here": true
+    },
+    {
+     "rule": "line-long",
+     "weight": "look",
+     "at": "#meta-footer > p:nth-of-type(1)",
+     "says": "about 84 characters on a line",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "text-tiny",
+     "weight": "look",
+     "at": "#footer > p",
+     "says": "9.8 px",
+     "places": 7,
+     "here": true
+    },
+    {
+     "rule": "colour-near",
+     "weight": "look",
+     "at": "div > input",
+     "says": "background #f0f0f0 (1×) and #eeeeee (5×), difference 0.4",
+     "places": 3,
+     "here": true
+    },
+    {
+     "rule": "main-missing",
+     "weight": "look",
+     "at": "html > body",
+     "says": "no <main>",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "type-count",
+     "weight": "look",
+     "at": "#footer > p > sup",
+     "says": "9 sizes: 14.4 px (43), 12 px (26), 9.8 px (6), 12.8 px (4), 28.8 px (1), 18.1 px (1), 24 px (1), 22.4 px (1), 8.2 px (1)",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "#logos",
+     "says": "Some page content is not contained by landmarks",
+     "places": 14,
+     "here": true
+    }
+   ],
+   "axeAsks": [
+    "color-contrast"
+   ]
+  },
+  {
+   "page": "https://www.w3.org/WAI/demos/bad/after/news.html",
+   "critwall": [
+    {
+     "rule": "target-small",
+     "weight": "slows",
+     "at": "li:nth-of-type(1) > a:nth-of-type(2)",
+     "says": "94 × 20 px, with “Accessible News Page Report” 8 px from its middle",
+     "places": 2,
+     "here": true
+    },
+    {
+     "rule": "field-label",
+     "weight": "slows",
+     "at": "#qkmenu",
+     "says": "named “Explore Site by Topic:” for screen readers, nothing to see",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "sideways-scroll",
+     "weight": "slows",
+     "at": "li:nth-of-type(3) > div > ul > li:nth-of-type(1) > a:nth-of-type(1)",
+     "says": "the page is 768 px wide in a 320 px window. This reaches 423 px",
+     "places": 42,
+     "here": true
+    },
+    {
+     "rule": "line-long",
+     "weight": "look",
+     "at": "#meta-footer > p:nth-of-type(1)",
+     "says": "about 84 characters on a line",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "text-tiny",
+     "weight": "look",
+     "at": "#footer > p",
+     "says": "9.8 px",
+     "places": 7,
+     "here": true
+    },
+    {
+     "rule": "colour-near",
+     "weight": "look",
+     "at": "div > input",
+     "says": "background #f0f0f0 (1×) and #eeeeee (5×), difference 0.4",
+     "places": 4,
+     "here": true
+    },
+    {
+     "rule": "main-missing",
+     "weight": "look",
+     "at": "html > body",
+     "says": "no <main>",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "type-count",
+     "weight": "look",
+     "at": "#footer > p > sup",
+     "says": "10 sizes: 14.4 px (43), 12 px (25), 9.8 px (6), 12.8 px (4), 22.4 px (4), 16 px (4), 28.8 px (1), 18.1 px (1), 24 px (1), 8.2 px (1)",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "#logos",
+     "says": "Some page content is not contained by landmarks",
+     "places": 14,
+     "here": true
+    }
+   ],
+   "axeAsks": [
+    "color-contrast"
+   ]
+  },
+  {
+   "page": "https://www.w3.org/WAI/demos/bad/after/tickets.html",
+   "critwall": [
+    {
+     "rule": "target-small",
+     "weight": "slows",
+     "at": "li:nth-of-type(1) > a:nth-of-type(2)",
+     "says": "94 × 20 px, with “Accessible Tickets Page Report” 8 px from its middle",
+     "places": 2,
+     "here": true
+    },
+    {
+     "rule": "field-label",
+     "weight": "slows",
+     "at": "#qkmenu",
+     "says": "named “Explore Site by Topic:” for screen readers, nothing to see",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "sideways-scroll",
+     "weight": "slows",
+     "at": "li:nth-of-type(1) > a:nth-of-type(2)",
+     "says": "the page is 768 px wide in a 320 px window. This reaches 331 px",
+     "places": 26,
+     "here": true
+    },
+    {
+     "rule": "line-long",
+     "weight": "look",
+     "at": "ol > li:nth-of-type(1)",
+     "says": "about 85 characters on a line",
+     "places": 4,
+     "here": true
+    },
+    {
+     "rule": "text-tiny",
+     "weight": "look",
+     "at": "#footer > p",
+     "says": "9.8 px",
+     "places": 7,
+     "here": true
+    },
+    {
+     "rule": "colour-near",
+     "weight": "look",
+     "at": "div > input",
+     "says": "background #f0f0f0 (1×) and #eeeeee (5×), difference 0.4",
+     "places": 4,
+     "here": true
+    },
+    {
+     "rule": "main-missing",
+     "weight": "look",
+     "at": "html > body",
+     "says": "no <main>",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "family-count",
+     "weight": "look",
+     "at": "#content > h1",
+     "says": "4 families: arial (48), Arial (46), Lucida Grande (24), impact (3)",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "type-count",
+     "weight": "look",
+     "at": "#footer > p > sup",
+     "says": "11 sizes: 14.4 px (44), 13 px (43), 12 px (13), 12.8 px (8), 9.8 px (6), 20.2 px (2), 28.8 px (1), 18.1 px (1), 24 px (1), 18 px (1), 8.2 px (1)",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "#logos",
+     "says": "Some page content is not contained by landmarks",
+     "places": 14,
+     "here": true
+    }
+   ],
+   "axeAsks": [
+    "color-contrast"
+   ]
+  },
+  {
+   "page": "https://www.w3.org/WAI/demos/bad/after/survey.html",
+   "critwall": [
+    {
+     "rule": "target-small",
+     "weight": "slows",
+     "at": "li:nth-of-type(1) > a:nth-of-type(2)",
+     "says": "94 × 20 px, with “Accessible Survey Page Report” 8 px from its middle",
+     "places": 2,
+     "here": true
+    },
+    {
+     "rule": "autocomplete",
+     "weight": "slows",
+     "at": "#n",
+     "says": "no autocomplete",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "autocomplete",
+     "weight": "slows",
+     "at": "#ev",
+     "says": "no autocomplete",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "autocomplete",
+     "weight": "slows",
+     "at": "#em",
+     "says": "no autocomplete",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "field-label",
+     "weight": "slows",
+     "at": "#qkmenu",
+     "says": "named “Explore Site by Topic:” for screen readers, nothing to see",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "field-label",
+     "weight": "slows",
+     "at": "#cc",
+     "says": "named “cities of the world” for screen readers, nothing to see",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "sideways-scroll",
+     "weight": "slows",
+     "at": "li:nth-of-type(1) > a:nth-of-type(2)",
+     "says": "the page is 768 px wide in a 320 px window. This reaches 412 px",
+     "places": 40,
+     "here": true
+    },
+    {
+     "rule": "edge-odd",
+     "weight": "look",
+     "at": "form > p:nth-of-type(2)",
+     "says": "2 px left of the edge 3 neighbours share",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "edge-odd",
+     "weight": "look",
+     "at": "form > p:nth-of-type(1)",
+     "says": "2 px left of the edge 3 neighbours share",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "line-long",
+     "weight": "look",
+     "at": "#meta-footer > p:nth-of-type(1)",
+     "says": "about 84 characters on a line",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "text-tiny",
+     "weight": "look",
+     "at": "#footer > p",
+     "says": "9.8 px",
+     "places": 7,
+     "here": true
+    },
+    {
+     "rule": "colour-near",
+     "weight": "look",
+     "at": "div > input",
+     "says": "background #f0f0f0 (2×) and #eeeeee (5×), difference 0.4",
+     "places": 5,
+     "here": true
+    },
+    {
+     "rule": "input-type",
+     "weight": "look",
+     "at": "#ev",
+     "says": "type=\"text\" on “Retype eMail:”",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "input-type",
+     "weight": "look",
+     "at": "#em",
+     "says": "type=\"text\" on “eMail Address:”",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "main-missing",
+     "weight": "look",
+     "at": "html > body",
+     "says": "no <main>",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "type-count",
+     "weight": "look",
+     "at": "#footer > p > sup",
+     "says": "9 sizes: 14.4 px (43), 12.8 px (28), 12 px (20), 9.8 px (6), 22.4 px (2), 28.8 px (1), 18.1 px (1), 24 px (1), 8.2 px (1)",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "empty-table-header",
+     "weight": "minor",
+     "at": "thead > tr > th:nth-child(1)",
+     "says": "Element does not have text that is visible to screen readers   Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "label-title-only",
+     "weight": "serious",
+     "at": "#cc",
+     "says": "Only title used to generate label for form element",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "#logos",
+     "says": "Some page content is not contained by landmarks",
+     "places": 23,
+     "here": true
+    }
+   ],
+   "axeAsks": [
+    "color-contrast"
+   ]
+  },
+  {
+   "page": "https://www.w3.org/WAI/ARIA/apg/patterns/accordion/examples/accordion/",
+   "critwall": [
+    {
+     "rule": "frame-title",
+     "weight": "slows",
+     "at": "#at-support > iframe",
+     "says": "no title",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "autocomplete",
+     "weight": "slows",
+     "at": "#cufc1",
+     "says": "no autocomplete",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "autocomplete",
+     "weight": "slows",
+     "at": "#cufc3",
+     "says": "no autocomplete",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "autocomplete",
+     "weight": "slows",
+     "at": "#cufc2",
+     "says": "no autocomplete",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "label-in-name",
+     "weight": "slows",
+     "at": "#top > skip-to-content >> #id-skip-to-button",
+     "says": "shows “skip to content(alt+0)”, is called “Skip To Content, shortcut Alt + 0”",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "sideways-scroll",
+     "weight": "slows",
+     "at": "#accordion1id",
+     "says": "the page is 340 px wide in a 320 px window. This reaches 338 px",
+     "places": 4,
+     "here": true
+    },
+    {
+     "rule": "gap-odd",
+     "weight": "look",
+     "at": "div > section:nth-of-type(2)",
+     "says": "16 px here, 27.5 px in 6 of 7 gaps",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "colour-near",
+     "weight": "look",
+     "at": "#top",
+     "says": "background #fafafc (1×) and #f2f2f2 (3×), difference 2",
+     "places": 6,
+     "here": true
+    },
+    {
+     "rule": "type-near",
+     "weight": "look",
+     "at": "tr:nth-of-type(2) > td > ul > li:nth-of-type(2) > kbd",
+     "says": "15.2 px here, 16 px in 548 other places",
+     "places": 3,
+     "here": true
+    },
+    {
+     "rule": "input-type",
+     "weight": "look",
+     "at": "#cufc2",
+     "says": "type=\"text\" on “Email*:”",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "input-type",
+     "weight": "look",
+     "at": "#cufc3",
+     "says": "type=\"text\" on “Phone:”",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "line-long",
+     "weight": "look",
+     "at": "section:nth-of-type(3) > ul > li:nth-of-type(2)",
+     "says": "about 103 characters on a line",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "text-tiny",
+     "weight": "look",
+     "at": "p > sup",
+     "says": "11.7 px",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "family-count",
+     "weight": "look",
+     "at": "#ex_label-codepenbutton",
+     "says": "4 families: Noto Sans Mono (494), Noto Sans (99), monospace (7), Arial (5)",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "type-count",
+     "weight": "look",
+     "at": "p > sup",
+     "says": "10 sizes: 16 px (548), 14 px (22), 13.6 px (14), 22 px (10), 13 px (5), 14.4 px (2), 15.2 px (1), 38 px (1), 20 px (1), 11.7 px (1)",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "objected": [
+    {
+     "rule": "action-far",
+     "weight": "look",
+     "at": "#ex_label-codepenbutton",
+     "says": "25 stops before “Open In CodePen”",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axe": [
+    {
+     "rule": "frame-title",
+     "weight": "serious",
+     "at": "iframe",
+     "says": "Element has no title attribute   aria-label attribute does not exist or is empty   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty   Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "landmark-no-duplicate-contentinfo",
+     "weight": "moderate",
+     "at": "#wai-site-footer",
+     "says": "Document has more than one contentinfo landmark",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": ".button-backtotop",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": [
+    "frame-tested"
+   ]
+  },
+  {
+   "page": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-automatic/",
+   "critwall": [
+    {
+     "rule": "label-in-name",
+     "weight": "slows",
+     "at": "#top > skip-to-content >> #id-skip-to-button",
+     "says": "shows “skip to content(alt+0)”, is called “Skip To Content, shortcut Alt + 0”",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "cut-at-zoom",
+     "weight": "slows",
+     "at": "#tab-2",
+     "says": "9 px of the text is past the right edge",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "cut-at-zoom",
+     "weight": "slows",
+     "at": "#tab-1",
+     "says": "4 px of the text is past the right edge",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "line-long",
+     "weight": "look",
+     "at": "section:nth-of-type(1) > p:nth-of-type(1)",
+     "says": "about 95 characters on a line",
+     "places": 7,
+     "here": true
+    },
+    {
+     "rule": "action-far",
+     "weight": "look",
+     "at": "#ex_label-codepenbutton",
+     "says": "26 stops before “Open In CodePen”",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "colour-near",
+     "weight": "look",
+     "at": "#top",
+     "says": "background #fafafc (1×) and #f2f2f2 (3×), difference 2",
+     "places": 8,
+     "here": true
+    },
+    {
+     "rule": "text-tiny",
+     "weight": "look",
+     "at": "p > sup",
+     "says": "11.7 px",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "type-near",
+     "weight": "look",
+     "at": "#sidebar-header",
+     "says": "15.2 px here, 16 px in 290 other places",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "family-count",
+     "weight": "look",
+     "at": "#tablist-1",
+     "says": "5 families: Noto Sans Mono (221), Noto Sans (113), monospace (11), Arial (6), lucida grande (3)",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "type-count",
+     "weight": "look",
+     "at": "p > sup",
+     "says": "11 sizes: 16 px (290), 14 px (22), 13.6 px (13), 22 px (9), 13 px (9), 14.4 px (6), 15.2 px (1), 38 px (1), 18 px (1), 20 px (1), 11.7 px (1)",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "landmark-no-duplicate-contentinfo",
+     "weight": "moderate",
+     "at": "#wai-site-footer",
+     "says": "Document has more than one contentinfo landmark",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": ".button-backtotop",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "page": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/dialog/",
+   "critwall": [
+    {
+     "rule": "frame-title",
+     "weight": "slows",
+     "at": "#at-support > iframe",
+     "says": "no title",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "label-in-name",
+     "weight": "slows",
+     "at": "#top > skip-to-content >> #id-skip-to-button",
+     "says": "shows “skip to content(alt+0)”, is called “Skip To Content, shortcut Alt + 0”",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "action-far",
+     "weight": "look",
+     "at": "#ex1 > button",
+     "says": "28 stops before “Add Delivery Address”",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "colour-near",
+     "weight": "look",
+     "at": "#top",
+     "says": "background #fafafc (1×) and #f2f2f2 (3×), difference 2",
+     "places": 6,
+     "here": true
+    },
+    {
+     "rule": "line-long",
+     "weight": "look",
+     "at": "section:nth-of-type(1) > p:nth-of-type(1)",
+     "says": "about 91 characters on a line",
+     "places": 5,
+     "here": true
+    },
+    {
+     "rule": "type-near",
+     "weight": "look",
+     "at": "li:nth-of-type(1) > kbd",
+     "says": "15.2 px here, 16 px in 574 other places",
+     "places": 2,
+     "here": true
+    },
+    {
+     "rule": "text-tiny",
+     "weight": "look",
+     "at": "p > sup",
+     "says": "11.7 px",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "actions-compete",
+     "weight": "look",
+     "at": "#ex1 > button",
+     "says": "“Add Delivery Address” 100%, “Open In CodePen” 92%",
+     "places": 2,
+     "here": true
+    },
+    {
+     "rule": "family-count",
+     "weight": "look",
+     "at": "#ex_label-codepenbutton",
+     "says": "4 families: Noto Sans Mono (493), Noto Sans (133), monospace (5), Arial (3)",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "type-count",
+     "weight": "look",
+     "at": "p > sup",
+     "says": "11 sizes: 16 px (574), 14 px (22), 13.6 px (14), 22 px (10), 13 px (6), 18 px (3), 15.2 px (1), 38 px (1), 14.4 px (1), 20 px (1), 11.7 px (1)",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "objected": [
+    {
+     "rule": "link-dead",
+     "weight": "slows",
+     "at": "div:nth-of-type(2) > a",
+     "says": "href=\"#\"",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "link-dead",
+     "weight": "slows",
+     "at": "#dialog3_desc > a",
+     "says": "href=\"#\"",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axe": [
+    {
+     "rule": "frame-title",
+     "weight": "serious",
+     "at": "iframe",
+     "says": "Element has no title attribute   aria-label attribute does not exist or is empty   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty   Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "landmark-no-duplicate-contentinfo",
+     "weight": "moderate",
+     "at": "#wai-site-footer",
+     "says": "Document has more than one contentinfo landmark",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": ".button-backtotop",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": [
+    "frame-tested"
+   ]
+  },
+  {
+   "page": "https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/examples/checkbox/",
+   "critwall": [
+    {
+     "rule": "label-in-name",
+     "weight": "slows",
+     "at": "#top > skip-to-content >> #id-skip-to-button",
+     "says": "shows “skip to content(alt+0)”, is called “Skip To Content, shortcut Alt + 0”",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "line-long",
+     "weight": "look",
+     "at": "section:nth-of-type(1) > ul > li",
+     "says": "about 96 characters on a line",
+     "places": 5,
+     "here": true
+    },
+    {
+     "rule": "colour-near",
+     "weight": "look",
+     "at": "#top",
+     "says": "background #fafafc (1×) and #f2f2f2 (3×), difference 2",
+     "places": 4,
+     "here": true
+    },
+    {
+     "rule": "text-tiny",
+     "weight": "look",
+     "at": "p > sup",
+     "says": "11.7 px",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "type-near",
+     "weight": "look",
+     "at": "#sidebar-header",
+     "says": "15.2 px here, 16 px in 175 other places",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "family-count",
+     "weight": "look",
+     "at": "tr:nth-of-type(1) > th > kbd",
+     "says": "4 families: Noto Sans Mono (127), Noto Sans (99), Arial (2), monospace (2)",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "type-count",
+     "weight": "look",
+     "at": "p > sup",
+     "says": "10 sizes: 16 px (175), 14 px (22), 13.6 px (13), 22 px (9), 13 px (5), 18 px (2), 15.2 px (1), 38 px (1), 20 px (1), 11.7 px (1)",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "objected": [
+    {
+     "rule": "action-far",
+     "weight": "look",
+     "at": "#ex_label-codepenbutton",
+     "says": "25 stops before “Open In CodePen”",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axe": [
+    {
+     "rule": "landmark-no-duplicate-contentinfo",
+     "weight": "moderate",
+     "at": "#wai-site-footer",
+     "says": "Document has more than one contentinfo landmark",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": ".button-backtotop",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "page": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/",
+   "critwall": [
+    {
+     "rule": "label-in-name",
+     "weight": "slows",
+     "at": "#top > skip-to-content >> #id-skip-to-button",
+     "says": "shows “skip to content(alt+0)”, is called “Skip To Content, shortcut Alt + 0”",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "target-small",
+     "weight": "slows",
+     "at": "#cb1-button",
+     "says": "19 × 30 px, with “State” 10 px from its middle",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "line-long",
+     "weight": "look",
+     "at": "section:nth-of-type(1) > p:nth-of-type(1)",
+     "says": "about 100 characters on a line",
+     "places": 7,
+     "here": true
+    },
+    {
+     "rule": "colour-near",
+     "weight": "look",
+     "at": "#top",
+     "says": "background #fafafc (1×) and #f2f2f2 (3×), difference 2",
+     "places": 6,
+     "here": true
+    },
+    {
+     "rule": "text-tiny",
+     "weight": "look",
+     "at": "p > sup",
+     "says": "11.7 px",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "type-near",
+     "weight": "look",
+     "at": "#sidebar-header",
+     "says": "15.2 px here, 16 px in 730 other places",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "family-count",
+     "weight": "look",
+     "at": "#ex_label-codepenbutton",
+     "says": "4 families: Noto Sans Mono (599), Noto Sans (174), monospace (22), Arial (2)",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "type-count",
+     "weight": "look",
+     "at": "p > sup",
+     "says": "11 sizes: 16 px (730), 14 px (22), 13.6 px (13), 22 px (9), 14.4 px (8), 18 px (6), 13 px (5), 15.2 px (1), 38 px (1), 20 px (1), 11.7 px (1)",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "landmark-no-duplicate-contentinfo",
+     "weight": "moderate",
+     "at": "#wai-site-footer",
+     "says": "Document has more than one contentinfo landmark",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": ".button-backtotop",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "page": "https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/examples/breadcrumb/",
+   "critwall": [
+    {
+     "rule": "label-in-name",
+     "weight": "slows",
+     "at": "#top > skip-to-content >> #id-skip-to-button",
+     "says": "shows “skip to content(alt+0)”, is called “Skip To Content, shortcut Alt + 0”",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "gap-odd",
+     "weight": "look",
+     "at": "div > section:nth-of-type(3)",
+     "says": "32 px here, 27.5 px in 4 of 6 gaps",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "gap-odd",
+     "weight": "look",
+     "at": "div > section:nth-of-type(2)",
+     "says": "16 px here, 27.5 px in 4 of 6 gaps",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "colour-near",
+     "weight": "look",
+     "at": "#top",
+     "says": "background #fafafc (1×) and #f2f2f2 (3×), difference 2",
+     "places": 5,
+     "here": true
+    },
+    {
+     "rule": "line-long",
+     "weight": "look",
+     "at": "li:nth-of-type(3) > ul > li:nth-of-type(1)",
+     "says": "about 97 characters on a line",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "text-tiny",
+     "weight": "look",
+     "at": "p > sup",
+     "says": "11.7 px",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "type-near",
+     "weight": "look",
+     "at": "#sidebar-header",
+     "says": "15.2 px here, 16 px in 90 other places",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "type-count",
+     "weight": "look",
+     "at": "p > sup",
+     "says": "9 sizes: 16 px (90), 14 px (22), 13.6 px (13), 22 px (9), 13 px (9), 15.2 px (1), 38 px (1), 20 px (1), 11.7 px (1)",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "objected": [
+    {
+     "rule": "target-small",
+     "weight": "slows",
+     "at": "ol > li:nth-of-type(1) > a",
+     "says": "257 × 13 px, with “Breadcrumb Pattern” 8 px from its middle",
+     "places": 3,
+     "here": true
+    },
+    {
+     "rule": "link-dead",
+     "weight": "slows",
+     "at": "ol > li:nth-of-type(4) > a",
+     "says": "href=\"\"",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "action-far",
+     "weight": "look",
+     "at": "#ex_label-codepenbutton",
+     "says": "24 stops before “Open In CodePen”",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axe": [
+    {
+     "rule": "landmark-no-duplicate-contentinfo",
+     "weight": "moderate",
+     "at": "#wai-site-footer",
+     "says": "Document has more than one contentinfo landmark",
+     "places": 1,
+     "here": false
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": ".button-backtotop",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": false
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "page": "https://design-system.service.gov.uk/components/accordion/default/index.html",
+   "critwall": [],
+   "objected": [
+    {
+     "rule": "focus-unseen",
+     "weight": "slows",
+     "at": "div:nth-of-type(2) > div:nth-of-type(1) > h2 > button",
+     "says": "nothing in its style changes when it takes focus",
+     "places": 4,
+     "here": true
+    }
+   ],
+   "axe": [
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "page-has-heading-one",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Page must have a level-one heading",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "page": "https://design-system.service.gov.uk/components/breadcrumbs/default/index.html",
+   "critwall": [
+    {
+     "rule": "link-dead",
+     "weight": "slows",
+     "at": "li:nth-of-type(2) > a",
+     "says": "href=\"#\"",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "link-dead",
+     "weight": "slows",
+     "at": "li:nth-of-type(3) > a",
+     "says": "href=\"#\"",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "link-dead",
+     "weight": "slows",
+     "at": "li:nth-of-type(1) > a",
+     "says": "href=\"#\"",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "page-has-heading-one",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Page must have a level-one heading",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axeAsks": [
+    "bypass"
+   ]
+  },
+  {
+   "page": "https://design-system.service.gov.uk/components/button/default/index.html",
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "page-has-heading-one",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Page must have a level-one heading",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "page": "https://design-system.service.gov.uk/components/checkboxes/default/index.html",
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": ".govuk-form-group",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "page": "https://design-system.service.gov.uk/components/date-input/default/index.html",
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "body > .govuk-form-group",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "page": "https://design-system.service.gov.uk/components/error-summary/default/index.html",
+   "critwall": [],
+   "objected": [
+    {
+     "rule": "link-dead",
+     "weight": "slows",
+     "at": "li:nth-of-type(2) > a",
+     "says": "href=\"#\"",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "link-dead",
+     "weight": "slows",
+     "at": "li:nth-of-type(1) > a",
+     "says": "href=\"#\"",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axe": [
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "page-has-heading-one",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Page must have a level-one heading",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "page": "https://design-system.service.gov.uk/components/file-upload/default/index.html",
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "page-has-heading-one",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Page must have a level-one heading",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "div",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "page": "https://design-system.service.gov.uk/components/radios/default/index.html",
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": ".govuk-form-group",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "page": "https://design-system.service.gov.uk/components/select/default/index.html",
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "page-has-heading-one",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Page must have a level-one heading",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "div",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "page": "https://design-system.service.gov.uk/components/summary-list/default/index.html",
+   "critwall": [
+    {
+     "rule": "link-dead",
+     "weight": "slows",
+     "at": "li:nth-of-type(2) > a",
+     "says": "href=\"#\"",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "link-dead",
+     "weight": "slows",
+     "at": "div:nth-of-type(1) > dd:nth-of-type(2) > a",
+     "says": "href=\"#\"",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "link-dead",
+     "weight": "slows",
+     "at": "div:nth-of-type(2) > dd:nth-of-type(2) > a",
+     "says": "href=\"#\"",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "link-dead",
+     "weight": "slows",
+     "at": "li:nth-of-type(1) > a",
+     "says": "href=\"#\"",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "link-dead",
+     "weight": "slows",
+     "at": "div:nth-of-type(3) > dd:nth-of-type(2) > a",
+     "says": "href=\"#\"",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "page-has-heading-one",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Page must have a level-one heading",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "dl",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axeAsks": [
+    "bypass"
+   ]
+  },
+  {
+   "page": "https://design-system.service.gov.uk/components/table/default/index.html",
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "page-has-heading-one",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Page must have a level-one heading",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "table",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "page": "https://design-system.service.gov.uk/components/tabs/default/index.html",
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "page-has-heading-one",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Page must have a level-one heading",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "#past-day",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "page": "https://design-system.service.gov.uk/components/text-input/default/index.html",
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": "div",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  },
+  {
+   "page": "https://design-system.service.gov.uk/components/textarea/default/index.html",
+   "critwall": [],
+   "objected": [],
+   "axe": [
+    {
+     "rule": "landmark-one-main",
+     "weight": "moderate",
+     "at": "html",
+     "says": "Document does not have a main landmark",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "region",
+     "weight": "moderate",
+     "at": ".govuk-form-group",
+     "says": "Some page content is not contained by landmarks",
+     "places": 1,
+     "here": true
+    }
+   ],
+   "axeAsks": []
+  }
+ ]
+}

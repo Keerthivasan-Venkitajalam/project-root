@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>critwall: four reviewers, one web page, one list</title>
+<meta name="description" content="Pin up a web page. Four reviewers measure it together, check each other and agree on one list. No measurement, no remark.">
+<meta property="og:title" content="critwall">
+<meta property="og:description" content="Four reviewers measure one web page, check each other and agree on one list.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/routed-gothic-wide.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#wall">Skip to the wall</a>
+<header class="top">
+  <a class="brand" href="#top"><img src="icon.svg" alt="" width="32" height="32">critwall</a>
+  <nav aria-label="On this page"><a href="#proof">Proof</a><a href="#use">Use it</a><a href="#limits">Limits</a></nav>
+  <a class="code" href="https://github.com/Keerthivasan-Venkitajalam/project-root"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>GitHub</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <h1>Pin up a page.<br>Four reviewers mark it up.</h1>
+    <p>They measure it together, check each other and agree on one list. No measurement, no remark.</p>
+  </section>
+
+  <section class="studio" id="wall" aria-labelledby="wall-name">
+    <h2 id="wall-name" class="hidden">The wall</h2>
+    <div class="pins">
+      <div class="pick" role="group" aria-label="What is on the wall">
+        <button type="button" data-page="club-1" aria-pressed="true">Rowing club</button>
+        <button type="button" data-page="club-2" aria-pressed="false">The club, a week later</button>
+        <button type="button" data-page="shop" aria-pressed="false">Ticket shop</button>
+        <button type="button" data-page="yours" aria-pressed="false" aria-expanded="false" aria-controls="yours">Your page</button>
+      </div>
+      <p class="status" role="status" id="status">The reviewers need JavaScript to look at a page here.</p>
+    </div>
+    <form class="yours" id="yours" hidden>
+      <label for="html">The HTML of one page, styles included</label>
+      <textarea id="html" rows="8" spellcheck="false" aria-describedby="promise"></textarea>
+      <div><button class="go" type="submit">Pin it up</button><p id="promise">It stays in this tab. Nothing is sent, its scripts do not run, and files it asks for are not fetched.</p></div>
+    </form>
+    <div class="room">
+      <div class="wall">
+        <div class="tabs" id="tabs"></div>
+        <div class="view" tabindex="0" role="region" aria-label="The page with the marks on it"><div class="pinned" id="pinned"></div></div>
+      </div>
+      <div class="agreed" id="agreed"></div>
+    </div>
+  </section>
+
+  <section class="team">
+    <h2>Four reviewers, four ways to measure</h2>
+    <dl>
+      <div><dt>{{pen.aesthetic}}Aesthetic</dt><dd>Type sizes, colours nobody can tell apart, uneven gaps, edges that almost line up, long lines. Never says “ugly”.</dd></div>
+      <div><dt>{{pen.flow}}UX flow</dt><dd>The main action and what competes with it, dead links, fields without labels, forms the browser cannot fill in.</dd></div>
+      <div><dt>{{pen.accessibility}}Accessibility</dt><dd>Contrast as drawn, names, headings, landmarks, tables, language, and focus you can really see.</dd></div>
+      <div><dt>{{pen.persona}}Persona</dt><dd>Goes through the page with the Tab key only, at 400% zoom, with wide letter spacing, with one thumb and without red and green.</dd></div>
+    </dl>
+    <p>Each one pins what it measured on a shared board. Another reviewer who can measure the same thing in a different way does so, and says whether it agrees. A finding that is contradicted leaves the list, and you can still read why.</p>
+  </section>
+
+  <section class="evidence" id="proof">
+    <h2>{{planted}} pages with one planted fault each</h2>
+    <p class="wide">The UK government’s accessibility team made this set to test tools like this one. The way of counting was written down before the first run, and it is the same for both tools.</p>
+    <figure>
+      {{pins}}
+      <figcaption>
+        <ul class="key">
+          <li>{{key.both}}<b>{{both}}</b> found by both</li>
+          <li>{{key.ours}}<b>{{onlyOurs}}</b> only by critwall</li>
+          <li>{{key.axe}}<b>{{onlyAxe}}</b> only by axe-core</li>
+          <li>{{key.neither}}<b>{{neither}}</b> by neither</li>
+        </ul>
+      </figcaption>
+    </figure>
+    <div class="score" tabindex="0" role="region" aria-label="Results"><table>
+      <thead><tr><th scope="col">What was counted</th><th scope="col">critwall</th><th scope="col">axe-core {{axeVersion}}</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Planted faults found, first run</th><td>{{ours}} of {{planted}}</td><td>{{axe}} of {{planted}}</td></tr>
+        <tr><th scope="row">The same, after repairs made with the results in view</th><td>{{tuned}} of {{planted}}</td><td>{{axe}} of {{planted}}</td></tr>
+        <tr><th scope="row">False alarms on {{goodPages}} known good pages, first run</th><td>{{falseOurs}} of {{reportsOurs}} reports</td><td>{{falseAxe}} of {{reportsAxe}} reports</td></tr>
+      </tbody>
+    </table></div>
+    <p class="wide">axe-core raised no false alarm and still does things critwall does not, such as checking empty table headers. Use both. Verdicts on the good pages were given by the people who make critwall, so every one is published with its reason. <a href="https://github.com/Keerthivasan-Venkitajalam/project-root/tree/main/bench">Plan, pages and verdicts</a></p>
+  </section>
+
+  <section class="split">
+    <h2>Why they may only say what they measured</h2>
+    <div>
+    <p>Baymard Institute asked ChatGPT-4 to audit 12 e-commerce pages and compared its answers with those of six human experts. 80% of its suggestions were false alarms. <a href="https://baymard.com/blog/gpt-ux-audit">Read the Baymard study</a></p>
+    <p>So there is no model at this wall. You can let one rephrase the findings on your own computer. A sentence that does not point at a finding is dropped.</p>
+    </div>
+  </section>
+
+  <section class="split use" id="use">
+    <h2>Use it on a real address</h2>
+    <div>
+    <p>From the command line the page opens in the Chrome or Edge you already have. Only there can the reviewers press keys and read pixels.</p>
+    <pre tabindex="0"><code>npx github:Keerthivasan-Venkitajalam/project-root https://example.org</code></pre>
+    <p>Add <code>--html review.html</code> for a report with the page, the marks and a picture of every finding.</p>
+    <h3>In a coding agent</h3>
+    <pre tabindex="0"><code>{ "mcpServers": { "critwall": {
+  "command": "npx",
+  "args": ["github:Keerthivasan-Venkitajalam/project-root", "mcp"] } } }</code></pre>
+    <h3>In a build</h3>
+    <p>It ends with 1 when something stops someone. Choose another bar with <code>--fail-on</code>. A second review of the same page says what is fixed, what is new and what is still there.</p>
+    </div>
+  </section>
+
+  <section class="split limits" id="limits">
+    <h2>What nobody at the wall can tell you</h2>
+    <ul>
+      <li>Whether it is beautiful, or right for your brand.</li>
+      <li>How many UX problems a page has. There is no agreed answer sheet, so there is no percentage here.</li>
+      <li>How it sounds in a real screen reader. A person has to listen.</li>
+      <li>What happens after a click. The reviewers never click, type or send a form, because that could change real data.</li>
+    </ul>
+  </section>
+</main>
+<footer class="block">
+  <p><span class="label">Drawing</span>critwall {{version}}</p>
+  <p><span class="label">Checks</span>{{checks}}, each with a planted fault and a clean twin</p>
+  <p><span class="label">Letters</span><a href="fonts/OFL-routed-gothic.md">Routed Gothic</a> and <a href="fonts/OFL-atkinson-hyperlegible.txt">Atkinson Hyperlegible</a></p>
+</footer>
+<script src="wall.js" type="module"></script>
+</body>
+</html>
