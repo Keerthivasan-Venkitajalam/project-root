@@ -89,7 +89,7 @@ describe('the website', () => {
 
   it('says on the site what the command line says about the same page, apart from what needs keys and pixels', () =>
     visit(async (p) => {
-      const there = await p.locator('.finding .what').evaluateAll((l) => l.map((e) => e.firstChild!.textContent));
+      const there = await p.locator('.finding .what').evaluateAll((l) => l.map((e) => e.firstChild!.textContent!.trim()));
       const here = await crit({ page: 'site/examples/club-1.html', memory: null, browser: await browser() });
       expect(there.toSorted()).toEqual(here.findings.map((f) => f.title).toSorted());
     }));
