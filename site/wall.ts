@@ -6,7 +6,7 @@ import type { Win } from '../src/page/dom.ts';
 import { list, overlay, tabs } from '../src/report/list.ts';
 import { ORDER } from '../src/report/marks.ts';
 import { NAMES, summary } from '../src/report/text.ts';
-import { scale, wire } from '../src/report/wire.ts';
+import { lift, scale, wire } from '../src/report/wire.ts';
 import { compare, type Kept, keep } from '../src/since.ts';
 import { locked, openFrame, outside } from '../src/stage/frame.ts';
 import type { Finding, ReviewerId } from '../src/types.ts';
@@ -56,23 +56,20 @@ function fit(): void {
   pinned.style.height = `${Number(frame.dataset.h ?? 900) * k}px`;
 }
 
+/** All sheets with their numbers, or only the marks of the reviewer who has just finished. */
 function draw(findings: Finding[], frame: HTMLIFrameElement, by?: ReviewerId): void {
-  const h = Number(frame.dataset.h);
   const box = document.createElement('div');
-  box.innerHTML = overlay({ findings }, WIDE, h);
-  for (const sheet of Array.from(box.children) as HTMLElement[]) {
-    if (by && sheet.dataset.sheet !== by) continue;
-    sheet.classList.toggle('off', sheets.querySelector(`[data-sheet="${sheet.dataset.sheet}"]`)?.getAttribute('aria-pressed') === 'false');
-    if (by) {
-      sheet.classList.add('drawing-now');
-      for (const t of sheet.querySelectorAll('.tag')) t.remove(); // numbers come with the list
-      sheet.querySelectorAll<SVGElement>('.mark').forEach((m, i) => {
-        m.style.setProperty('--n', String(i));
-      });
-    }
-    pinned.querySelector(`.trace[data-sheet="${sheet.dataset.sheet}"]`)?.remove();
+  box.innerHTML = overlay({ findings }, WIDE, Number(frame.dataset.h));
+  const made = Array.from(box.children) as HTMLElement[];
+  if (!by) for (const old of pinned.querySelectorAll('.trace')) old.remove();
+  for (const sheet of by ? made.filter((s) => s.dataset.sheet === by) : made) {
+    if (by) sheet.classList.add('drawing-now');
+    sheet.querySelectorAll<SVGElement>('.mark').forEach((m, i) => {
+      m.style.setProperty('--n', String(i));
+    });
     pinned.append(sheet);
   }
+  lift($('.studio'));
 }
 
 /** New counts on the switches. A lifted sheet stays lifted, and the one in use stays in use. */

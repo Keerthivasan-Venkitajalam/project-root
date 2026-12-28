@@ -207,6 +207,12 @@ section > h2 {
   font-size: clamp(28px, 3vw, 44px);
   line-height: 1.15;
 }
+p code {
+  white-space: nowrap;
+}
+p {
+  text-wrap: pretty;
+}
 section > p {
   max-width: 34em;
   margin: 0 0 16px;

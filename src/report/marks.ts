@@ -52,13 +52,14 @@ export const pen = (by: ReviewerId): string =>
   `<svg class="pen pen-${by}" viewBox="0 -10 68 48" aria-hidden="true">${DRAW[by]({ x: by === 'flow' ? 42 : 20, y: by === 'aesthetic' ? 5 : by === 'flow' ? 19 : 12, w: by === 'flow' ? 10 : 26, h: by === 'flow' ? 8 : 10 }, hand(7))}</svg>`;
 
 export interface Sheets {
-  w: number;
-  h: number;
   svg: Record<ReviewerId, string>;
+  /** The numbers of the list, on top of all four sheets. */
+  numbers: string;
 }
-/** The four sheets for a page of this size. Numbers match the list. */
+/** The four sheets for a page of this size. */
 export function sheets(findings: readonly Finding[], w: number, h: number): Sheets {
   const svg = { aesthetic: '', flow: '', accessibility: '', persona: '' };
+  let numbers = '';
   const taken: { x: number; y: number }[] = [];
   findings.forEach((f, i) => {
     const drawn = f.places.filter((p) => p.rect.w > 0 && p.rect.y < h && p.rect.x < w).slice(0, 12);
@@ -66,16 +67,14 @@ export function sheets(findings: readonly Finding[], w: number, h: number): Shee
       const r = { x: Math.max(10, p.rect.x), y: Math.max(10, p.rect.y), w: Math.min(p.rect.w, w - p.rect.x - 10), h: Math.min(p.rect.h, h - p.rect.y - 10) };
       const whole = r.h > 420 || r.w * r.h > w * 380;
       // A mark around half the page says nothing. It gets its number in the margin.
-      const shape = whole ? null : r;
-      let tag = { x: Math.min(w - 24, Math.max(24, r.x - 6)), y: Math.max(24, r.y - 10) };
-      for (let tries = 0; tries < 12 && taken.some((t) => Math.hypot(t.x - tag.x, t.y - tag.y) < 42); tries++) tag = { x: tag.x + 42, y: tag.y };
-      if (tag.x > w - 12) tag = { x: w - 16, y: tag.y + 42 };
-      if (k === 0) taken.push(tag);
-      for (const by of f.by) {
-        svg[by] +=
-          `<g class="mark ${f.weight}" data-id="${esc(f.id)}">${shape ? DRAW[by](shape, hand(i * 31 + k * 7 + 3)) : ''}${k === 0 ? `<g class="tag" transform="translate(${n(tag.x)} ${n(tag.y)})"><g><circle r="15"/><text y="6">${i + 1}</text></g></g>` : ''}</g>`;
-      }
+      if (!whole) for (const by of f.by) svg[by] += `<g class="mark ${f.weight}" data-id="${esc(f.id)}">${DRAW[by](r, hand(i * 31 + k * 7 + 3))}</g>`;
+      if (k > 0) continue;
+      let at = { x: Math.min(w - 24, Math.max(24, r.x - 6)), y: Math.max(24, r.y - 10) };
+      for (let tries = 0; tries < 12 && taken.some((t) => Math.hypot(t.x - at.x, t.y - at.y) < 42); tries++) at = { x: at.x + 42, y: at.y };
+      if (at.x > w - 24) at = { x: w - 24, y: at.y + 42 };
+      taken.push(at);
+      numbers += `<g class="tag ${f.weight}" data-id="${esc(f.id)}" data-by="${f.by.join(' ')}" transform="translate(${n(at.x)} ${n(at.y)})"><g><circle r="15"/><text y="6">${i + 1}</text></g></g>`;
     }
   });
-  return { w, h, svg };
+  return { svg, numbers };
 }

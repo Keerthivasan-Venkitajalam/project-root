@@ -28,7 +28,7 @@ const key = (kind) => `<i class="${kind}" aria-hidden="true"></i>`;
 const place = (r) => (hit(r, 'critwall') && hit(r, 'axe') ? 0 : hit(r, 'critwall') ? 1 : hit(r, 'axe') ? 2 : 3);
 const board = [...rows]
   .sort((a, b) => place(a) - place(b))
-  .map((r) => `<i class="${['both', 'ours', 'axe', 'none'][place(r)]}"></i>`)
+  .map((r) => `<i class="${['both', 'ours', 'axe', 'neither'][place(r)]}"></i>`)
   .join('');
 const facts = {
   version,
@@ -50,7 +50,7 @@ const facts = {
   'key.both': key('both'),
   'key.ours': key('ours'),
   'key.axe': key('axe'),
-  'key.none': key('none'),
+  'key.neither': key('neither'),
   pins: `<div class="board" aria-hidden="true">${board}</div>`,
   ...Object.fromEntries(parts.ORDER.map((by) => [`pen.${by}`, parts.pen(by)])),
 };

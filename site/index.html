@@ -72,7 +72,7 @@
           <li>{{key.both}}<b>{{both}}</b> found by both</li>
           <li>{{key.ours}}<b>{{onlyOurs}}</b> only by critwall</li>
           <li>{{key.axe}}<b>{{onlyAxe}}</b> only by axe-core</li>
-          <li>{{key.none}}<b>{{neither}}</b> by neither</li>
+          <li>{{key.neither}}<b>{{neither}}</b> by neither</li>
         </ul>
       </figcaption>
     </figure>
@@ -99,7 +99,8 @@
     <h2>Use it on a real address</h2>
     <div>
     <p>From the command line the page opens in the Chrome or Edge you already have. Only there can the reviewers press keys and read pixels.</p>
-    <pre tabindex="0"><code>npx github:Keerthivasan-Venkitajalam/project-root https://example.org --html review.html</code></pre>
+    <pre tabindex="0"><code>npx github:Keerthivasan-Venkitajalam/project-root https://example.org</code></pre>
+    <p>Add <code>--html review.html</code> for a report with the page, the marks and a picture of every finding.</p>
     <h3>In a coding agent</h3>
     <pre tabindex="0"><code>{ "mcpServers": { "critwall": {
   "command": "npx",

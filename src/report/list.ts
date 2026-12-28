@@ -30,7 +30,9 @@ export function list(r: Review): string {
   const since = r.since
     ? `<details class="since"><summary><b>${r.since.fixed.length} fixed</b>, ${r.since.fresh.length} new, ${r.since.still.length} still there</summary><ul>${r.since.fixed.map((f) => `<li><s>${esc(f.title)}</s>${f.text ? ` “${esc(f.text)}”` : ''}</li>`).join('')}</ul></details>`
     : '';
-  const tally = (['stops', 'slows', 'look'] as const).map((w) => `<li>${GLYPH[w]}<b>${count(r, w)}</b> ${WEIGHTS[w]}</li>`).join('');
+  const tally = (['stops', 'slows', 'look'] as const)
+    .map((w) => `<li>${GLYPH[w]}<b>${count(r, w)}</b> ${count(r, w) === 1 ? WEIGHTS[w] : WEIGHTS[w].replace('s someone', ' someone')}</li>`)
+    .join('');
   const objected = r.objected.length
     ? `<details class="aside"><summary>${r.objected.length} taken off the list</summary><p>One reviewer said it, another measured it and objected.</p><ul>${r.objected.map((f) => `<li><b>${esc(f.title)}</b> <code>${esc(f.places[0]!.selector)}</code> ${esc(f.measured)}.<ul class="said">${f.opinions.map(spoken).join('')}</ul></li>`).join('')}</ul></details>`
     : '';
@@ -46,8 +48,6 @@ export const tabs = (r: Pick<Review, 'findings'>): string =>
 
 export const overlay = (r: Pick<Review, 'findings'>, w: number, h: number): string => {
   const s = sheets(r.findings, w, h);
-  return ORDER.map(
-    (by, i) =>
-      `<div class="trace trace-${by}" data-sheet="${by}" style="--i:${i}"><svg viewBox="0 0 ${s.w} ${s.h}" preserveAspectRatio="xMidYMin meet" aria-hidden="true">${s.svg[by]}</svg></div>`,
-  ).join('');
+  const svg = (inside: string) => `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMin meet" aria-hidden="true">${inside}</svg>`;
+  return `${ORDER.map((by) => `<div class="trace trace-${by}" data-sheet="${by}">${svg(s.svg[by])}</div>`).join('')}<div class="trace numbers">${svg(s.numbers)}</div>`;
 };

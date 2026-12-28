@@ -160,7 +160,7 @@ textarea {
   stroke-linejoin: round;
 }
 .mark {
-  stroke-width: calc(3px / var(--k, 1));
+  stroke-width: calc(var(--pen, 3px) / var(--k, 1));
   filter: drop-shadow(0 0 calc(1.5px / var(--k, 1)) #fff) drop-shadow(0 0 calc(1px / var(--k, 1)) #fff);
   transition: opacity 0.2s;
 }
@@ -196,6 +196,13 @@ textarea {
 .tag {
   pointer-events: auto;
   cursor: pointer;
+  transition: opacity 0.2s;
+}
+.tag.off {
+  display: none;
+}
+.numbers {
+  background: none;
 }
 .tag circle {
   fill: #15181a;
@@ -208,10 +215,11 @@ textarea {
   font: 17px var(--draft);
   text-anchor: middle;
 }
-.stops .tag circle {
+.tag.stops circle {
   fill: var(--red-pen);
 }
-.picking .mark:not(.on) {
+.picking .mark:not(.on),
+.picking .tag:not(.on) {
   opacity: 0.12;
 }
 
@@ -371,6 +379,7 @@ textarea {
 @media (max-width: 760px) {
   .pinned {
     --tag: 0.55;
+    --pen: 2px;
   }
   .tabs {
     grid-template-columns: 1fr 1fr;
@@ -395,6 +404,7 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
   .tab,
   .trace,
+  .tag,
   .mark {
     transition: none;
   }

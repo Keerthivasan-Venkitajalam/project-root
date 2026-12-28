@@ -1,16 +1,27 @@
 // Makes a wall work: sheets lift, and a finding shows its marks. Used in the report and on the website.
 
+/** Shows the sheets that are switched on, and the numbers of whoever is on one of them. */
+export function lift(root: ParentNode): void {
+  const off = new Set(Array.from(root.querySelectorAll<HTMLElement>('.tab[aria-pressed="false"]')).map((t) => t.dataset.sheet));
+  for (const s of root.querySelectorAll<HTMLElement>('.trace[data-sheet]')) s.classList.toggle('off', off.has(s.dataset.sheet));
+  for (const t of root.querySelectorAll<HTMLElement>('.tag'))
+    t.classList.toggle(
+      'off',
+      t.dataset.by!.split(' ').every((by) => off.has(by)),
+    );
+}
+
 export function wire(root: ParentNode & Node): void {
   const pinned = () => root.querySelector<HTMLElement>('.pinned');
   const all = (s: string) => Array.from(root.querySelectorAll<HTMLElement>(s));
   let held: string | null = null;
 
   const show = (id: string | null, go = false) => {
-    pinned()?.classList.toggle('picking', id !== null && all('.mark').some((m) => m.dataset.id === id));
-    for (const m of all('.mark, .finding')) m.classList.toggle('on', m.dataset.id === id);
+    pinned()?.classList.toggle('picking', id !== null && all('.mark, .tag').some((m) => m.dataset.id === id));
+    for (const m of all('.mark, .tag, .finding')) m.classList.toggle('on', m.dataset.id === id);
     if (id === null || !go) return;
     const view = root.querySelector<HTMLElement>('.view');
-    const mark = all('.mark').find((m) => m.dataset.id === id);
+    const mark = all('.mark, .tag').find((m) => m.dataset.id === id);
     if (!view || !mark) return;
     const [v, m] = [view.getBoundingClientRect(), mark.getBoundingClientRect()];
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -22,11 +33,11 @@ export function wire(root: ParentNode & Node): void {
     if (tab) {
       const on = tab.getAttribute('aria-pressed') !== 'true';
       tab.setAttribute('aria-pressed', String(on));
-      for (const s of all('.trace')) if (s.dataset.sheet === tab.dataset.sheet) s.classList.toggle('off', !on);
+      lift(root);
       return;
     }
     // A number on the page opens its line in the list. The list does the same for the keyboard.
-    const id = t.closest<HTMLElement>('.tag')?.closest<HTMLElement>('.mark')?.dataset.id;
+    const id = t.closest<HTMLElement>('.tag')?.dataset.id;
     const line = id && all('.finding').find((f) => f.dataset.id === id);
     if (!line) return;
     const d = line.querySelector('details')!;
