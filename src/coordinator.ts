@@ -96,7 +96,8 @@ async function answer(stage: Stage, f: Finding, reviewers: readonly Reviewer[]):
       for (const r of reviewers) {
         const ask = r.answers[f.rule as RuleId];
         if (!ask || (f.by.length === 1 && f.by[0] === r.id)) continue;
-        const o = await ask(stage, { ...f, measured: i === 0 ? f.measured : (place.value ?? f.measured), places: [place] });
+        // An answer that fails is no answer. The finding stands on its own measurement.
+        const o = await ask(stage, { ...f, measured: i === 0 ? f.measured : (place.value ?? f.measured), places: [place] }).catch(() => null);
         if (!o) continue;
         const key = `${r.id} ${o.verdict} ${o.how}`;
         const have = said.get(key);
@@ -170,7 +171,7 @@ export async function review(stage: Stage, o: Options): Promise<Review> {
     if (kept) findings.push(kept);
     if (against) objected.push(against);
   }
-  if (o.draw) for (const f of [...rank(findings), ...objected].slice(0, PICTURES)) await photograph(stage, f, o.draw);
+  if (o.draw) for (const f of [...rank(findings), ...objected].slice(0, PICTURES)) await photograph(stage, f, o.draw).catch(() => undefined);
   if (page.height > 12_000 && stage.how === 'browser')
     board.leave('accessibility', `Pixels below ${12_000} px`, `The page is ${page.height} px tall. Checks that read the page itself covered all of it.`);
   return {

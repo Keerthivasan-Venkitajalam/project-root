@@ -132,7 +132,8 @@ function rhythm(win: Win, els: Element[]): Raw[] {
       const m = mode(gaps);
       gaps.forEach((g, i) => {
         const off = Math.abs(g - m.value);
-        if (m.n < 3 || m.n < gaps.length * 0.6 || off <= 0.75 || off > 12) return;
+        // Two gaps of the same odd size are a second rhythm, not a slip.
+        if (m.n < 3 || m.n < gaps.length * 0.6 || off <= 0.75 || off > 12 || gaps.filter((o) => Math.abs(o - g) <= 0.5).length > 1) return;
         out.push(
           raw(win, 'gap-odd', kids[i + 1]!, {
             measured: `${round(g)} px here, ${round(m.value)} px in ${m.n} of ${gaps.length} gaps`,

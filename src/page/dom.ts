@@ -260,6 +260,17 @@ export function selector(win: Win, el: Element): string {
   return host ? `${selector(win, host)} >> ${own}` : own;
 }
 
+/** Finds what selector() described, through shadow roots. */
+export function find(win: Win, path: string): Element | null {
+  let root: Document | ShadowRoot | null = win.document;
+  let el: Element | null = null;
+  for (const part of path.split(' >> ')) {
+    el = root?.querySelector(part) ?? null;
+    root = el?.shadowRoot ?? null;
+  }
+  return el;
+}
+
 export function place(win: Win, el: Element, value?: string): Place {
   const shell = (el.cloneNode(false) as Element).outerHTML;
   const text = squash((el as HTMLElement).innerText ?? el.textContent) || name(win, el);

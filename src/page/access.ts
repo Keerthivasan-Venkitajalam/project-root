@@ -254,7 +254,7 @@ function structure(win: Win, all: Element[]): Raw[] {
       );
     before = level;
   }
-  const mains = all.filter((e) => role(e) === 'main' && e.getClientRects().length > 0);
+  const mains = all.filter((e) => role(e) === 'main' && !silent(win, e));
   if (!mains.length && words > 400)
     out.push(
       raw(win, 'main-missing', body, {
@@ -389,7 +389,8 @@ function structure(win: Win, all: Element[]): Raw[] {
     }
     for (const side of ['::before', '::after']) {
       const c = win.getComputedStyle(el, side).content;
-      if (!c.startsWith('"') || !seen(win, el)) continue;
+      // With a second string after a slash, the page has said what a screen reader should get.
+      if (!c.startsWith('"') || c.includes('" / "') || !seen(win, el)) continue;
       const said = squash(c.slice(1, c.lastIndexOf('"')));
       if (
         /\p{L}{3}/u.test(said) &&

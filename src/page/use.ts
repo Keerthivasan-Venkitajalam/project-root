@@ -2,7 +2,7 @@
 
 import { contrast, deltaE, hex, lab, over, parseColour, type Rgb, type Rgba, ratio, round, seenWith } from '../colour.ts';
 import type { Place, Raw, Rect } from '../types.ts';
-import { cut, css, isControl, isOff, name, ownText, place, raw, rectOf, role, seen, squash, tag, textRuns, up, walk, type Win, within } from './dom.ts';
+import { cut, css, find, isControl, isOff, name, ownText, place, raw, rectOf, role, seen, squash, tag, textRuns, up, walk, type Win, within } from './dom.ts';
 import { behind, tabbable } from './flow.ts';
 
 export interface TextFact {
@@ -658,7 +658,7 @@ export interface Brought {
 }
 /** Scrolls to an element, so that it can be looked at where it really is. */
 export function bring(win: Win, selector: string): Brought | null {
-  const el = win.document.querySelector(selector);
+  const el = find(win, selector);
   if (!el) return null;
   el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
   const lines: DOMRect[] = [];
@@ -723,7 +723,7 @@ export function push(win: Win): number {
 
 /** A larger control that goes to the same address (WCAG 2.5.8, the "equivalent" exception). */
 export function bigger(win: Win, selector: string): string | null {
-  const el = win.document.querySelector(selector) as HTMLAnchorElement | null;
+  const el = find(win, selector) as HTMLAnchorElement | null;
   if (!el?.href) return null;
   const other = Array.from(win.document.querySelectorAll('a[href]')).find((a) => {
     const r = a.getBoundingClientRect();
