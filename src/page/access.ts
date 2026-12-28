@@ -483,7 +483,12 @@ function language(win: Win, all: Element[]): Raw[] {
     // A language menu lists languages in their own names. They should be marked, and mostly are links with hreflang.
     if (within(el, (e) => e.hasAttribute('hreflang') || e.getAttribute('translate') === 'no')) continue;
     out.push(
-      raw(win, 'lang-part', el, { measured: `marked “${near}”, and ${g.why}`, limit: 'its own lang', fix: `Add lang="${g.codes[0]}" to this <${tag(el)}>.` }),
+      raw(win, 'lang-part', el, {
+        measured: `marked “${near}”, and ${g.why}`,
+        limit: 'its own lang',
+        fix: `Add lang="${g.codes[0]}" to this <${tag(el)}>.`,
+        group: `${near} ${g.codes[0]}`,
+      }),
     );
   }
   const title = squash(doc.title);
