@@ -120,6 +120,9 @@ export const PAIRS: Record<RuleId, Pair> = {
   contrast: {
     bad: sheet('<p style="color:#999">Pay by Friday</p>'),
     alsoBad: [
+      sheet(
+        '<svg width="200" height="60" role="img" aria-label="Pay"><rect width="200" height="60" fill="#d62b18"/><text x="20" y="36" fill="#15181a" font-size="17">Pay by Friday</text></svg>',
+      ),
       sheet('<p style="opacity:.4">Pay by Friday</p>'),
       sheet('<div style="background:linear-gradient(#fff,#eee)"><p style="color:#aaa">Pay by Friday</p></div>'),
       sheet('<div style="background:#fff"><p style="background:rgba(255,255,255,.6);color:#8a8a8a">Pay by Friday</p></div>'),
@@ -129,6 +132,9 @@ export const PAIRS: Record<RuleId, Pair> = {
     ],
     good: sheet('<p style="color:#595959">Pay by Friday</p>'),
     alsoGood: [
+      sheet(
+        '<svg width="200" height="60" role="img" aria-label="Pay"><rect width="200" height="60" fill="#8f1500"/><text x="20" y="36" fill="#fff" font-size="17">Pay by Friday</text></svg>',
+      ),
       sheet('<p><button class="btn" disabled style="color:#aaa;background:#ddd">Pay</button></p>'),
       sheet('<p style="color:#888;font-size:28px">Pay by Friday</p>'),
       // White on dark, below a section that changes height with the window: a picture of the whole page would be off.

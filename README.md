@@ -4,7 +4,7 @@ Pin up a web page. Four reviewers measure it together, check each other and agre
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/wall-dark.png">
-  <img src="docs/wall-light.png" alt="A rowing club’s web page with the marks of four reviewers on it: red rings, black arrows and blue dimension lines, each with a number. Next to it the list they agreed on. 3 stop someone, 6 slow someone down, 7 are worth a look.">
+  <img src="docs/wall-light.png" alt="A rowing club’s web page with the marks of four reviewers on it: red rings, black arrows, blue dimension lines and green dashed boxes, with numbers. Next to it the list they agreed on. 3 stop someone, 6 slow someone down, 7 are worth a look.">
 </picture>
 
 ```bash
@@ -16,7 +16,7 @@ It uses the Chrome or Edge you already have. No key, no account, nothing uploade
 |                                                       |         critwall |     axe-core 4.14.1 |
 | ----------------------------------------------------- | ---------------: | ------------------: |
 | Planted faults found, first run                       |        52 of 142 |           35 of 142 |
-| The same, after repairs made with the results in view |        65 of 142 |           35 of 142 |
+| The same, after repairs made with the results in view |        66 of 142 |           35 of 142 |
 | False alarms on 24 known good pages, first run        | 11 of 39 reports | **0 of 57 reports** |
 
 Both miss most of it: 86 of the 142 planted faults were found by neither. axe-core raised no false alarm at all. It also found four faults that the first run of critwall missed, and two of them are still missed: an empty table header and a `tabindex` above 0. Use both. [How this was counted](#proof)

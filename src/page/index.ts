@@ -9,7 +9,7 @@ import { bigger, bring, colourAlone, cutText, focusLooks, motion, mouseOnly, ord
 /** Letter, word, line and paragraph spacing from WCAG 1.4.12. */
 const SPACING = '*{letter-spacing:.12em!important;word-spacing:.16em!important;line-height:1.5!important}p{margin-bottom:2em!important}';
 const NO_WORDS =
-  '*,*::before,*::after,*::placeholder{-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;caret-color:transparent!important;transition:none!important}';
+  '*,*::before,*::after,*::placeholder{-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;caret-color:transparent!important;transition:none!important}svg text,svg text *{fill:transparent!important;stroke:transparent!important}';
 /** Scrolling and changes of state happen at once, so nothing is measured half way. */
 const STEADY = '*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}';
 const SHEETS = { spacing: SPACING, 'no-words': NO_WORDS, steady: STEADY } as const;

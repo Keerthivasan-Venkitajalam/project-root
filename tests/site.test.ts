@@ -80,7 +80,8 @@ describe('the website', () => {
     visit(async (p) => {
       expect(await p.locator('#status').innerText()).toMatch(/^\d+ stop someone, \d+ slow someone down, \d+ worth a look\.$/);
       expect(await p.locator('.finding').count()).toBeGreaterThan(10);
-      expect(await p.locator('.trace').count()).toBe(4);
+      expect(await p.locator('.trace[data-sheet]').count()).toBe(4);
+      expect(await p.locator('.tag').count()).toBeGreaterThan(10);
       await p.click('[data-page="club-2"]');
       await p.waitForSelector('.since');
       expect(await p.locator('.since summary').innerText()).toMatch(/^\d\d fixed, 1 new, 1 still there$/);

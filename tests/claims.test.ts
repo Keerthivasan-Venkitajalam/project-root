@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { RULE_IDS } from '../src/rules.ts';
 
 const read = (p: string) => readFileSync(p, 'utf8');
-const readme = read('README.md');
+const readme = read('README.md').replace(/ +/g, ' ');
 const rows = (label: string) => JSON.parse(read(`bench/results/${label}-planted.json`)).rows as { found: { critwall: string[]; axe: string[] } }[];
 const found = (label: string, tool: 'critwall' | 'axe') => rows(label).filter((r) => r.found[tool].length).length;
 const good = JSON.parse(read('bench/verdicts-good.json')) as {

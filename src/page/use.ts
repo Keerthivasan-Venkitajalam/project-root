@@ -84,6 +84,8 @@ export function texts(win: Win): TextFact[] {
       )
         why = 'something else on the page is drawn behind it';
     }
+    const drawing = el.namespaceURI === SVG;
+    if (drawing) why ||= 'it is part of a drawing, over shapes that are not in the stylesheet';
     if (!why) under = opacity === 1 ? layers.reverse().reduce<Rgb>((u, l) => over(l, u), [255, 255, 255]) : null;
     if (!why && opacity < 1) {
       // The whole group fades towards what is behind the outermost see-through element.
@@ -91,7 +93,8 @@ export function texts(win: Win): TextFact[] {
       under = behind(win, up(outer));
       if (groupFill) under = over([groupFill[0], groupFill[1], groupFill[2], opacity], under);
     }
-    const size = Number.parseFloat(s.fontSize);
+    // The letters of a drawing grow and shrink with it.
+    const size = Number.parseFloat(s.fontSize) * (drawing ? ((el as SVGGraphicsElement).getScreenCTM?.()?.d ?? 1) : 1);
     out.push({
       place: place(win, el),
       colour: [colour[0], colour[1], colour[2]],
@@ -107,7 +110,8 @@ export function texts(win: Win): TextFact[] {
   };
   for (const t of textRuns(win)) {
     const s = css(win, t.el);
-    const fill = parseColour(s.getPropertyValue('-webkit-text-fill-color')) ?? parseColour(s.color);
+    // Letters in a drawing are painted with fill, not with color.
+    const fill = t.el.namespaceURI === SVG ? parseColour(s.fill) : (parseColour(s.getPropertyValue('-webkit-text-fill-color')) ?? parseColour(s.color));
     // Contrast is asked of words. Switched-off controls and lone symbols are exempt.
     if (
       !fill ||
@@ -197,6 +201,7 @@ export function targets(win: Win): Raw[] {
 }
 
 const textIn = (win: Win, box: Element) => walk(box).filter((e) => ownText(e) !== '' && !css(win, e).display.startsWith('inline'));
+const SVG = 'http://www.w3.org/2000/svg';
 const TWO_WAYS = ['table', 'pre', 'code', 'svg', 'canvas', 'video', 'iframe', 'math', 'textarea', 'object', 'embed'];
 
 export interface Reflow {
