@@ -1,5 +1,6 @@
 // The review as one HTML file that needs nothing else: the page on the wall, the four sheets over it, and the list.
 
+import { createHash } from 'node:crypto';
 import type { Review } from '../types.ts';
 import { assets } from './assets.ts';
 import { list, overlay, tabs } from './list.ts';
@@ -20,6 +21,7 @@ export async function page(r: Review): Promise<string> {
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'sha256-${createHash('sha256').update(js).digest('base64')}'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${name}, reviewed</title>
 <style>${css}</style>

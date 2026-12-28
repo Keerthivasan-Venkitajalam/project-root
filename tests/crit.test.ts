@@ -16,6 +16,7 @@ import { review } from '../src/coordinator.ts';
 import { crit } from '../src/crit.ts';
 import { build } from '../src/mcp.ts';
 import { draw } from '../src/png.ts';
+import { page } from '../src/report/html.ts';
 import { openStage } from '../src/stage/browser.ts';
 import type { Review } from '../src/types.ts';
 import { browser, quit } from './browser.ts';
@@ -31,6 +32,8 @@ beforeAll(async () => {
     asked.push(`${q.method} ${q.url}`);
     s.setHeader('content-type', 'text/html');
     if (q.url === '/gone') s.statusCode = 404;
+    if (q.url === '/start') return s.end('<!doctype html><title>Wait</title><script>setTimeout(() => { location.href = "/join" }, 300)</script>');
+    if (q.url === '/lost') return s.end('<!doctype html><title>Wait</title><script>setTimeout(() => { location.href = "/gone" }, 300)</script>');
     s.end(
       sheet(`<main><h1>Join</h1><p><a href="/join" onfocus="fetch('/spy',{method:'POST',body:'x'});navigator.sendBeacon&&navigator.sendBeacon('/beacon','x')">Join today</a></p>
         <form action="/send" method="post"><label for="b">Boat</label><input id="b" name="b" onfocus="this.form.submit()"><button class="btn" onfocus="location.href='/elsewhere'">Send</button></form></main>`),
@@ -53,6 +56,44 @@ async function look(html: string, more = {}): Promise<Review> {
     await stage.close();
   }
 }
+
+describe('a page that does not mean well', () => {
+  const ESC = '\u001b';
+  const hostile = sheet(`<main><h1>Hi ${ESC}]0;owned\u0007${ESC}[2J \u202etxet</h1>
+    <p style="color:#bbb;background:#fff" id='"><script>1</script>'>&lt;img src=x onerror=alert(1)&gt; ${ESC}[31mgrey</p></main>`);
+
+  it('cannot steer a terminal', async () => {
+    const r = await look(hostile);
+    expect(r.findings.length).toBeGreaterThan(0);
+    // JSON writes control characters as \\u001b, so a cleaned review has none of those, and none of the marks that turn text around.
+    expect(JSON.stringify(r)).not.toMatch(/\\u00[01]|\\u007f|\\[bf]|[\u202a-\u202e\u2066-\u2069]/);
+    expect(JSON.stringify(r)).toContain('grey');
+  });
+
+  it('cannot put a tag or a script into the report', async () => {
+    const html = await page(await look(hostile));
+    expect(html).not.toMatch(/<img src=x|<script>1/);
+    const p = await (await browser()).newPage();
+    const broken: string[] = [];
+    p.on('console', (m) => m.type() === 'error' && broken.push(m.text()));
+    await p.setContent(html);
+    // The report's own script is allowed by its policy, and nothing else is.
+    expect(broken).toEqual([]);
+    await p.evaluate(() => {
+      const s = document.createElement('script');
+      s.textContent = 'window.ran = true';
+      document.body.append(s);
+    });
+    expect(await p.evaluate(() => 'ran' in window)).toBe(false);
+    await p.close();
+  });
+
+  it('is followed when it sends you on, and named when it leads nowhere', async () => {
+    const r = await crit({ page: `${base}/start`, memory: null, browser: await browser() });
+    expect(r.page).toBe(`${base}/join`);
+    await expect(crit({ page: `${base}/lost`, memory: null, browser: await browser() })).rejects.toThrow('/gone answered 404');
+  });
+});
 
 describe('colours', () => {
   it('are read the way the browser paints them, in every form it gives them', async () => {

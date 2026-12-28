@@ -1,6 +1,7 @@
 // Words from a model, if you want them. It may rephrase findings and put them in order. It may not add any.
 // Every sentence must name a finding by its id, and may only use numbers that finding contains. The rest is dropped.
 
+import { clean } from './clean.ts';
 import type { Finding, Review } from './types.ts';
 
 export interface Model {
@@ -69,7 +70,7 @@ export async function withWords(r: Review, m: Model): Promise<Review> {
   });
   if (!res.ok) throw new Error(`${m.endpoint} answered ${res.status}`);
   const answer = ((await res.json()) as { choices?: { message?: { content?: string } }[] }).choices?.[0]?.message?.content ?? '';
-  const { notes, dropped } = sift(answer, r.findings);
+  const { notes, dropped } = sift(clean(answer), r.findings);
   const order = [...notes.keys()];
   const at = (f: Finding) => (order.includes(f.id) ? order.indexOf(f.id) : order.length);
   // The model orders findings of the same weight. It cannot move a small thing above someone being stopped.

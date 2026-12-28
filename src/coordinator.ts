@@ -1,6 +1,7 @@
 // The coordinator. Starts the four reviewers together, lets them answer each other, and writes one list.
 
 import { Board, type Pin } from './board.ts';
+import { clean } from './clean.ts';
 import { accessibility } from './reviewers/accessibility.ts';
 import { aesthetic } from './reviewers/aesthetic.ts';
 import { flow } from './reviewers/flow.ts';
@@ -185,7 +186,7 @@ export async function review(stage: Stage, o: Options): Promise<Review> {
   if (o.draw) for (const f of [...rank(findings), ...objected].slice(0, PICTURES)) await photograph(stage, f, o.draw).catch(() => undefined);
   if (page.height > 12_000 && stage.how === 'browser')
     board.leave('accessibility', `Pixels below ${12_000} px`, `The page is ${page.height} px tall. Checks that read the page itself covered all of it.`);
-  return {
+  return clean({
     tool: 'critwall',
     version: o.version,
     page: page.url,
@@ -197,5 +198,5 @@ export async function review(stage: Stage, o: Options): Promise<Review> {
     objected: rank(objected),
     unjudged: board.unjudged,
     looked: board.looked,
-  };
+  });
 }

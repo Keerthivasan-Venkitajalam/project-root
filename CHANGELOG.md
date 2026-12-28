@@ -14,6 +14,8 @@ The project starts again as critwall (1.0.0, not released yet). The idea is the 
 - An MCP server over stdin and stdout: `review_page`, `show_finding`, `list_checks`.
 - A website where the reviewers work on an example or on pasted HTML, inside the tab.
 - `--words`: a model may rephrase the findings. A sentence that does not point at a finding, or has a number the finding does not have, is dropped. Off by default.
+- Pages that send you on by themselves are followed, and the one they end on is reviewed.
+- Text from a reviewed page cannot steer a terminal, and a report runs no script but its own.
 - A comparison with axe-core on 142 pages with planted faults and 24 known good pages, with the plan committed before the first run, and every verdict published.
 
 ### Removed

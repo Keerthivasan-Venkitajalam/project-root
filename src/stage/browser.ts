@@ -50,19 +50,32 @@ export async function openStage(browser: Browser, open: Open): Promise<Stage & {
     void p.close().catch(() => undefined);
   });
   const timeout = open.timeout ?? 30_000;
+  let status = 0;
   try {
     if (open.html !== undefined) await page.setContent(open.html, { waitUntil: 'load', timeout });
     else {
-      const answer = await page.goto(open.url!, { waitUntil: 'load', timeout });
-      if (answer && answer.status() >= 400) throw new Error(`${open.url} answered ${answer.status()}, so there is no page to review`);
+      page.on('response', (r) => {
+        if (r.request().isNavigationRequest() && r.frame() === page.mainFrame()) status = r.status();
+      });
+      await page.goto(open.url!, { waitUntil: 'load', timeout });
     }
-    await page.waitForLoadState('networkidle', { timeout: 4000 }).catch(() => undefined);
-    await page.evaluate(() => Promise.race([document.fonts.ready.then(() => 0), new Promise((r) => setTimeout(r, 3000))]));
+    // Some pages send you on by themselves, to a language or a new address. The one they end on is reviewed.
+    for (let moves = 0; ; moves++)
+      try {
+        await page.waitForLoadState('networkidle', { timeout: 4000 }).catch(() => undefined);
+        await page.evaluate(() => Promise.race([document.fonts.ready.then(() => 0), new Promise((r) => setTimeout(r, 3000))]));
+        break;
+      } catch (e) {
+        if (!/context was destroyed|navigat/i.test(String(e))) throw e;
+        if (moves === 3) throw new Error('The page keeps sending the browser somewhere else, so there is nothing to hold on to');
+        await page.waitForLoadState('load', { timeout });
+      }
+    if (page.url().startsWith('chrome-error:')) throw new Error('The page sent the browser to an address that does not answer');
+    if (status >= 400) throw new Error(`${page.url()} answered ${status}, so there is no page to review`);
     // From here on the page stays where it is, and nothing leaves it.
     await page.route('**/*', (route) => {
       const q = route.request();
       const leaves = q.isNavigationRequest() && q.frame() === page.mainFrame();
-      if (leaves) tried.push(q.method() === 'GET' ? 'went to another page' : 'sent the form');
       return leaves || q.method() !== 'GET' ? route.abort('aborted') : route.continue();
     });
     await page.evaluate(await pageScript());
@@ -73,6 +86,13 @@ export async function openStage(browser: Browser, open: Open): Promise<Stage & {
   }
   const cdp: CDPSession = await context.newCDPSession(page);
   await cdp.send('Accessibility.enable');
+  // The page says so itself when it starts to leave. The network hears of it later, on a busy computer only after
+  // the next key, and then the wrong element would get the blame.
+  await cdp.send('Page.enable');
+  const main = (await cdp.send('Page.getFrameTree')).frameTree.frame.id;
+  cdp.on('Page.frameRequestedNavigation', (e) => {
+    if (e.frameId === main) tried.push(e.reason.startsWith('formSubmission') ? 'sent the form' : 'went to another page');
+  });
 
   const objectOf = async (selector: string): Promise<string | undefined> => {
     // Elements inside a shadow root have a selector in two parts, which only our own checks can follow.
@@ -84,7 +104,11 @@ export async function openStage(browser: Browser, open: Open): Promise<Stage & {
     probe: (name, ...args) =>
       page.evaluate(([n, a]) => (globalThis as unknown as { __critwall: (n: unknown, a: unknown) => never }).__critwall(n, a), [name, args] as const),
     press: (key) => page.keyboard.press(key),
-    tried: async () => [...tried.splice(0), ...((await held.probe('windows')) ? ['opened a window'] : [])],
+    tried: async () => {
+      // A form is sent a moment after the script that asks for it. Asked on the same line, the answer comes after the notice.
+      await cdp.send('Runtime.evaluate', { expression: 'new Promise((r) => setTimeout(() => setTimeout(r, 0), 0))', awaitPromise: true });
+      return [...tried.splice(0), ...((await held.probe('windows')) ? ['opened a window'] : [])];
+    },
     view: async (b) => {
       const { width, height } = page.viewportSize()!;
       const x = Math.max(0, Math.floor(b.x));
