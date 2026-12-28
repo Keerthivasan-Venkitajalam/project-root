@@ -13,7 +13,13 @@ export const flow: Reviewer = {
       'flow',
       `the main action (${facts.main ? `“${facts.main.words}”` : 'no filled button in the first view'}), ${facts.stops} controls, links on this page, form labels and types`,
     );
-    board.leave('flow', 'What happens after a click', 'This tool never clicks, types or sends a form, because that could change something on the site.');
+    board.leave(
+      'flow',
+      board.interact ? 'Where a click leads' : 'What happens after a click',
+      board.interact
+        ? 'Safe buttons were pressed for dialogs and messages only. Links are not followed and no form is filled in.'
+        : 'Nothing was clicked or typed, and no form was sent, because that could change something on the site.',
+    );
     board.leave('flow', 'Links to other pages', 'They are not opened. Only links inside this page are followed.');
   },
   answers: {
