@@ -17,10 +17,12 @@ const spoken = (o: Opinion) =>
   `<li class="${o.verdict}"><b>${NAMES[o.by]}</b> ${esc(o.how)}: ${esc(o.measured)}. <i>${o.verdict === 'confirms' ? 'Agrees.' : 'Objects.'}</i></li>`;
 const team = (by: readonly ReviewerId[]) => by.map((b) => NAMES[b]).join(' and ');
 
-export function item(f: Finding, i: number, r: Pick<Review, 'since'>, open = false): string {
+function item(f: Finding, i: number, r: Review): string {
   const p = f.places[0]!;
-  const more = change(r, f.id).trim();
-  return `<li class="finding ${f.weight}" data-id="${esc(f.id)}"><details${open ? ' open' : ''}><summary><span class="num">${i + 1}</span><span class="what">${esc(f.title)}${more ? ` <small>${esc(more.replace(/[()]/g, ''))}</small>` : ''}</span><span class="weight">${GLYPH[f.weight]}${WEIGHTS[f.weight]}</span></summary>
+  // Two lines that read the same are told apart by where they are.
+  const twin = r.findings.some((x) => x !== f && x.title === f.title);
+  const more = [twin && p.text ? `“${p.text}”` : '', change(r, f.id).trim().replace(/[()]/g, '')].filter(Boolean).join(', ');
+  return `<li class="finding ${f.weight}" data-id="${esc(f.id)}"><details><summary><span class="num">${i + 1}</span><span class="what">${esc(f.title)}${more ? ` <small>${esc(more)}</small>` : ''}</span><span class="weight">${GLYPH[f.weight]}${WEIGHTS[f.weight]}</span></summary>
 <div class="proof">${f.picture ? `<img src="${f.picture}" alt="The place on the page, cut out">` : ''}<p class="at">${p.text ? `“${esc(p.text)}” ` : ''}<code>${esc(p.selector)}</code>${f.places.length > 1 ? ` and ${f.places.length - 1} more` : ''}</p>
 <dl><dt>Measured</dt><dd>${esc(f.measured)}</dd><dt>Limit</dt><dd>${esc(f.limit)}. ${link(f.source)}</dd><dt>Fix</dt><dd>${esc(f.fix)}</dd><dt>For</dt><dd>${esc(f.who)}</dd></dl>
 <ul class="said"><li><b>${team(f.by)}</b> measured this.</li>${f.opinions.map(spoken).join('')}</ul>${f.note ? `<p class="note">${esc(f.note)}</p>` : ''}</div></details></li>`;
