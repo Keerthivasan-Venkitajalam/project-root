@@ -1,0 +1,28 @@
+{
+  "critwall": {
+    "line-long": ["line-length"], "lines-tight": ["line-height"], "text-slow": ["capitals", "italics", "justified"], "text-tiny": ["small-text"],
+    "link-dead": ["link-address"], "same-words": ["link-same-words"], "link-vague": ["link-words"], "field-label": ["field-name"], "new-window": ["link-new-window"],
+    "contrast": ["contrast"], "image-alt": ["image-alt"], "alt-words": ["image-alt-words"], "control-name": ["link-name", "button-name"], "field-name": ["field-name"],
+    "frame-title": ["frame-title"], "label-in-name": ["label-in-name"], "heading-none": ["heading-missing"], "heading-skip": ["heading-order"], "heading-empty": ["heading-empty"],
+    "heading-fake": ["heading-fake"], "main-missing": ["landmarks"], "lang-missing": ["language-page"], "lang-wrong": ["language-page"], "lang-part": ["language-part"],
+    "title-missing": ["title"], "table-heads": ["table-headers"], "list-shape": ["list"], "role-unknown": ["role"], "id-missing": ["label-target"], "id-twice": ["duplicate-id", "label-target"],
+    "group-name": ["group-name"], "captions": ["captions"], "css-words": ["css-content"], "focus-unseen": ["focus-visible"], "keyboard-trap": ["trap"], "mouse-only": ["keyboard-reach"],
+    "tab-order": ["tabindex", "focus-order"], "sideways-scroll": ["sideways-scroll"], "cut-at-zoom": ["text-cut"], "cut-when-spaced": ["text-cut"], "target-small": ["target-size"],
+    "link-colour-only": ["colour-alone-link"], "status-colour-only": ["colour-alone"], "sense-words": ["colour-alone", "location-words"], "motion": ["moving"], "refresh": ["timing"]
+  },
+  "axe": {
+    "accesskeys": ["accesskey"], "area-alt": ["image-alt"], "image-alt": ["image-alt"], "role-img-alt": ["image-alt"], "svg-img-alt": ["image-alt"], "object-alt": ["object", "image-alt"],
+    "input-image-alt": ["image-alt", "button-name"], "button-name": ["button-name"], "input-button-name": ["button-name"], "aria-command-name": ["button-name", "link-name"], "link-name": ["link-name"],
+    "label": ["field-name"], "select-name": ["field-name"], "aria-input-field-name": ["field-name"], "aria-toggle-field-name": ["field-name"], "label-title-only": ["field-name"], "form-field-multiple-labels": ["field-labels", "label-target"],
+    "aria-roles": ["role"], "aria-allowed-role": ["role"], "aria-deprecated-role": ["role"], "color-contrast": ["contrast"], "color-contrast-enhanced": ["contrast", "contrast-aaa"],
+    "html-has-lang": ["language-page"], "html-lang-valid": ["language-page"], "html-xml-lang-mismatch": ["language-page"], "valid-lang": ["language-part"], "document-title": ["title"],
+    "empty-heading": ["heading-empty"], "heading-order": ["heading-order"], "page-has-heading-one": ["heading-missing"], "p-as-heading": ["heading-fake"],
+    "list": ["list"], "listitem": ["list"], "definition-list": ["definition-list", "list"], "dlitem": ["definition-list", "list"],
+    "td-has-header": ["table-headers"], "td-headers-attr": ["table-headers", "table-scope"], "scope-attr-valid": ["table-scope"], "th-has-data-cells": ["table-structure"], "empty-table-header": ["table-empty-header"],
+    "table-fake-caption": ["table-caption"], "table-duplicate-name": ["table-caption"], "image-redundant-alt": ["image-alt-words"], "presentation-role-conflict": ["image-presentational"],
+    "video-caption": ["captions"], "audio-caption": ["transcript"], "blink": ["moving", "deprecated"], "marquee": ["moving", "deprecated"], "link-in-text-block": ["colour-alone-link"],
+    "identical-links-same-purpose": ["link-same-words"], "target-size": ["target-size"], "tabindex": ["tabindex", "focus-order"], "focus-order-semantics": ["focusable-nonsense"], "scrollable-region-focusable": ["keyboard-reach"],
+    "duplicate-id": ["duplicate-id"], "duplicate-id-active": ["duplicate-id", "label-target"], "duplicate-id-aria": ["duplicate-id", "label-target"], "frame-title": ["frame-title"], "frame-title-unique": ["frame-title-words"],
+    "hidden-content": ["hidden-text"], "avoid-inline-spacing": ["inline-style"], "label-content-name-mismatch": ["label-in-name"], "meta-refresh": ["timing"], "region": ["landmarks"], "landmark-one-main": ["landmarks"], "bypass": ["landmarks", "heading-missing"]
+  }
+}
