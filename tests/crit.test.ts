@@ -11,6 +11,7 @@ import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { main } from '../src/cli.ts';
+import { parseColour } from '../src/colour.ts';
 import { review } from '../src/coordinator.ts';
 import { crit } from '../src/crit.ts';
 import { build } from '../src/mcp.ts';
@@ -52,6 +53,40 @@ async function look(html: string, more = {}): Promise<Review> {
     await stage.close();
   }
 }
+
+describe('colours', () => {
+  it('are read the way the browser paints them, in every form it gives them', async () => {
+    const p = await (await browser()).newPage();
+    const forms = [
+      'oklch(0.55 0.12 250)',
+      'oklch(0.7 0.05 30 / 0.5)',
+      'oklab(0.4 0.05 -0.08)',
+      'lab(60 20 -30)',
+      'lch(45 30 140)',
+      'color(display-p3 0.5 0.4 0.3)',
+      'color(srgb 0.2 0.4 0.6)',
+      'color(srgb-linear 0.2 0.4 0.6)',
+      '#0a5c36',
+    ];
+    const seen = await p.evaluate((all) => {
+      const x = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d')!;
+      return all.map((f) => {
+        document.body.style.color = f;
+        x.clearRect(0, 0, 1, 1);
+        x.fillStyle = f.replace(/ \/ 0\.5/, '');
+        x.fillRect(0, 0, 1, 1);
+        return { css: getComputedStyle(document.body).color, painted: Array.from(x.getImageData(0, 0, 1, 1).data.slice(0, 3)) };
+      });
+    }, forms);
+    await p.close();
+    for (const { css, painted } of seen) {
+      const read = parseColour(css)!;
+      expect(read, css).not.toBeNull();
+      for (const i of [0, 1, 2]) expect(Math.abs(read[i]! - painted[i]!), `${css} painted as ${painted}`).toBeLessThanOrEqual(1.5);
+    }
+    expect(parseColour(seen[1]!.css)![3]).toBe(0.5);
+  });
+});
 
 describe('the reviewers answer each other', () => {
   it('one measures in the stylesheet, another in the pixels, and they agree', async () => {

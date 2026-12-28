@@ -51,8 +51,8 @@ describe('colour', () => {
     expect(parseColour('rgba(1, 2, 3, 0.5)')).toEqual([1, 2, 3, 0.5]);
     expect(parseColour('color(srgb 1 0.5 0 / 0.2)')).toEqual([255, 127.5, 0, 0.2]);
     expect(parseColour('transparent')).toEqual([0, 0, 0, 0]);
-    expect(parseColour('oklch(0.5 0.1 20)')).toBeNull();
-    expect(parseColour('color(display-p3 1 0 0)')).toBeNull();
+    expect(parseColour('color(prophoto-rgb 1 0 0)')).toBeNull();
+    expect(parseColour('red')).toBeNull();
   });
   it('gives the contrast WCAG gives', () => {
     expect(contrast([0, 0, 0], [255, 255, 255])).toBeCloseTo(21, 5);

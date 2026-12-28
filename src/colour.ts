@@ -3,21 +3,71 @@
 export type Rgba = readonly [number, number, number, number]; // 0-255, alpha 0-1
 export type Rgb = readonly [number, number, number];
 
-/** Computed colours: rgb(), rgba() and the color(srgb …) form that color-mix() resolves to. Anything else is null. */
+type Three = readonly [number, number, number];
+const times = (m: readonly Three[], [a, b, c]: Three): Three => [
+  m[0]![0] * a + m[0]![1] * b + m[0]![2] * c,
+  m[1]![0] * a + m[1]![1] * b + m[1]![2] * c,
+  m[2]![0] * a + m[2]![1] * b + m[2]![2] * c,
+];
+
+/** oklab to linear sRGB, by Björn Ottosson. */
+function fromOklab([l, a, b]: Three): Three {
+  const cube = (x: number) => x ** 3;
+  const lms = [
+    cube(l + 0.3963377774 * a + 0.2158037573 * b),
+    cube(l - 0.1055613458 * a - 0.0638541728 * b),
+    cube(l - 0.0894841775 * a - 1.291485548 * b),
+  ] as const;
+  return times(
+    [
+      [4.0767416621, -3.3077115913, 0.2309699292],
+      [-1.2684380046, 2.6097574011, -0.3413193965],
+      [-0.0041960863, -0.7034186147, 1.707614701],
+    ],
+    lms,
+  );
+}
+/** CIE lab (D50) to linear sRGB, as in CSS Color 4. */
+function fromLab([l, a, b]: Three): Three {
+  const y = (l + 16) / 116;
+  const f = (t: number) => (t ** 3 > 216 / 24389 ? t ** 3 : (116 * t - 16) / (24389 / 27));
+  return times(
+    [
+      [3.1341359, -1.6172206, -0.4906986],
+      [-0.9787684, 1.9161415, 0.033454],
+      [0.0719453, -0.2289914, 1.4052427],
+    ],
+    [0.9642956 * f(a / 500 + y), f(y), 0.8251046 * f(y - b / 200)],
+  );
+}
+const P3: readonly Three[] = [
+  [1.2249401, -0.2249404, 0],
+  [-0.0420569, 1.0420571, 0],
+  [-0.0196376, -0.0786361, 1.0982735],
+];
+const turn = ([l, c, h]: Three): Three => [l, c * Math.cos((h * Math.PI) / 180), c * Math.sin((h * Math.PI) / 180)];
+
+/** Every form a browser gives a computed colour in, as sRGB. What a screen cannot show is cut at its edge. Unknown forms are null. */
 export function parseColour(css: string): Rgba | null {
   if (css === 'transparent') return [0, 0, 0, 0];
-  const m = /^(rgba?|color)\((.+)\)$/.exec(css.trim());
+  const m = /^(rgba?|color|oklab|oklch|lab|lch)\((.+)\)$/.exec(css.trim());
   if (!m) return null;
-  let body = m[2]!.trim();
-  let scale = 1;
-  if (m[1] === 'color') {
-    if (!body.startsWith('srgb ')) return null;
-    body = body.slice(5);
-    scale = 255;
-  }
-  const n = body.split(/[\s,/]+/).map((p) => (p.endsWith('%') ? Number.parseFloat(p) / 100 : Number.parseFloat(p)));
+  const parts = m[2]!.trim().split(/[\s,/]+/);
+  const form = m[1] === 'color' ? parts.shift()! : m[1]!;
+  const n = parts.map((p) => (p === 'none' ? 0 : p.endsWith('%') ? Number.parseFloat(p) / 100 : Number.parseFloat(p)));
   if (n.length < 3 || n.slice(0, 3).some(Number.isNaN)) return null;
-  return [n[0]! * scale, n[1]! * scale, n[2]! * scale, n[3] === undefined || Number.isNaN(n[3]) ? 1 : n[3]];
+  const c: Three = [n[0]!, n[1]!, n[2]!];
+  const alpha = n[3] === undefined || Number.isNaN(n[3]) ? 1 : n[3];
+  const light = (v: Three): Rgba => [unlin(v[0]), unlin(v[1]), unlin(v[2]), alpha];
+  if (form.startsWith('rgb')) return [c[0], c[1], c[2], alpha];
+  if (form === 'srgb') return [c[0] * 255, c[1] * 255, c[2] * 255, alpha];
+  if (form === 'srgb-linear') return light(c);
+  if (form === 'display-p3') return light(times(P3, [lin(c[0] * 255), lin(c[1] * 255), lin(c[2] * 255)]));
+  if (form === 'oklab') return light(fromOklab(c));
+  if (form === 'oklch') return light(fromOklab(turn(c)));
+  if (form === 'lab') return light(fromLab(c));
+  if (form === 'lch') return light(fromLab(turn(c)));
+  return null;
 }
 
 /** `top` over an opaque `under`. */

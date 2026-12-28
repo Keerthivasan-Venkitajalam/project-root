@@ -120,6 +120,7 @@ export const PAIRS: Record<RuleId, Pair> = {
   contrast: {
     bad: sheet('<p style="color:#999">Pay by Friday</p>'),
     alsoBad: [
+      sheet('<p style="color:oklch(0.75 0.05 250)">Pay by Friday</p>'),
       sheet(
         '<svg width="200" height="60" role="img" aria-label="Pay"><rect width="200" height="60" fill="#d62b18"/><text x="20" y="36" fill="#15181a" font-size="17">Pay by Friday</text></svg>',
       ),
