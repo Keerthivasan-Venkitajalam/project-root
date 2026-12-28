@@ -35,7 +35,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "build:site": "node scripts/build-site.mjs",
-    "prepack": "npm run build",
+    "prepare": "npm run build",
     "crit": "tsx src/main.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",

@@ -4739,11 +4739,30 @@
     "trap"
    ],
    "found": {
-    "critwall": [],
+    "critwall": [
+     "focus-acts",
+     "keyboard-trap"
+    ],
     "axe": [],
     "axeAsks": []
    },
    "critwall": [
+    {
+     "rule": "focus-acts",
+     "weight": "stops",
+     "at": "li:nth-of-type(1) > a",
+     "says": "Tab from “trap” to “trap” opened a window",
+     "places": 1,
+     "here": true
+    },
+    {
+     "rule": "keyboard-trap",
+     "weight": "stops",
+     "at": "li:nth-of-type(1) > a",
+     "says": "12 presses of Tab stay here, and Shift+Tab does not get out either",
+     "places": 1,
+     "here": true
+    },
     {
      "rule": "target-small",
      "weight": "slows",

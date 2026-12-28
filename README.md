@@ -1,216 +1,103 @@
-<div align="center">
+# critwall
 
-# Multi-Agent Design System
+Pin up a web page. Four reviewers measure it together, check each other and agree on one list. No measurement, no remark.
 
-### Five AI agents that review a design together
-
-**A coordinator routes design tasks to aesthetic, UX-flow, accessibility and persona agents (OpenAI), which share state through Redis and can record their contributions on Solana; a React UI, Docker Compose, Prometheus/Grafana monitoring and CI.**
-
-[![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)](#)
-[![OpenAI](https://img.shields.io/badge/OpenAI-agents-412991?style=for-the-badge&logo=openai&logoColor=white)](#)
-[![Redis](https://img.shields.io/badge/Redis-shared%20memory-DC382D?style=for-the-badge&logo=redis&logoColor=white)](#)
-[![license](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
-[![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-1F6FEB?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik00IDRoMTF2MmgtMTF6TTQgOWgxNnYyaC0xNnpNNCAxNGgxNnYyaC0xNnpNNCAxOWgxMXYyaC0xMXoiLz48L3N2Zz4=&logoColor=white)](https://deepwiki.com/Keerthivasan-Venkitajalam/project-root)
-
-[Features](#features) • [Architecture](#architecture) • [Prerequisites](#prerequisites) • [Environment Setup](#environment-setup) • [Running the System](#running-the-system) • [Running Tests](#running-tests)
-
-</div>
-
----
-
-A collaborative design assistance system powered by specialized AI agents communicating through a Model Communication Protocol (MCP) server.
-
-## Features
-
-- **Multiple Specialized Agents**:
-  - Coordinator Agent: Orchestrates tasks between specialized agents
-  - Aesthetic Agent: Provides visual and aesthetic design guidance
-  - UX Flow Agent: Creates user experience flows and interaction patterns
-  - Accessibility Agent: Ensures designs meet accessibility standards and best practices
-  - Persona Agent: Analyzes design from different user persona perspectives
-
-- **Enhanced Infrastructure**:
-  - Redis-based shared memory for persistent state management across agents
-  - Solana blockchain integration for verifiable agent contributions
-  - Robust error handling and monitoring with Prometheus and Grafana
-  - Comprehensive test suite with unit and integration tests
-  - CI/CD pipelines for automated testing and deployment
-
-## Architecture
-
-```
-┌───────────────┐      ┌───────────────┐      ┌───────────────┐
-│   Frontend UI │◄────►│   MCP Server  │◄────►│  Coordinator  │
-└───────────────┘      └───────┬───────┘      └───────┬───────┘
-                               │                      │
-                               ▼                      ▼
-┌───────────────┐      ┌───────────────┐      ┌───────────────┐
-│     Redis     │◄────►│  Specialized  │◄────►│    Solana     │
-│ Shared Memory │      │    Agents     │      │  Blockchain   │
-└───────────────┘      └───────────────┘      └───────────────┘
-```
-
-## Prerequisites
-
-- Docker and Docker Compose
-- Node.js 16+ (for UI development)
-- Python 3.9+ (for agent development)
-- Redis (for shared memory, included in Docker Compose)
-- Solana CLI tools (optional, for blockchain integration)
-
-## Environment Setup
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/Keerthivasan-Venkitajalam/project-root.git
-   cd project-root
-   ```
-
-2. Create a `.env` file with your OpenAI API key:
-
-   ```
-   OPENAI_API_KEY=your_openai_api_key_here
-   ```
-
-3. Install dependencies:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-## Running the System
-
-### Using Docker Compose (Recommended)
-
-Start the entire system with a single command:
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/wall-dark.png">
+  <img src="docs/wall-light.png" alt="A rowing club’s web page with the marks of four reviewers on it: red rings, black arrows and blue dimension lines, each with a number. Next to it the list they agreed on. 3 stop someone, 6 slow someone down, 7 are worth a look.">
+</picture>
 
 ```bash
-docker-compose up
+npx github:Keerthivasan-Venkitajalam/project-root https://example.org
 ```
 
-This will launch:
+It uses the Chrome or Edge you already have. No key, no account, nothing uploaded.
 
-- MCP Server (WebSocket server at ws://localhost:8080)
-- All specialized agents (coordinator, aesthetic, ux-flow, accessibility, persona)
-- Redis for shared memory
-- Local Solana test validator (for blockchain integration)
-- Frontend UI (available at http://localhost:3000)
-- Monitoring stack (Prometheus at http://localhost:9090, Grafana at http://localhost:3001)
+|                                                       |         critwall |     axe-core 4.14.1 |
+| ----------------------------------------------------- | ---------------: | ------------------: |
+| Planted faults found, first run                       |        52 of 142 |           35 of 142 |
+| The same, after repairs made with the results in view |        65 of 142 |           35 of 142 |
+| False alarms on 24 known good pages, first run        | 11 of 39 reports | **0 of 57 reports** |
 
-### Running Individual Components
+Both miss most of it: 86 of the 142 planted faults were found by neither. axe-core raised no false alarm at all. It also found four faults that the first run of critwall missed, and two of them are still missed: an empty table header and a `tabindex` above 0. Use both. [How this was counted](#proof)
 
-To run individual components for development:
+## What a finding looks like
 
-1. Start the MCP server:
+```
+  1  Text too close in colour to what is behind it
+     stops someone: people with low vision, anyone in sunlight. Seen by Accessibility and Persona.
+     at        body > div:nth-of-type(1) > a:nth-of-type(1)  “Boats”
+               and 3 more
+     measured  2.5:1, #98a6ad on #ffffff, 15 px
+     limit     4.5:1  (WCAG 2.2, 1.4.3)
+     fix       #6d787d on the same background gives 4.53:1.
+     confirmed Persona read the pixels behind the words: 2.5:1 (and 3 more)
+```
 
-   ```bash
-   cd mcp-server
-   zig build run
-   ```
+## The four, and how they agree
 
-2. Start Redis (if not using Docker):
+| Reviewer          | Measures                                                                                                                                                                   |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Aesthetic**     | Type sizes and families, colours nobody can tell apart, uneven gaps, edges that almost line up, long lines. Never says “ugly”.                                             |
+| **UX flow**       | The main action and what competes with it, dead links, look-alikes, labels, what the browser can fill in, how many stops come before the main action.                      |
+| **Accessibility** | Contrast as drawn, names, headings, landmarks, tables, language, and whether focus can be seen, by comparing pixels.                                                       |
+| **Persona**       | Goes through the page with real presses of the Tab key, at 400% zoom, with wide letter spacing, with one thumb on a phone, as a colour blind person, and with less motion. |
 
-   ```bash
-   redis-server
-   ```
+They start together and pin what they measured on a shared board. The flow reviewer works out what the main action is, and the persona counts the way to it. When somebody else can measure the same thing in another way, the coordinator asks. A second measurement confirms the finding, or it contradicts it. Contradicted findings leave the list, and the report says why.
 
-3. Start individual agents:
+What stops somebody comes first, then what slows somebody down, then what is worth a look. Within each, quick repairs come first. At the end stands what nobody could judge.
 
-   ```bash
-   cd agents/coordinator
-   python agent.py
-
-   # In separate terminals
-   cd agents/aesthetic
-   python agent.py
-
-   cd agents/ux-flow
-   python agent.py
-
-   cd agents/accessibility
-   python agent.py
-
-   cd agents/persona
-   python agent.py
-   ```
-
-4. Start the frontend UI:
-
-   ```bash
-   cd ui
-   npm install  # First time only
-   npm start
-   ```
-
-## Running Tests
-
-Run unit tests:
+## Use it
 
 ```bash
-pytest tests/unit/
+critwall https://example.org --html review.html   # the page, the marks and a picture of every finding
+critwall page.html --json review.json
+critwall localhost:3000 --only persona,flow
+critwall checks                                    # all 67 checks and their sources
 ```
 
-Run integration tests:
+It ends with 1 when something stops someone, and with 2 when the review could not be completed. `--fail-on slows` sets a stricter bar.
 
-```bash
-pytest tests/integration/
+**It remembers.** The last review of a page is kept in `.critwall/`, a plain file. The next one says what is fixed, what is new and what is still there. `--no-memory` turns that off.
+
+**In a coding agent**, over MCP. The tools are `review_page`, `show_finding` and `list_checks`.
+
+```json
+{
+  "mcpServers": {
+    "critwall": {
+      "command": "npx",
+      "args": ["github:Keerthivasan-Venkitajalam/project-root", "mcp"]
+    }
+  }
+}
 ```
 
-Run with coverage:
+**With words from a model**, if you want them: `--words llama3.1` asks an Ollama on your computer, `--endpoint` any address that speaks the OpenAI protocol. The model may rephrase findings and nothing else. A sentence that does not point at a finding, or has a number the finding does not have, is dropped. The findings, with short quotes from the page, go to the endpoint you name.
 
-```bash
-coverage run -m pytest tests/
-coverage report
-```
+**On the website** the same engine works on pasted HTML inside the browser tab. It cannot press keys or read pixels there, and says so. `npm run build:site` builds it into `dist-site`. A test in CI fails when that website does not pass its own review with nothing that stops or slows anyone.
+
+## Why only what was measured
+
+Baymard Institute compared UX audits by ChatGPT-4 with those of six human experts on 12 e-commerce pages. In their words, it has “an 80% false-positive error rate and a 20% accuracy rate in the UX suggestions it makes” ([October 2023](https://baymard.com/blog/gpt-ux-audit)). An opinion without evidence costs the reader more time than it saves.
+
+## Proof
+
+- **[The plan](bench/PLAN.md)** was committed before the first run, together with the engine it applies to and the rule for counting. The rule is the same for both tools.
+- **Planted faults.** The [test set of the UK Government Digital Service](https://github.com/alphagov/accessibility-tool-audit): 142 pages with one fault each. [What each tool said](bench/results/first-planted.json) about each page. After that run, repairs were made with the results in view, so [the second number](bench/results/tuned-planted.json) says less than the first.
+- **Known good pages.** 24 pages from W3C and the GOV.UK Design System. [Every report has a verdict and a reason](bench/verdicts-good.json). They were given by the author of critwall, which is a weakness. The 11 false alarms were of two kinds. Both are repaired and have a test, but the pages were not visited again, so there is no second number. 68 remarks of the kind “worth a look” are not counted, because they do not claim that anyone is hindered. 55 of axe-core’s 57 reports are its best practices, not failures of WCAG.
+- **Its own checks.** Each of the 67 has a page with that one flaw and a clean twin. A check that stays silent on the first or fires on the second fails the build.
+
+There is no figure for “UX problems found”. Nobody has an agreed answer sheet for that.
+
+## What it does not do
+
+- Judge taste, or whether a page fits its brand.
+- Replace people who use a screen reader, or any test with real people.
+- Click, type, or send a form. That could change real data, so what comes after a click is not reviewed.
+- Sign in. It sees what a stranger sees.
+- Follow links to other pages. One page, one visit.
 
 ## Development
 
-### Adding a New Agent
-
-1. Create a new directory under `agents/`:
-
-   ```bash
-   mkdir -p agents/new-agent-name
-   ```
-
-2. Create an agent implementation based on the template:
-
-   ```bash
-   cp agents/shared/templates/agent_template.py agents/new-agent-name/agent.py
-   ```
-
-3. Update the agent.py file with your specialized logic
-
-4. Add the new agent to docker-compose.yml
-
-### Project Structure
-
-- `agents/` - All specialized agents
-  - `coordinator/` - Task orchestration agent
-  - `aesthetic/` - Visual design agent
-  - `ux-flow/` - User experience agent
-  - `accessibility/` - Accessibility standards agent
-  - `persona/` - User persona analysis agent
-  - `shared/` - Shared utilities and modules
-    - `memory/` - State management modules
-- `blockchain/` - Solana smart contracts for agent registry
-- `mcp-server/` - Model Communication Protocol server (Zig)
-- `monitoring/` - Prometheus and Grafana configurations
-- `protocols/` - Communication protocol definitions
-- `tests/` - Unit and integration tests
-  - `unit/` - Unit tests for individual components
-  - `integration/` - Tests for component interactions
-- `ui/` - Frontend React application
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/new-feature`
-3. Commit your changes: `git commit -m 'Add new feature'`
-4. Push to the branch: `git push origin feature/new-feature`
-5. Open a Pull Request
-
-## License
-
-[MIT License](LICENSE)
+`npm ci`, then `npm run check`. See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and the [changelog](CHANGELOG.md). [MIT](LICENSE). Letters on the website and in reports: [Routed Gothic](site/fonts/OFL-routed-gothic.md) and [Atkinson Hyperlegible](site/fonts/OFL-atkinson-hyperlegible.txt), both under the SIL Open Font License.
