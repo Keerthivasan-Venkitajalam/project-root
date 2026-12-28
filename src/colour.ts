@@ -102,9 +102,11 @@ export function seenWith(v: Vision, c: Rgb): Rgb {
 
 export const hex = (c: Rgb) =>
   `#${[c[0], c[1], c[2]]
-    .map((v) => Math.round(Math.min(255, Math.max(0, v)))
-      .toString(16)
-      .padStart(2, '0'))
+    .map((v) =>
+      Math.round(Math.min(255, Math.max(0, v)))
+        .toString(16)
+        .padStart(2, '0'),
+    )
     .join('')}`;
 export const round = (n: number, digits = 1) => Math.round(n * 10 ** digits) / 10 ** digits;
 /** Contrast is rounded down, so that 4.49 never reads as a pass. */

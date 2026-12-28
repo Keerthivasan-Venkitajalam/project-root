@@ -8,7 +8,8 @@ import { bigger, colourAlone, cutText, focusLooks, motion, mouseOnly, onTop, ord
 
 /** Letter, word, line and paragraph spacing from WCAG 1.4.12. */
 const SPACING = '*{letter-spacing:.12em!important;word-spacing:.16em!important;line-height:1.5!important}p{margin-bottom:2em!important}';
-const NO_WORDS = '*,*::before,*::after,*::placeholder{-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;caret-color:transparent!important;transition:none!important}';
+const NO_WORDS =
+  '*,*::before,*::after,*::placeholder{-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;caret-color:transparent!important;transition:none!important}';
 const SHEETS = { spacing: SPACING, 'no-words': NO_WORDS } as const;
 
 export const PROBES = {
@@ -59,7 +60,7 @@ export const PROBES = {
       url: win.location.href,
       width: root.clientWidth,
       height: Math.max(root.scrollHeight, win.document.body?.scrollHeight ?? 0),
-      words: squash(win.document.body?.innerText).length,
+      words: squash(win.document.body?.textContent).length,
       elements: all.length,
       controls: all.filter((e) => tabbable(win, e)).length,
       frames: win.document.querySelectorAll('iframe').length,

@@ -39,7 +39,24 @@ export function rectOf(win: Win, el: Element): Rect {
   return { x: r.left + win.scrollX, y: r.top + win.scrollY, w: r.width, h: r.height };
 }
 
-const NOT_DRAWN = new Set(['script', 'style', 'template', 'noscript', 'head', 'meta', 'link', 'title', 'option', 'optgroup', 'datalist', 'source', 'track', 'param', 'br', 'wbr']);
+const NOT_DRAWN = new Set([
+  'script',
+  'style',
+  'template',
+  'noscript',
+  'head',
+  'meta',
+  'link',
+  'title',
+  'option',
+  'optgroup',
+  'datalist',
+  'source',
+  'track',
+  'param',
+  'br',
+  'wbr',
+]);
 
 /** Drawn somewhere a person can see it. Text kept only for screen readers is not. */
 export function seen(win: Win, el: Element): boolean {
@@ -77,12 +94,43 @@ export const ownText = (el: Element) =>
   );
 
 const IMPLICIT: Record<string, string> = {
-  button: 'button', summary: 'button', select: 'combobox', textarea: 'textbox', option: 'option', img: 'img', nav: 'navigation', main: 'main',
-  aside: 'complementary', table: 'table', ul: 'list', ol: 'list', li: 'listitem', dialog: 'dialog', progress: 'progressbar', meter: 'meter',
-  h1: 'heading', h2: 'heading', h3: 'heading', h4: 'heading', h5: 'heading', h6: 'heading', iframe: 'iframe', fieldset: 'group', hr: 'separator',
+  button: 'button',
+  summary: 'button',
+  select: 'combobox',
+  textarea: 'textbox',
+  option: 'option',
+  img: 'img',
+  nav: 'navigation',
+  main: 'main',
+  aside: 'complementary',
+  table: 'table',
+  ul: 'list',
+  ol: 'list',
+  li: 'listitem',
+  dialog: 'dialog',
+  progress: 'progressbar',
+  meter: 'meter',
+  h1: 'heading',
+  h2: 'heading',
+  h3: 'heading',
+  h4: 'heading',
+  h5: 'heading',
+  h6: 'heading',
+  iframe: 'iframe',
+  fieldset: 'group',
+  hr: 'separator',
 };
 const INPUT: Record<string, string> = {
-  button: 'button', submit: 'button', reset: 'button', image: 'button', checkbox: 'checkbox', radio: 'radio', range: 'slider', number: 'spinbutton', search: 'searchbox', hidden: '',
+  button: 'button',
+  submit: 'button',
+  reset: 'button',
+  image: 'button',
+  checkbox: 'checkbox',
+  radio: 'radio',
+  range: 'slider',
+  number: 'spinbutton',
+  search: 'searchbox',
+  hidden: '',
 };
 
 export function role(el: Element): string {
@@ -91,11 +139,31 @@ export function role(el: Element): string {
   const t = tag(el);
   if (t === 'a' || t === 'area') return el.hasAttribute('href') ? 'link' : '';
   if (t === 'input') return INPUT[(el as HTMLInputElement).type] ?? 'textbox';
-  if (t === 'header' || t === 'footer') return within(up(el) ?? el, (e) => ['article', 'aside', 'main', 'nav', 'section'].includes(tag(e))) ? '' : t === 'header' ? 'banner' : 'contentinfo';
+  if (t === 'header' || t === 'footer')
+    return within(up(el) ?? el, (e) => ['article', 'aside', 'main', 'nav', 'section'].includes(tag(e))) ? '' : t === 'header' ? 'banner' : 'contentinfo';
   return IMPLICIT[t] ?? '';
 }
 
-const FROM_CONTENT = new Set(['button', 'link', 'heading', 'checkbox', 'radio', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'option', 'switch', 'tab', 'treeitem', 'cell', 'gridcell', 'columnheader', 'rowheader', 'row', 'tooltip']);
+const FROM_CONTENT = new Set([
+  'button',
+  'link',
+  'heading',
+  'checkbox',
+  'radio',
+  'menuitem',
+  'menuitemcheckbox',
+  'menuitemradio',
+  'option',
+  'switch',
+  'tab',
+  'treeitem',
+  'cell',
+  'gridcell',
+  'columnheader',
+  'rowheader',
+  'row',
+  'tooltip',
+]);
 
 function byId(el: Element, id: string): Element | null {
   const root = el.getRootNode() as Document | ShadowRoot;
@@ -104,7 +172,11 @@ function byId(el: Element, id: string): Element | null {
 
 function contentName(win: Win, el: Element, deep: number): string {
   let out = '';
-  const nodes = el.shadowRoot ? el.shadowRoot.childNodes : tag(el) === 'slot' && (el as HTMLSlotElement).assignedNodes().length ? (el as HTMLSlotElement).assignedNodes() : el.childNodes;
+  const nodes = el.shadowRoot
+    ? el.shadowRoot.childNodes
+    : tag(el) === 'slot' && (el as HTMLSlotElement).assignedNodes().length
+      ? (el as HTMLSlotElement).assignedNodes()
+      : el.childNodes;
   for (const n of nodes) {
     if (n.nodeType === 3) out += n.nodeValue;
     else if (n.nodeType === 1) {
@@ -122,7 +194,12 @@ function contentName(win: Win, el: Element, deep: number): string {
 export function name(win: Win, el: Element, deep = 0): string {
   if (deep < 2) {
     const ids = squash(el.getAttribute('aria-labelledby')).split(' ').filter(Boolean);
-    const said = squash(ids.map((id) => byId(el, id)).map((e) => (e ? squash(e.getAttribute('aria-label')) || name(win, e, 2) || squash(contentName(win, e, 2)) || squash(e.textContent) : '')).join(' '));
+    const said = squash(
+      ids
+        .map((id) => byId(el, id))
+        .map((e) => (e ? squash(e.getAttribute('aria-label')) || name(win, e, 2) || squash(contentName(win, e, 2)) || squash(e.textContent) : ''))
+        .join(' '),
+    );
     if (said) return said;
   }
   const label = squash(el.getAttribute('aria-label'));
@@ -185,7 +262,7 @@ export function selector(win: Win, el: Element): string {
 
 export function place(win: Win, el: Element, value?: string): Place {
   const shell = (el.cloneNode(false) as Element).outerHTML;
-  const text = squash((el as HTMLElement).innerText ?? el.textContent) || name(win, el);
+  const text = squash((el as HTMLElement).textContent ?? el.textContent) || name(win, el);
   return {
     selector: selector(win, el),
     html: cut(shell.replace(/(src|href|srcset|d|style)="([^"]{60})[^"]*"/g, '$1="$2…"'), 220),
@@ -207,9 +284,14 @@ const NATIVE = 'a[href],area[href],button,input:not([type=hidden]),select,textar
 /** Can be operated: a native control, or something that says it is one. */
 export function isControl(el: Element): boolean {
   if (el.matches(NATIVE)) return true;
-  return ['button', 'link', 'checkbox', 'radio', 'switch', 'tab', 'menuitem', 'combobox', 'textbox', 'slider', 'spinbutton', 'searchbox', 'option'].includes(squash(el.getAttribute('role')).split(' ')[0]!);
+  return ['button', 'link', 'checkbox', 'radio', 'switch', 'tab', 'menuitem', 'combobox', 'textbox', 'slider', 'spinbutton', 'searchbox', 'option'].includes(
+    squash(el.getAttribute('role')).split(' ')[0]!,
+  );
 }
-export const isOff = (el: Element) => (el as HTMLButtonElement).disabled === true || el.getAttribute('aria-disabled') === 'true' || within(el, (e) => tag(e) === 'fieldset' && (e as HTMLFieldSetElement).disabled) !== null;
+export const isOff = (el: Element) =>
+  (el as HTMLButtonElement).disabled === true ||
+  el.getAttribute('aria-disabled') === 'true' ||
+  within(el, (e) => tag(e) === 'fieldset' && (e as HTMLFieldSetElement).disabled) !== null;
 
 /** Text that is drawn, one entry per element holding it, with the boxes of its lines. */
 export interface TextRun {

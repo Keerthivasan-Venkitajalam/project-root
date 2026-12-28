@@ -11,7 +11,17 @@ export interface Model {
   timeout?: number;
 }
 
-const brief = (f: Finding) => ({ id: f.id, what: f.title, element: f.places[0]!.text || f.places[0]!.selector, places: f.places.length, measured: f.measured, limit: f.limit, fix: f.fix, who: f.who, weight: f.weight });
+const brief = (f: Finding) => ({
+  id: f.id,
+  what: f.title,
+  element: f.places[0]!.text || f.places[0]!.selector,
+  places: f.places.length,
+  measured: f.measured,
+  limit: f.limit,
+  fix: f.fix,
+  who: f.who,
+  weight: f.weight,
+});
 
 const ASK = `You get the findings of a design review as JSON. Each has an id.
 Answer with JSON only: {"notes":[{"id":"<id from the list>","text":"<one plain sentence that says what to change and why>"}]}
@@ -46,7 +56,15 @@ export async function withWords(r: Review, m: Model): Promise<Review> {
   const res = await fetch(`${m.endpoint.replace(/\/$/, '')}/chat/completions`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', ...(key ? { authorization: `Bearer ${key}` } : {}) },
-    body: JSON.stringify({ model: m.model, temperature: 0, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: ASK }, { role: 'user', content: JSON.stringify(r.findings.map(brief)) }] }),
+    body: JSON.stringify({
+      model: m.model,
+      temperature: 0,
+      response_format: { type: 'json_object' },
+      messages: [
+        { role: 'system', content: ASK },
+        { role: 'user', content: JSON.stringify(r.findings.map(brief)) },
+      ],
+    }),
     signal: AbortSignal.timeout(m.timeout ?? 120_000),
   });
   if (!res.ok) throw new Error(`${m.endpoint} answered ${res.status}`);
@@ -56,6 +74,8 @@ export async function withWords(r: Review, m: Model): Promise<Review> {
   const at = (f: Finding) => (order.includes(f.id) ? order.indexOf(f.id) : order.length);
   // The model orders findings of the same weight. It cannot move a small thing above someone being stopped.
   const weight = { stops: 0, slows: 1, look: 2 };
-  const findings = r.findings.map((f) => (notes.has(f.id) ? { ...f, note: notes.get(f.id)! } : f)).sort((a, b) => weight[a.weight] - weight[b.weight] || at(a) - at(b));
+  const findings = r.findings
+    .map((f) => (notes.has(f.id) ? { ...f, note: notes.get(f.id)! } : f))
+    .sort((a, b) => weight[a.weight] - weight[b.weight] || at(a) - at(b));
   return { ...r, findings, words: { model: m.model, kept: notes.size, dropped } };
 }

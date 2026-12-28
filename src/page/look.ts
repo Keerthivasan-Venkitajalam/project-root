@@ -21,7 +21,14 @@ function typeSizes(win: Win, runs: TextRun[]): Raw[] {
     const near = [...sizes].filter(([o, l]) => o !== size && Math.abs(o - size) <= 1 && l.length >= 5).sort((a, b) => b[1].length - a[1].length)[0];
     if (!near) continue;
     for (const r of few)
-      out.push(raw(win, 'type-near', r.el, { measured: `${size} px here, ${near[0]} px in ${near[1].length} other places`, limit: 'one size for one job', fix: `Use ${near[0]} px here too.`, group: `${size}/${near[0]}` }));
+      out.push(
+        raw(win, 'type-near', r.el, {
+          measured: `${size} px here, ${near[0]} px in ${near[1].length} other places`,
+          limit: 'one size for one job',
+          fix: `Use ${near[0]} px here too.`,
+          group: `${size}/${near[0]}`,
+        }),
+      );
   }
   if (sizes.size > 8) {
     const list = [...sizes].sort((a, b) => b[1].length - a[1].length);
@@ -30,7 +37,10 @@ function typeSizes(win: Win, runs: TextRun[]): Raw[] {
       raw(win, 'type-count', rare[1][0]!.el, {
         measured: `${sizes.size} sizes: ${list.map(([s, l]) => `${s} px (${l.length})`).join(', ')}`,
         limit: '8 sizes',
-        fix: `Start with the sizes used least: ${list.slice(-3).map(([s]) => `${s} px`).join(', ')}.`,
+        fix: `Start with the sizes used least: ${list
+          .slice(-3)
+          .map(([s]) => `${s} px`)
+          .join(', ')}.`,
         group: 'page',
       }),
     );
@@ -161,7 +171,7 @@ function prose(win: Win, runs: TextRun[]): Raw[] {
   }
   for (const el of blocks) {
     const s = css(win, el);
-    const text = squash((el as HTMLElement).innerText);
+    const text = squash((el as HTMLElement).textContent);
     const range = win.document.createRange();
     range.selectNodeContents(el);
     const tops: number[] = [];
@@ -178,15 +188,31 @@ function prose(win: Win, runs: TextRun[]): Raw[] {
     const full = lines - 1 + Math.min(1, Math.max(0.05, (last - left) / Math.max(1, widest - left)));
     const each = Math.round(text.length / full);
     if (lines >= 3 && text.length > 160 && each > 80 && !Array.from(el.children).some((c) => css(win, c).display === 'block'))
-      out.push(raw(win, 'line-long', el, { measured: `about ${each} characters on a line`, limit: '80 characters', fix: `Give this block a width, for example max-width: 65ch.`, group: `${tag(el)} ${Math.round(widest - left)}` }));
+      out.push(
+        raw(win, 'line-long', el, {
+          measured: `about ${each} characters on a line`,
+          limit: '80 characters',
+          fix: `Give this block a width, for example max-width: 65ch.`,
+          group: `${tag(el)} ${Math.round(widest - left)}`,
+        }),
+      );
     const size = px(s.fontSize);
     const lead = s.lineHeight === 'normal' ? null : px(s.lineHeight) / size;
     if (lines >= 3 && lead !== null && lead < 1.3 && size < 24)
-      out.push(raw(win, 'lines-tight', el, { measured: `line height ${round(lead, 2)}`, limit: '1.3', fix: 'Set line-height to 1.5 for running text.', group: `${tag(el)} ${round(lead, 2)}` }));
-    const slow = (what: string, fix: string) => out.push(raw(win, 'text-slow', el, { measured: `${what}, ${text.length} characters`, limit: 'not for running text', fix, group: what }));
+      out.push(
+        raw(win, 'lines-tight', el, {
+          measured: `line height ${round(lead, 2)}`,
+          limit: '1.3',
+          fix: 'Set line-height to 1.5 for running text.',
+          group: `${tag(el)} ${round(lead, 2)}`,
+        }),
+      );
+    const slow = (what: string, fix: string) =>
+      out.push(raw(win, 'text-slow', el, { measured: `${what}, ${text.length} characters`, limit: 'not for running text', fix, group: what }));
     if (lines >= 2 && s.textAlign === 'justify') slow('justified', 'Set text-align: start. Justified text opens uneven gaps between words.');
     const letters = text.replace(/[^\p{L}]/gu, '');
-    if (letters.length > 60 && (s.textTransform === 'uppercase' || (letters === letters.toUpperCase() && letters !== letters.toLowerCase()))) slow('all capitals', 'Write it in ordinary case. Capitals take away the shape of the words.');
+    if (letters.length > 60 && (s.textTransform === 'uppercase' || (letters === letters.toUpperCase() && letters !== letters.toLowerCase())))
+      slow('all capitals', 'Write it in ordinary case. Capitals take away the shape of the words.');
     if (lines >= 3 && s.fontStyle === 'italic') slow('all italic', 'Set the block upright and keep italics for a few words.');
   }
   return out;

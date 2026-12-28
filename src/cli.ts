@@ -30,9 +30,15 @@ It opens the page once. It never clicks, types, or sends a form.`;
 
 const TEAM = ['aesthetic', 'flow', 'accessibility', 'persona'];
 
-export async function main(argv: string[], out: (s: string) => void = (s) => void process.stdout.write(`${s}\n`), err: (s: string) => void = (s) => void process.stderr.write(`${s}\n`)): Promise<number> {
+export async function main(
+  argv: string[],
+  out: (s: string) => void = (s) => void process.stdout.write(`${s}\n`),
+  err: (s: string) => void = (s) => void process.stderr.write(`${s}\n`),
+): Promise<number> {
   // --json takes a file only when one follows it.
-  const args = argv.map((a, i) => (a === '--json' && (argv[i + 1] === undefined || argv[i + 1]!.startsWith('-') || !/\.json$/i.test(argv[i + 1]!)) ? '--json=-' : a));
+  const args = argv.map((a, i) =>
+    a === '--json' && (argv[i + 1] === undefined || argv[i + 1]!.startsWith('-') || !/\.json$/i.test(argv[i + 1]!)) ? '--json=-' : a,
+  );
   let v: ReturnType<typeof read>;
   try {
     v = read(args);
@@ -65,7 +71,13 @@ export async function main(argv: string[], out: (s: string) => void = (s) => voi
     return 2;
   }
   try {
-    let r = await crit({ page: p[0]!, memory: o['no-memory'] ? null : o.memory, shot: Boolean(o.html), ...(only ? { only: only as ReviewerId[] } : {}), ...(o.browser ? { channel: o.browser } : {}) });
+    let r = await crit({
+      page: p[0]!,
+      memory: o['no-memory'] ? null : o.memory,
+      shot: Boolean(o.html),
+      ...(only ? { only: only as ReviewerId[] } : {}),
+      ...(o.browser ? { channel: o.browser } : {}),
+    });
     if (o.words) {
       try {
         r = await withWords(r, { model: o.words, endpoint: o.endpoint });
@@ -74,7 +86,11 @@ export async function main(argv: string[], out: (s: string) => void = (s) => voi
       }
     }
     if (o.html) writeFileSync(o.html, htmlReport(r));
-    const slim = JSON.stringify({ ...r, shot: undefined, findings: r.findings.map(({ picture: _, ...f }) => f), objected: r.objected.map(({ picture: _, ...f }) => f) }, null, 2);
+    const slim = JSON.stringify(
+      { ...r, shot: undefined, findings: r.findings.map(({ picture: _, ...f }) => f), objected: r.objected.map(({ picture: _, ...f }) => f) },
+      null,
+      2,
+    );
     if (o.json === '-') out(slim);
     else {
       if (o.json) writeFileSync(o.json, `${slim}\n`);

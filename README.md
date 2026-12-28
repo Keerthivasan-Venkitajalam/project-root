@@ -17,6 +17,7 @@
 </div>
 
 ---
+
 A collaborative design assistance system powered by specialized AI agents communicating through a Model Communication Protocol (MCP) server.
 
 ## Features
@@ -60,17 +61,20 @@ A collaborative design assistance system powered by specialized AI agents commun
 ## Environment Setup
 
 1. Clone the repository:
+
    ```bash
    git clone https://github.com/Keerthivasan-Venkitajalam/project-root.git
    cd project-root
    ```
 
 2. Create a `.env` file with your OpenAI API key:
+
    ```
    OPENAI_API_KEY=your_openai_api_key_here
    ```
 
 3. Install dependencies:
+
    ```bash
    pip install -r requirements.txt
    ```
@@ -86,6 +90,7 @@ docker-compose up
 ```
 
 This will launch:
+
 - MCP Server (WebSocket server at ws://localhost:8080)
 - All specialized agents (coordinator, aesthetic, ux-flow, accessibility, persona)
 - Redis for shared memory
@@ -98,17 +103,20 @@ This will launch:
 To run individual components for development:
 
 1. Start the MCP server:
+
    ```bash
    cd mcp-server
    zig build run
    ```
 
 2. Start Redis (if not using Docker):
+
    ```bash
    redis-server
    ```
 
 3. Start individual agents:
+
    ```bash
    cd agents/coordinator
    python agent.py
@@ -128,6 +136,7 @@ To run individual components for development:
    ```
 
 4. Start the frontend UI:
+
    ```bash
    cd ui
    npm install  # First time only
@@ -137,16 +146,19 @@ To run individual components for development:
 ## Running Tests
 
 Run unit tests:
+
 ```bash
 pytest tests/unit/
 ```
 
 Run integration tests:
+
 ```bash
 pytest tests/integration/
 ```
 
 Run with coverage:
+
 ```bash
 coverage run -m pytest tests/
 coverage report
@@ -157,11 +169,13 @@ coverage report
 ### Adding a New Agent
 
 1. Create a new directory under `agents/`:
+
    ```bash
    mkdir -p agents/new-agent-name
    ```
 
 2. Create an agent implementation based on the template:
+
    ```bash
    cp agents/shared/templates/agent_template.py agents/new-agent-name/agent.py
    ```

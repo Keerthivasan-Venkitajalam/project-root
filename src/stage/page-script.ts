@@ -7,7 +7,13 @@ export async function pageScript(): Promise<string> {
   if (!made) {
     const { buildSync } = await import('esbuild');
     const entry = new URL('../page/install.ts', import.meta.url);
-    made = buildSync({ entryPoints: [decodeURIComponent(entry.pathname).replace(/^\/([A-Za-z]:)/, '$1')], bundle: true, write: false, format: 'iife', target: 'chrome110' }).outputFiles[0]!.text;
+    made = buildSync({
+      entryPoints: [decodeURIComponent(entry.pathname).replace(/^\/([A-Za-z]:)/, '$1')],
+      bundle: true,
+      write: false,
+      format: 'iife',
+      target: 'chrome110',
+    }).outputFiles[0]!.text;
   }
   return made;
 }

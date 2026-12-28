@@ -11,13 +11,25 @@ interface Kept {
 }
 
 export const pageKey = (url: string) => url.replace(/#.*$/, '').replace(/\/$/, '');
-const fileOf = (folder: string, page: string) => join(folder, `${pageKey(page).replace(/^[a-z]+:\/+/i, '').replace(/[^\w.-]+/g, '_').slice(-90)}.json`);
+const fileOf = (folder: string, page: string) =>
+  join(
+    folder,
+    `${pageKey(page)
+      .replace(/^[a-z]+:\/+/i, '')
+      .replace(/[^\w.-]+/g, '_')
+      .slice(-90)}.json`,
+  );
 const line = (f: Finding) => ({ id: f.id, title: f.title, text: f.places[0]!.text });
 
 export function compare(before: Kept, now: readonly Finding[]): Since {
   const old = new Set(before.findings.map((f) => f.id));
   const ids = new Set(now.map((f) => f.id));
-  return { when: before.when, fixed: before.findings.filter((f) => !ids.has(f.id)), fresh: now.filter((f) => !old.has(f.id)).map((f) => f.id), still: now.filter((f) => old.has(f.id)).map((f) => f.id) };
+  return {
+    when: before.when,
+    fixed: before.findings.filter((f) => !ids.has(f.id)),
+    fresh: now.filter((f) => !old.has(f.id)).map((f) => f.id),
+    still: now.filter((f) => old.has(f.id)).map((f) => f.id),
+  };
 }
 
 /** Compares with the last review of this page and keeps this one in its place. */

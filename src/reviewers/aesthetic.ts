@@ -21,7 +21,9 @@ export const aesthetic: Reviewer = {
       if (!t?.under || !f.measured.includes('from pixels')) return null;
       const front = drawn(t, t.under);
       const c = contrast(front, t.under);
-      return c < needs(t) ? { verdict: 'confirms', how: 'worked it out from the stylesheet', measured: `${ratio(c)}:1, ${hex(front)} on ${hex(t.under)}` } : null;
+      return c < needs(t)
+        ? { verdict: 'confirms', how: 'worked it out from the stylesheet', measured: `${ratio(c)}:1, ${hex(front)} on ${hex(t.under)}` }
+        : null;
     },
     async 'actions-compete'(stage, f) {
       const again = await stage.at(PHONE, (p) => p.probe('flow'));

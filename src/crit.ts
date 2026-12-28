@@ -28,7 +28,8 @@ export interface Ask {
 export function target(page: string): { url: string } | { html: string } {
   if (/^\s*</.test(page)) return { html: page };
   if (/^(https?|file):\/\//i.test(page)) return { url: page };
-  if (/^[a-z][a-z0-9+.-]*:/i.test(page) && !/^[a-z]:[\\/]/i.test(page) && !/^localhost:\d/i.test(page)) throw new Error(`Only http, https and file addresses can be reviewed, not ${page.split(':')[0]}:`);
+  if (/^[a-z][a-z0-9+.-]*:/i.test(page) && !/^[a-z]:[\\/]/i.test(page) && !/^localhost:\d/i.test(page))
+    throw new Error(`Only http, https and file addresses can be reviewed, not ${page.split(':')[0]}:`);
   if (existsSync(page)) return { url: pathToFileURL(resolve(page)).href };
   if (/^(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(page)) return { url: `http://${page}` };
   if (/^[\w-]+(\.[\w-]+)*\.[a-z]{2,}(:\d+)?([/?#]|$)/i.test(page) && !/^[^/]+\.html?$/i.test(page)) return { url: `https://${page}` };
@@ -45,7 +46,13 @@ export async function crit(ask: Ask): Promise<Review> {
         ? await stage.at({}, async (p) => {
             const { width, height } = await p.probe('page');
             const h = Math.min(height, TALLEST);
-            const jpg = await stage.page.screenshot({ type: 'jpeg', quality: 72, fullPage: true, clip: { x: 0, y: 0, width, height: h }, animations: 'disabled' });
+            const jpg = await stage.page.screenshot({
+              type: 'jpeg',
+              quality: 72,
+              fullPage: true,
+              clip: { x: 0, y: 0, width, height: h },
+              animations: 'disabled',
+            });
             return { src: `data:image/jpeg;base64,${jpg.toString('base64')}`, w: width, h };
           })
         : undefined;

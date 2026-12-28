@@ -13,13 +13,29 @@ import type { Finding, Review } from './types.ts';
 
 const TEAM = ['aesthetic', 'flow', 'accessibility', 'persona'] as const;
 
-const slim = (f: Finding) => ({ id: f.id, rule: f.rule, title: f.title, weight: f.weight, who: f.who, by: f.by, measured: f.measured, limit: f.limit, source: f.source, fix: f.fix, selectors: f.places.map((p) => p.selector), opinions: f.opinions });
+const slim = (f: Finding) => ({
+  id: f.id,
+  rule: f.rule,
+  title: f.title,
+  weight: f.weight,
+  who: f.who,
+  by: f.by,
+  measured: f.measured,
+  limit: f.limit,
+  source: f.source,
+  fix: f.fix,
+  selectors: f.places.map((p) => p.selector),
+  opinions: f.opinions,
+});
 const image = (src: string) => ({ type: 'image' as const, data: src.slice(src.indexOf(',') + 1), mimeType: 'image/png' });
 
 export function build(memory = join(tmpdir(), 'critwall')): McpServer {
   const server = new McpServer(
     { name: 'critwall', version: VERSION },
-    { instructions: 'Four reviewers look at one web page in a real browser. Every finding has an element, a measurement and a limit. After changing the page, review it again: the answer says what is fixed, new and still there. It opens the page and presses Tab. It never clicks, types or sends a form.' },
+    {
+      instructions:
+        'Four reviewers look at one web page in a real browser. Every finding has an element, a measurement and a limit. After changing the page, review it again: the answer says what is fixed, new and still there. It opens the page and presses Tab. It never clicks, types or sends a form.',
+    },
   );
   let last: Review | null = null;
 
@@ -27,7 +43,8 @@ export function build(memory = join(tmpdir(), 'critwall')): McpServer {
     'review_page',
     {
       title: 'Review a page',
-      description: 'Opens one web page in the browser on this computer and returns one agreed list of measured findings, what two reviewers disagreed on, and what nobody could judge. Compares with the last review of the same page.',
+      description:
+        'Opens one web page in the browser on this computer and returns one agreed list of measured findings, what two reviewers disagreed on, and what nobody could judge. Compares with the last review of the same page.',
       inputSchema: {
         page: z.string().min(1).describe('An http or https address, the path of an HTML file, or HTML itself'),
         only: z.array(z.enum(TEAM)).optional().describe('Ask only these reviewers. Leave out to ask all four, which is what lets them check each other'),
@@ -35,7 +52,22 @@ export function build(memory = join(tmpdir(), 'critwall')): McpServer {
       outputSchema: {
         page: z.string(),
         summary: z.string(),
-        findings: z.array(z.object({ id: z.string(), rule: z.string(), title: z.string(), weight: z.enum(['stops', 'slows', 'look']), who: z.string(), by: z.array(z.string()), measured: z.string(), limit: z.string(), source: z.string(), fix: z.string(), selectors: z.array(z.string()), opinions: z.array(z.object({ by: z.string(), verdict: z.string(), how: z.string(), measured: z.string() })) })),
+        findings: z.array(
+          z.object({
+            id: z.string(),
+            rule: z.string(),
+            title: z.string(),
+            weight: z.enum(['stops', 'slows', 'look']),
+            who: z.string(),
+            by: z.array(z.string()),
+            measured: z.string(),
+            limit: z.string(),
+            source: z.string(),
+            fix: z.string(),
+            selectors: z.array(z.string()),
+            opinions: z.array(z.object({ by: z.string(), verdict: z.string(), how: z.string(), measured: z.string() })),
+          }),
+        ),
         fixed: z.array(z.string()),
         fresh: z.array(z.string()),
         unjudged: z.array(z.object({ by: z.string(), what: z.string(), why: z.string() })),
@@ -48,7 +80,14 @@ export function build(memory = join(tmpdir(), 'critwall')): McpServer {
         last = r;
         return {
           content: [{ type: 'text', text: text(r) }],
-          structuredContent: { page: r.page, summary: summary(r), findings: r.findings.map(slim), fixed: r.since?.fixed.map((f) => f.id) ?? [], fresh: r.since?.fresh ?? [], unjudged: r.unjudged },
+          structuredContent: {
+            page: r.page,
+            summary: summary(r),
+            findings: r.findings.map(slim),
+            fixed: r.since?.fixed.map((f) => f.id) ?? [],
+            fresh: r.since?.fresh ?? [],
+            unjudged: r.unjudged,
+          },
         };
       } catch (e) {
         return { isError: true, content: [{ type: 'text', text: (e as Error).message }] };
@@ -73,7 +112,11 @@ export function build(memory = join(tmpdir(), 'critwall')): McpServer {
 
   server.registerTool(
     'list_checks',
-    { title: 'List the checks', description: 'Every check, which reviewer makes it, and what it is held against.', annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
+    {
+      title: 'List the checks',
+      description: 'Every check, which reviewer makes it, and what it is held against.',
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    },
     async () => ({ content: [{ type: 'text', text: RULE_IDS.map((id) => `${id} (${RULES[id].by}): ${RULES[id].title}. ${RULES[id].source}`).join('\n') }] }),
   );
   return server;

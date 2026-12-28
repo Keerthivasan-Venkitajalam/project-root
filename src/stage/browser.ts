@@ -33,7 +33,14 @@ export async function launch(channel?: string): Promise<Browser> {
 export const TALLEST = 12_000;
 
 export async function openStage(browser: Browser, open: Open): Promise<Stage & { page: Page }> {
-  const context = await browser.newContext({ viewport: DESK, bypassCSP: true, acceptDownloads: false, serviceWorkers: 'block', reducedMotion: 'no-preference', colorScheme: 'light' });
+  const context = await browser.newContext({
+    viewport: DESK,
+    bypassCSP: true,
+    acceptDownloads: false,
+    serviceWorkers: 'block',
+    reducedMotion: 'no-preference',
+    colorScheme: 'light',
+  });
   const page = await context.newPage();
   page.on('dialog', (d) => void d.dismiss().catch(() => undefined));
   context.on('page', (p) => {
@@ -68,7 +75,8 @@ export async function openStage(browser: Browser, open: Open): Promise<Stage & {
     return exceptionDetails ? undefined : result.objectId;
   };
   const held: Required<Held> = {
-    probe: (name, ...args) => page.evaluate(([n, a]) => (globalThis as unknown as { __critwall: (n: unknown, a: unknown) => never }).__critwall(n, a), [name, args] as const),
+    probe: (name, ...args) =>
+      page.evaluate(([n, a]) => (globalThis as unknown as { __critwall: (n: unknown, a: unknown) => never }).__critwall(n, a), [name, args] as const),
     press: (key) => page.keyboard.press(key),
     view: async (b) => {
       const { width, height } = page.viewportSize()!;
@@ -81,7 +89,13 @@ export async function openStage(browser: Browser, open: Open): Promise<Stage & {
     },
     whole: async () => {
       const { height, width } = await held.probe('page');
-      return readPng(await page.screenshot({ fullPage: true, clip: { x: 0, y: 0, width: Math.max(1, width), height: Math.max(1, Math.min(height, TALLEST)) }, animations: 'disabled' }));
+      return readPng(
+        await page.screenshot({
+          fullPage: true,
+          clip: { x: 0, y: 0, width: Math.max(1, width), height: Math.max(1, Math.min(height, TALLEST)) },
+          animations: 'disabled',
+        }),
+      );
     },
     listens: async (selector) => {
       const own: string[] = [];
@@ -89,9 +103,14 @@ export async function openStage(browser: Browser, open: Open): Promise<Stage & {
       const objectId = await objectOf(selector);
       if (!objectId) return { own, around };
       own.push(...(await cdp.send('DOMDebugger.getEventListeners', { objectId })).listeners.map((l) => l.type));
-      const up = await cdp.send('Runtime.callFunctionOn', { objectId, functionDeclaration: 'function(){const a=[];for(let e=this.parentNode;e;e=e.parentNode)a.push(e);a.push(window);return a}' });
+      const up = await cdp.send('Runtime.callFunctionOn', {
+        objectId,
+        functionDeclaration: 'function(){const a=[];for(let e=this.parentNode;e;e=e.parentNode)a.push(e);a.push(window);return a}',
+      });
       const list = await cdp.send('Runtime.getProperties', { objectId: up.result.objectId!, ownProperties: true });
-      for (const p of list.result) if (p.value?.objectId && /^\d+$/.test(p.name)) around.push(...(await cdp.send('DOMDebugger.getEventListeners', { objectId: p.value.objectId })).listeners.map((l) => l.type));
+      for (const p of list.result)
+        if (p.value?.objectId && /^\d+$/.test(p.name))
+          around.push(...(await cdp.send('DOMDebugger.getEventListeners', { objectId: p.value.objectId })).listeners.map((l) => l.type));
       return { own, around };
     },
     spoken: async (selector) => {

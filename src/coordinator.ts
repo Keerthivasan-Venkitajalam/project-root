@@ -31,7 +31,22 @@ export function gather(pins: readonly Pin[]): Finding[] {
     const id = idOf(raw.rule, raw.group);
     const have = out.get(id);
     if (!have) {
-      out.set(id, { id, rule: raw.rule, title: rule.title, weight: raw.weight ?? rule.weight, who: rule.who, by: [by], measured: raw.measured, limit: raw.limit, source: rule.source, fix: raw.fix, effort: rule.effort, places: [raw.place], opinions: [], ...(raw.note ? { note: raw.note } : {}) });
+      out.set(id, {
+        id,
+        rule: raw.rule,
+        title: rule.title,
+        weight: raw.weight ?? rule.weight,
+        who: rule.who,
+        by: [by],
+        measured: raw.measured,
+        limit: raw.limit,
+        source: rule.source,
+        fix: raw.fix,
+        effort: rule.effort,
+        places: [raw.place],
+        opinions: [],
+        ...(raw.note ? { note: raw.note } : {}),
+      });
       continue;
     }
     if (!have.by.includes(by)) have.by.push(by);
@@ -58,7 +73,14 @@ export function gather(pins: readonly Pin[]): Finding[] {
 /** Who is stopped comes first, then who is slowed down; within each, the quick fixes, then the widespread faults. */
 export function rank(list: Finding[]): Finding[] {
   const sure = (f: Finding) => (f.opinions.some((o) => o.verdict === 'confirms') || f.by.length > 1 ? 0 : 1);
-  return list.sort((a, b) => WEIGHT[a.weight] - WEIGHT[b.weight] || EFFORT[a.effort] - EFFORT[b.effort] || sure(a) - sure(b) || b.places.length - a.places.length || a.id.localeCompare(b.id));
+  return list.sort(
+    (a, b) =>
+      WEIGHT[a.weight] - WEIGHT[b.weight] ||
+      EFFORT[a.effort] - EFFORT[b.effort] ||
+      sure(a) - sure(b) ||
+      b.places.length - a.places.length ||
+      a.id.localeCompare(b.id),
+  );
 }
 
 const ASKED = 12;
@@ -84,7 +106,8 @@ async function answer(stage: Stage, f: Finding, reviewers: readonly Reviewer[]):
       }
     (against ? lost : kept).push(place);
   }
-  const opinions = (v: Opinion['verdict']) => [...said.values()].filter((o) => o.verdict === v).map(({ n, ...o }) => (n > 1 ? { ...o, measured: `${o.measured} (and ${n - 1} more)` } : o));
+  const opinions = (v: Opinion['verdict']) =>
+    [...said.values()].filter((o) => o.verdict === v).map(({ n, ...o }) => (n > 1 ? { ...o, measured: `${o.measured} (and ${n - 1} more)` } : o));
   return {
     kept: kept.length ? { ...f, places: kept, opinions: opinions('confirms') } : null,
     objected: lost.length ? { ...f, places: lost, opinions: opinions('objects') } : null,
@@ -133,7 +156,8 @@ export async function review(stage: Stage, o: Options): Promise<Review> {
       const cut = o.cut!(picture, f.places[0]!.rect);
       if (cut) f.picture = cut;
     }
-  if (page.height > 12_000 && stage.how === 'browser') board.leave('accessibility', `Pixels below ${12_000} px`, `The page is ${page.height} px tall. Checks that read the page itself covered all of it.`);
+  if (page.height > 12_000 && stage.how === 'browser')
+    board.leave('accessibility', `Pixels below ${12_000} px`, `The page is ${page.height} px tall. Checks that read the page itself covered all of it.`);
   return {
     tool: 'critwall',
     version: o.version,

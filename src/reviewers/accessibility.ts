@@ -29,25 +29,54 @@ export const accessibility: Reviewer = {
           if (!r) lost++;
           else if (r.low < needs(t)) raws.push(lowContrast(t, r.low, r.front, r.behind, ', from pixels'));
         }
-        if (lost) board.leave('accessibility', `The contrast of ${lost} ${lost === 1 ? 'piece' : 'pieces'} of text`, 'Its own colour comes from a picture, a gradient, a filter, or it is too far down the page.');
-      } else if (unsure.length) board.leave('accessibility', `The contrast of ${unsure.length} ${unsure.length === 1 ? 'piece' : 'pieces'} of text`, `${unsure[0]!.why[0]!.toUpperCase()}${unsure[0]!.why.slice(1)}. The command line reads the pixels; a web page cannot.`);
+        if (lost)
+          board.leave(
+            'accessibility',
+            `The contrast of ${lost} ${lost === 1 ? 'piece' : 'pieces'} of text`,
+            'Its own colour comes from a picture, a gradient, a filter, or it is too far down the page.',
+          );
+      } else if (unsure.length)
+        board.leave(
+          'accessibility',
+          `The contrast of ${unsure.length} ${unsure.length === 1 ? 'piece' : 'pieces'} of text`,
+          `${unsure[0]!.why[0]!.toUpperCase()}${unsure[0]!.why.slice(1)}. The command line reads the pixels; a web page cannot.`,
+        );
       board.note('accessibility', `contrast of ${texts.length} pieces of text${unsure.length ? `, ${unsure.length} of them from pixels` : ''}`);
     });
     board.pin('accessibility', raws);
     const looks = await stage.at({}, (p) => p.probe('focusLooks'));
     board.pin(
       'accessibility',
-      looks.filter((l) => l.same).map((l) => ({ rule: 'focus-unseen', place: l.place, measured: 'nothing in its style changes when it takes focus', limit: 'a change you can see', fix: 'Add :focus-visible { outline: 3px solid; outline-offset: 2px } and do not remove outlines.', group: 'page' })),
+      looks
+        .filter((l) => l.same)
+        .map((l) => ({
+          rule: 'focus-unseen',
+          place: l.place,
+          measured: 'nothing in its style changes when it takes focus',
+          limit: 'a change you can see',
+          fix: 'Add :focus-visible { outline: 3px solid; outline-offset: 2px } and do not remove outlines.',
+          group: 'page',
+        })),
     );
     board.note('accessibility', `names, headings, landmarks, language, tables, lists, and the focus style of ${looks.length} controls`);
-    board.leave('accessibility', 'Whether descriptions and labels are true', 'It can tell that alt text exists and is not a file name. Whether it fits the picture takes a person.');
+    board.leave(
+      'accessibility',
+      'Whether descriptions and labels are true',
+      'It can tell that alt text exists and is not a file name. Whether it fits the picture takes a person.',
+    );
   },
   answers: {
     async 'mouse-only'(stage, f) {
       const said = await stage.at({}, async (p) => (p.spoken ? { is: await p.spoken(f.places[0]!.selector) } : null));
       if (!said) return null;
       const known = ['button', 'link', 'checkbox', 'switch', 'tab', 'menuitem', 'radio'].includes(said.is?.role ?? '');
-      return known ? null : { verdict: 'confirms', how: 'asked the browser what a screen reader is told', measured: said.is?.role && said.is.role !== 'generic' ? `role “${said.is.role}”, not a control` : 'no role at all' };
+      return known
+        ? null
+        : {
+            verdict: 'confirms',
+            how: 'asked the browser what a screen reader is told',
+            measured: said.is?.role && said.is.role !== 'generic' ? `role “${said.is.role}”, not a control` : 'no role at all',
+          };
     },
     async 'heading-fake'(stage, f) {
       const said = await stage.at({}, async (p) => (p.spoken ? await p.spoken(f.places[0]!.selector) : null));

@@ -15,7 +15,8 @@ export function behind(win: Win, el: Element | null): Rgb {
   return layers.reverse().reduce<Rgb>((under, c) => over(c, under), [255, 255, 255]);
 }
 
-const VAGUE = /^(click|click here|here|more|read more|learn more|more info|more information|link|this|this link|this page|continue|continue reading|details|go|info|see more|view more|find out more|download)\W*$/i;
+const VAGUE =
+  /^(click|click here|here|more|read more|learn more|more info|more information|link|this|this link|this page|continue|continue reading|details|go|info|see more|view more|find out more|download)\W*$/i;
 const DESTROY = /^(delete|remove|erase|discard|reset|deactivate|clear all|close account|destroy|wipe)\b/i;
 
 export interface Action {
@@ -71,16 +72,26 @@ function mainActions(win: Win, els: Element[]): { list: Raw[]; main: Element | n
   };
 }
 
-export const tabbable = (win: Win, el: Element) => isControl(el) && !isOff(el) && (el as HTMLElement).tabIndex >= 0 && css(win, el).visibility === 'visible' && el.getClientRects().length > 0;
+export const tabbable = (win: Win, el: Element) =>
+  isControl(el) && !isOff(el) && (el as HTMLElement).tabIndex >= 0 && css(win, el).visibility === 'visible' && el.getClientRects().length > 0;
 
 function farAction(win: Win, all: Element[], main: Element | null): Raw[] {
   if (!main) return [];
   const stops = all.filter((e) => tabbable(win, e));
   const at = stops.indexOf(main);
   if (at <= 20) return [];
-  const skips = stops.slice(0, 5).some((e) => tag(e) === 'a' && /^#./.test(e.getAttribute('href') ?? '') && win.document.getElementById(e.getAttribute('href')!.slice(1)));
+  const skips = stops
+    .slice(0, 5)
+    .some((e) => tag(e) === 'a' && /^#./.test(e.getAttribute('href') ?? '') && win.document.getElementById(e.getAttribute('href')!.slice(1)));
   if (skips) return [];
-  return [raw(win, 'action-far', main, { measured: `${at} stops before “${cut(name(win, main), 40)}”`, limit: '20 stops, or a link that skips them', fix: 'Put a “Skip to content” link first on the page.', group: 'main' })];
+  return [
+    raw(win, 'action-far', main, {
+      measured: `${at} stops before “${cut(name(win, main), 40)}”`,
+      limit: '20 stops, or a link that skips them',
+      fix: 'Put a “Skip to content” link first on the page.',
+      group: 'main',
+    }),
+  ];
 }
 
 function links(win: Win, all: Element[]): Raw[] {
@@ -105,16 +116,34 @@ function links(win: Win, all: Element[]): Raw[] {
         } catch {
           // A stray % sign: the browser uses the text as it is, and so do we.
         }
-        if (!id.startsWith('/') && !id.startsWith('!') && !doc.getElementById(id) && !doc.getElementsByName(id).length) dead(`nothing on the page has the id “${cut(id, 40)}”`, `Add id="${cut(id, 40)}" to the place this link means, or change the link.`);
+        if (!id.startsWith('/') && !id.startsWith('!') && !doc.getElementById(id) && !doc.getElementsByName(id).length)
+          dead(`nothing on the page has the id “${cut(id, 40)}”`, `Add id="${cut(id, 40)}" to the place this link means, or change the link.`);
       }
     }
     if (!words || silent(win, el)) continue;
     if (VAGUE.test(words) || /^(https?:\/\/|www\.)\S+$/i.test(words)) {
       const address = !VAGUE.test(words);
-      out.push(raw(win, 'link-vague', el, { measured: `the link reads “${cut(words, 60)}”`, limit: 'words that name the destination', fix: address ? 'Write the name of the page instead of its address.' : 'Say what is behind the link, for example “Read the 2026 report”.', group: words.toLowerCase() }));
+      out.push(
+        raw(win, 'link-vague', el, {
+          measured: `the link reads “${cut(words, 60)}”`,
+          limit: 'words that name the destination',
+          fix: address ? 'Write the name of the page instead of its address.' : 'Say what is behind the link, for example “Read the 2026 report”.',
+          group: words.toLowerCase(),
+        }),
+      );
     }
-    if (el.getAttribute('target') === '_blank' && !/\b(new|another) (tab|window)\b|external/i.test(`${words} ${el.getAttribute('title') ?? ''} ${el.getAttribute('aria-describedby') ?? ''}`))
-      out.push(raw(win, 'new-window', el, { measured: 'target="_blank", and the words do not say so', limit: 'said before it happens', fix: 'Add “(opens in a new tab)” to the link, or drop target="_blank".', group: 'page' }));
+    if (
+      el.getAttribute('target') === '_blank' &&
+      !/\b(new|another) (tab|window)\b|external/i.test(`${words} ${el.getAttribute('title') ?? ''} ${el.getAttribute('aria-describedby') ?? ''}`)
+    )
+      out.push(
+        raw(win, 'new-window', el, {
+          measured: 'target="_blank", and the words do not say so',
+          limit: 'said before it happens',
+          fix: 'Add “(opens in a new tab)” to the link, or drop target="_blank".',
+          group: 'page',
+        }),
+      );
     if (/^(#|javascript:|$)/i.test(href)) continue;
     const goes = (el as HTMLAnchorElement).href.replace(/#.*$/, '').replace(/(index\.html?|\/)$/, '');
     const key = words.toLowerCase();
@@ -150,8 +179,17 @@ function danger(win: Win, els: Element[]): Raw[] {
   };
   for (const el of els) {
     if (!['button', 'link'].includes(role(el)) || !DESTROY.test(name(win, el))) continue;
-    const twin = Array.from(up(el)?.children ?? []).find((o) => o !== el && ['button', 'link'].includes(role(o)) && seen(win, o) && !DESTROY.test(name(win, o)) && skin(o) === skin(el));
-    if (twin) out.push(raw(win, 'danger-alike', el, { measured: `same fill, colour and border as “${cut(name(win, twin), 40)}” beside it`, limit: 'a difference you can see', fix: `Draw “${cut(name(win, el), 40)}” differently, and keep it away from the safe one.` }));
+    const twin = Array.from(up(el)?.children ?? []).find(
+      (o) => o !== el && ['button', 'link'].includes(role(o)) && seen(win, o) && !DESTROY.test(name(win, o)) && skin(o) === skin(el),
+    );
+    if (twin)
+      out.push(
+        raw(win, 'danger-alike', el, {
+          measured: `same fill, colour and border as “${cut(name(win, twin), 40)}” beside it`,
+          limit: 'a difference you can see',
+          fix: `Draw “${cut(name(win, el), 40)}” differently, and keep it away from the safe one.`,
+        }),
+      );
   }
   return out;
 }
@@ -176,37 +214,78 @@ function fields(win: Win, all: Element[]): Raw[] {
     const box = within(el, (e) => seen(win, e));
     if (isOff(el) || !box || (!seen(win, el) && !['checkbox', 'radio'].includes(type))) continue;
     const labels = Array.from((el as HTMLInputElement).labels ?? []);
-    const pointed = squash(el.getAttribute('aria-labelledby')).split(' ').filter(Boolean).map((id) => win.document.getElementById(id));
-    const visible = [...labels, ...pointed].some((l) => l && seen(win, l) && squash((l as HTMLElement).innerText));
+    const pointed = squash(el.getAttribute('aria-labelledby'))
+      .split(' ')
+      .filter(Boolean)
+      .map((id) => win.document.getElementById(id));
+    const visible = [...labels, ...pointed].some((l) => l && seen(win, l) && squash((l as HTMLElement).textContent));
     const spoken = name(win, el);
     const hint = squash(el.getAttribute('placeholder'));
-    const search = type === 'search' || role(el) === 'searchbox' || within(el, (e) => e.getAttribute('role') === 'search' || tag(e) === 'search') !== null || /^(q|s|query|search)$/i.test(el.getAttribute('name') ?? '');
+    const search =
+      type === 'search' ||
+      role(el) === 'searchbox' ||
+      within(el, (e) => e.getAttribute('role') === 'search' || tag(e) === 'search') !== null ||
+      /^(q|s|query|search)$/i.test(el.getAttribute('name') ?? '');
     if (!visible && !search && !['checkbox', 'radio'].includes(type)) {
       out.push(
         raw(win, 'field-label', el, {
-          measured: hint ? `only the placeholder “${cut(hint, 40)}”, which goes when you type` : spoken ? `named “${cut(spoken, 40)}” for screen readers, nothing to see` : 'no label at all',
+          measured: hint
+            ? `only the placeholder “${cut(hint, 40)}”, which goes when you type`
+            : spoken
+              ? `named “${cut(spoken, 40)}” for screen readers, nothing to see`
+              : 'no label at all',
           limit: 'a label that stays in view',
           fix: `Add a <label> above the field${hint ? ` that says “${cut(hint, 40)}”` : ''}.`,
         }),
       );
     }
     if (t !== 'input' || !['text', 'email', 'tel', 'url', 'search', 'number'].includes(type) || search) continue;
-    const says = `${squash(labels.map((l) => (l as HTMLElement).innerText).join(' ')) || spoken || hint}`;
+    const says = `${squash(labels.map((l) => (l as HTMLElement).textContent).join(' ')) || spoken || hint}`;
     const p = PURPOSE.find(([re]) => re.test(says));
     if (!p) continue;
     const [, token, wants] = p;
     if (wants && type !== wants && el.getAttribute('inputmode') !== wants)
-      out.push(raw(win, 'input-type', el, { measured: `type="${type}" on “${cut(says, 40)}”`, limit: `type="${wants}"`, fix: `Set type="${wants}", so a phone shows the right keys.` }));
+      out.push(
+        raw(win, 'input-type', el, {
+          measured: `type="${type}" on “${cut(says, 40)}”`,
+          limit: `type="${wants}"`,
+          fix: `Set type="${wants}", so a phone shows the right keys.`,
+        }),
+      );
     const has = squash(el.getAttribute('autocomplete')).toLowerCase();
-    if (!has.split(' ').some((w) => w === token || (w !== 'off' && w !== 'on' && /^(username|new-password|one-time-code|address-line[123]|billing|shipping|name|email|tel.*|street-address)$/.test(w))))
-      out.push(raw(win, 'autocomplete', el, { measured: has ? `autocomplete="${cut(has, 30)}"` : 'no autocomplete', limit: `autocomplete="${token}"`, fix: `Add autocomplete="${token}" to “${cut(says, 40)}”.` }));
+    if (
+      !has
+        .split(' ')
+        .some(
+          (w) =>
+            w === token ||
+            (w !== 'off' && w !== 'on' && /^(username|new-password|one-time-code|address-line[123]|billing|shipping|name|email|tel.*|street-address)$/.test(w)),
+        )
+    )
+      out.push(
+        raw(win, 'autocomplete', el, {
+          measured: has ? `autocomplete="${cut(has, 30)}"` : 'no autocomplete',
+          limit: `autocomplete="${token}"`,
+          fix: `Add autocomplete="${token}" to “${cut(says, 40)}”.`,
+        }),
+      );
   }
   for (const form of all) {
     if (tag(form) !== 'form' || !seen(win, form)) continue;
     const parts = Array.from((form as HTMLFormElement).elements);
-    const typed = parts.filter((e) => ['text', 'email', 'tel', 'password', 'textarea', 'select-one', 'checkbox', 'radio'].includes((e as HTMLInputElement).type));
-    const sends = parts.some((e) => ['submit', 'image'].includes((e as HTMLInputElement).type)) || Array.from(form.querySelectorAll('[role=button],button')).length > 0;
-    if (typed.length && !sends) out.push(raw(win, 'form-submit', form, { measured: `${typed.length} ${typed.length === 1 ? 'field' : 'fields'}, no submit button`, limit: 'one button', fix: 'Add a <button type="submit"> that says what will happen.' }));
+    const typed = parts.filter((e) =>
+      ['text', 'email', 'tel', 'password', 'textarea', 'select-one', 'checkbox', 'radio'].includes((e as HTMLInputElement).type),
+    );
+    const sends =
+      parts.some((e) => ['submit', 'image'].includes((e as HTMLInputElement).type)) || Array.from(form.querySelectorAll('[role=button],button')).length > 0;
+    if (typed.length && !sends)
+      out.push(
+        raw(win, 'form-submit', form, {
+          measured: `${typed.length} ${typed.length === 1 ? 'field' : 'fields'}, no submit button`,
+          limit: 'one button',
+          fix: 'Add a <button type="submit"> that says what will happen.',
+        }),
+      );
   }
   return out;
 }

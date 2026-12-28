@@ -38,7 +38,9 @@ export function guess(text: string): Guess | null {
   }
   const words = text.toLowerCase().match(/\p{L}+/gu) ?? [];
   if (words.length < 5) return null;
-  const hits = SETS.map(([l, set]) => ({ l, n: words.filter((w) => set.has(w)).length, kinds: new Set(words.filter((w) => set.has(w))).size })).sort((a, b) => b.n - a.n);
+  const hits = SETS.map(([l, set]) => ({ l, n: words.filter((w) => set.has(w)).length, kinds: new Set(words.filter((w) => set.has(w))).size })).sort(
+    (a, b) => b.n - a.n,
+  );
   const [first, second] = [hits[0]!, hits[1]!];
   if (first.kinds < 3 || first.n < words.length * 0.2 || first.n < second.n * 1.5) return null;
   return { codes: [first.l], label: first.l, why: `${first.n} of ${words.length} words are common ${first.l} words` };

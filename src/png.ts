@@ -83,8 +83,7 @@ export function crop(p: Pixels, box: Rect, room = 12): Buffer | null {
   if (w < 4 || h < 4) return null;
   const raw = Buffer.alloc(h * (w * 3 + 1));
   for (let r = 0; r < h; r++)
-    for (let c = 0; c < w; c++)
-      for (let k = 0; k < 3; k++) raw[r * (w * 3 + 1) + 1 + c * 3 + k] = p.data[((y + r) * p.w + x + c) * 4 + k]!;
+    for (let c = 0; c < w; c++) for (let k = 0; k < 3; k++) raw[r * (w * 3 + 1) + 1 + c * 3 + k] = p.data[((y + r) * p.w + x + c) * 4 + k]!;
   const head = Buffer.alloc(13);
   head.writeUInt32BE(w, 0);
   head.writeUInt32BE(h, 4);

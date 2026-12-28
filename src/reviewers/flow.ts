@@ -9,7 +9,10 @@ export const flow: Reviewer = {
     const facts = await stage.at({}, (p) => p.probe('flow'));
     board.tell('main', facts.main);
     board.pin('flow', facts.raws);
-    board.note('flow', `the main action (${facts.main ? `“${facts.main.words}”` : 'no filled button in the first view'}), ${facts.stops} controls, links on this page, form labels and types`);
+    board.note(
+      'flow',
+      `the main action (${facts.main ? `“${facts.main.words}”` : 'no filled button in the first view'}), ${facts.stops} controls, links on this page, form labels and types`,
+    );
     board.leave('flow', 'What happens after a click', 'This tool never clicks, types or sends a form, because that could change something on the site.');
     board.leave('flow', 'Links to other pages', 'They are not opened. Only links inside this page are followed.');
   },
@@ -20,7 +23,9 @@ export const flow: Reviewer = {
     },
     async 'sideways-scroll'(stage) {
       const x = await stage.at(ZOOMED, (p) => p.probe('push'));
-      return x > 0 ? { verdict: 'confirms', how: 'pushed the page sideways', measured: `it moved ${x} px` } : { verdict: 'objects', how: 'pushed the page sideways', measured: 'it did not move' };
+      return x > 0
+        ? { verdict: 'confirms', how: 'pushed the page sideways', measured: `it moved ${x} px` }
+        : { verdict: 'objects', how: 'pushed the page sideways', measured: 'it did not move' };
     },
     async 'line-long'(stage, f) {
       const at = await stage.at({ width: 1024, height: DESK.height }, (p) => p.probe('look'));

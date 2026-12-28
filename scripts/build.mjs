@@ -3,7 +3,8 @@ import { chmodSync, readFileSync, rmSync } from 'node:fs';
 import { build, buildSync } from 'esbuild';
 
 const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
-const inPage = buildSync({ entryPoints: ['src/page/install.ts'], bundle: true, write: false, format: 'iife', target: 'chrome110', minify: true }).outputFiles[0].text;
+const inPage = buildSync({ entryPoints: ['src/page/install.ts'], bundle: true, write: false, format: 'iife', target: 'chrome110', minify: true }).outputFiles[0]
+  .text;
 
 rmSync('dist', { recursive: true, force: true });
 await build({
