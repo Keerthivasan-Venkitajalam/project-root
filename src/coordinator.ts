@@ -7,8 +7,8 @@ import { flow } from './reviewers/flow.ts';
 import { persona } from './reviewers/persona.ts';
 import type { Reviewer } from './reviewers/shared.ts';
 import { RULES, type RuleId, SAME } from './rules.ts';
-import type { Pixels, Stage } from './stage/types.ts';
-import type { Effort, Finding, Opinion, Rect, Review, ReviewerId, Weight } from './types.ts';
+import { PHONE, type Pixels, type Stage, type State, ZOOMED } from './stage/types.ts';
+import type { Effort, Finding, Opinion, Review, ReviewerId, Weight } from './types.ts';
 
 export const REVIEWERS: readonly Reviewer[] = [aesthetic, flow, accessibility, persona];
 
@@ -114,11 +114,31 @@ async function answer(stage: Stage, f: Finding, reviewers: readonly Reviewer[]):
   };
 }
 
+const PICTURES = 40;
+/** Some faults only show on a small window or with wider spacing, so that is where their picture is taken. */
+const WHERE: Partial<Record<RuleId, State>> = {
+  'target-small': PHONE,
+  'sideways-scroll': ZOOMED,
+  'cut-at-zoom': ZOOMED,
+  'cut-when-spaced': { sheet: 'spacing' },
+};
+
+async function photograph(stage: Stage, f: Finding, draw: (p: Pixels) => string): Promise<void> {
+  if (f.places[0]!.rect.w < 1 || ['html', 'head', 'meta'].includes(f.places[0]!.selector.split(/[ >]/)[0]!)) return;
+  await stage.at(WHERE[f.rule as RuleId] ?? {}, async (p) => {
+    const at = p.view ? await p.probe('bring', f.places[0]!.selector) : null;
+    if (!at || !p.view) return;
+    const b = at.box;
+    const pixels = await p.view({ x: b.x - 16, y: b.y - 16, w: Math.min(b.w, 860) + 32, h: Math.min(b.h, 260) + 32 });
+    if (pixels.w > 4 && pixels.h > 4) f.picture = draw(pixels);
+  });
+}
+
 export interface Options {
   version: string;
   only?: readonly ReviewerId[];
-  /** Cuts a picture of a finding out of the picture of the page. */
-  cut?: (page: Pixels, box: Rect) => string | null;
+  /** Turns pixels into a picture, for one picture of each finding. */
+  draw?: (p: Pixels) => string;
   /** Called when something happens, for a page that shows the review as it goes. */
   on?: (event: { kind: 'start' | 'done' | 'answers'; by?: ReviewerId; pins: readonly Pin[] }) => void;
   now?: () => Date;
@@ -129,7 +149,6 @@ export async function review(stage: Stage, o: Options): Promise<Review> {
   const board = new Board();
   const team = REVIEWERS.filter((r) => !o.only || o.only.includes(r.id));
   const page = await stage.at({}, (p) => p.probe('page'));
-  const picture: Pixels | null = o.cut ? await stage.at({}, async (p) => (p.whole ? await p.whole() : null)) : null;
   if (!team.some((r) => r.id === 'flow')) board.tell('main', null);
   await Promise.all(
     team.map(async (r) => {
@@ -151,11 +170,7 @@ export async function review(stage: Stage, o: Options): Promise<Review> {
     if (kept) findings.push(kept);
     if (against) objected.push(against);
   }
-  if (picture)
-    for (const f of [...findings, ...objected]) {
-      const cut = o.cut!(picture, f.places[0]!.rect);
-      if (cut) f.picture = cut;
-    }
+  if (o.draw) for (const f of [...rank(findings), ...objected].slice(0, PICTURES)) await photograph(stage, f, o.draw);
   if (page.height > 12_000 && stage.how === 'browser')
     board.leave('accessibility', `Pixels below ${12_000} px`, `The page is ${page.height} px tall. Checks that read the page itself covered all of it.`);
   return {

@@ -95,5 +95,6 @@ export interface Since {
   when: string;
   fixed: { id: string; title: string; text: string }[];
   fresh: string[];
-  still: string[];
+  /** Still there, with the number of places then and now. */
+  still: { id: string; was: number; now: number }[];
 }

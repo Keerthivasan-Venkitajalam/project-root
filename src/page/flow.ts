@@ -152,21 +152,17 @@ function links(win: Win, all: Element[]): Raw[] {
     m.set(goes, [...(m.get(goes) ?? []), el]);
   }
   for (const [key, m] of byName) {
-    if (m.size < 2) continue;
+    if (m.size < 2 || [...m.values()].flat().some((e) => e.hasAttribute('aria-describedby'))) continue;
     const vague = VAGUE.test(key);
-    for (const [goes, l] of m) {
-      if (l.some((e) => e.hasAttribute('aria-describedby'))) continue;
-      out.push(
-        raw(win, 'same-words', l[0]!, {
-          measured: `${m.size} links read “${cut(key, 40)}” and go to ${m.size} addresses`,
-          limit: 'one name for one place',
-          fix: 'Add what each one is about to its words.',
-          group: key,
-          value: cut(goes, 80),
-          weight: vague ? 'slows' : 'look',
-        }),
-      );
-    }
+    out.push(
+      raw(win, 'same-words', [...m.values()][0]![0]!, {
+        measured: `${m.size} links read “${cut(key, 40)}” and go to ${m.size} addresses`,
+        limit: 'one name for one place',
+        fix: 'Add what each one is about to its words.',
+        group: vague ? 'vague' : 'named',
+        weight: vague ? 'slows' : 'look',
+      }),
+    );
   }
   return out;
 }
@@ -218,7 +214,7 @@ function fields(win: Win, all: Element[]): Raw[] {
       .split(' ')
       .filter(Boolean)
       .map((id) => win.document.getElementById(id));
-    const visible = [...labels, ...pointed].some((l) => l && seen(win, l) && squash((l as HTMLElement).textContent));
+    const visible = [...labels, ...pointed].some((l) => l && seen(win, l) && squash((l as HTMLElement).innerText));
     const spoken = name(win, el);
     const hint = squash(el.getAttribute('placeholder'));
     const search =
@@ -240,7 +236,7 @@ function fields(win: Win, all: Element[]): Raw[] {
       );
     }
     if (t !== 'input' || !['text', 'email', 'tel', 'url', 'search', 'number'].includes(type) || search) continue;
-    const says = `${squash(labels.map((l) => (l as HTMLElement).textContent).join(' ')) || spoken || hint}`;
+    const says = `${squash(labels.map((l) => (l as HTMLElement).innerText).join(' ')) || spoken || hint}`;
     const p = PURPOSE.find(([re]) => re.test(says));
     if (!p) continue;
     const [, token, wants] = p;
@@ -273,9 +269,7 @@ function fields(win: Win, all: Element[]): Raw[] {
   for (const form of all) {
     if (tag(form) !== 'form' || !seen(win, form)) continue;
     const parts = Array.from((form as HTMLFormElement).elements);
-    const typed = parts.filter((e) =>
-      ['text', 'email', 'tel', 'password', 'textarea', 'select-one', 'checkbox', 'radio'].includes((e as HTMLInputElement).type),
-    );
+    const typed = parts.filter((e) => ['text', 'email', 'tel', 'password', 'url', 'number', 'textarea'].includes((e as HTMLInputElement).type));
     const sends =
       parts.some((e) => ['submit', 'image'].includes((e as HTMLInputElement).type)) || Array.from(form.querySelectorAll('[role=button],button')).length > 0;
     if (typed.length && !sends)

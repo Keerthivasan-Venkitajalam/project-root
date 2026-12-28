@@ -1,5 +1,5 @@
 import { DESK, PHONE, ZOOMED } from '../stage/types.ts';
-import type { Reviewer } from './shared.ts';
+import { once, type Reviewer } from './shared.ts';
 
 export const flow: Reviewer = {
   id: 'flow',
@@ -22,13 +22,13 @@ export const flow: Reviewer = {
       return other ? { verdict: 'objects', how: 'looked for another way there', measured: `a larger link goes to the same address: ${other}` } : null;
     },
     async 'sideways-scroll'(stage) {
-      const x = await stage.at(ZOOMED, (p) => p.probe('push'));
+      const x = await once(stage, 'push', () => stage.at(ZOOMED, (p) => p.probe('push')));
       return x > 0
         ? { verdict: 'confirms', how: 'pushed the page sideways', measured: `it moved ${x} px` }
         : { verdict: 'objects', how: 'pushed the page sideways', measured: 'it did not move' };
     },
     async 'line-long'(stage, f) {
-      const at = await stage.at({ width: 1024, height: DESK.height }, (p) => p.probe('look'));
+      const at = await once(stage, 'look at 1024', () => stage.at({ width: 1024, height: DESK.height }, (p) => p.probe('look')));
       const same = at.find((r) => r.rule === 'line-long' && r.place.selector === f.places[0]!.selector);
       return same ? { verdict: 'confirms', how: 'measured again in a 1024 px window', measured: same.measured } : null;
     },

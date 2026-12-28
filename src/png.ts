@@ -2,7 +2,6 @@
 
 import { deflateSync, inflateSync } from 'node:zlib';
 import type { Pixels } from './stage/types.ts';
-import type { Rect } from './types.ts';
 
 export function readPng(file: Buffer): Pixels {
   let at = 8;
@@ -74,23 +73,14 @@ function chunk(type: string, body: Buffer): Buffer {
   return out;
 }
 
-/** Cuts a piece out of a picture, with some room around it. Null when it lies outside. */
-export function crop(p: Pixels, box: Rect, room = 12): Buffer | null {
-  const x = Math.max(0, Math.floor(box.x - room));
-  const y = Math.max(0, Math.floor(box.y - room));
-  const w = Math.min(p.w, Math.ceil(Math.min(box.x + box.w, box.x + 900) + room)) - x;
-  const h = Math.min(p.h, Math.ceil(Math.min(box.y + box.h, box.y + 320) + room)) - y;
-  if (w < 4 || h < 4) return null;
-  const raw = Buffer.alloc(h * (w * 3 + 1));
-  for (let r = 0; r < h; r++)
-    for (let c = 0; c < w; c++) for (let k = 0; k < 3; k++) raw[r * (w * 3 + 1) + 1 + c * 3 + k] = p.data[((y + r) * p.w + x + c) * 4 + k]!;
+export function writePng(p: Pixels): Buffer {
+  const raw = Buffer.alloc(p.h * (p.w * 3 + 1));
+  for (let y = 0; y < p.h; y++)
+    for (let x = 0; x < p.w; x++) for (let k = 0; k < 3; k++) raw[y * (p.w * 3 + 1) + 1 + x * 3 + k] = p.data[(y * p.w + x) * 4 + k]!;
   const head = Buffer.alloc(13);
-  head.writeUInt32BE(w, 0);
-  head.writeUInt32BE(h, 4);
+  head.writeUInt32BE(p.w, 0);
+  head.writeUInt32BE(p.h, 4);
   head.set([8, 2, 0, 0, 0], 8);
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), chunk('IDAT', deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
 }
-export const cut = (p: Pixels, box: Rect): string | null => {
-  const png = crop(p, box);
-  return png && `data:image/png;base64,${png.toString('base64')}`;
-};
+export const draw = (p: Pixels): string => `data:image/png;base64,${writePng(p).toString('base64')}`;

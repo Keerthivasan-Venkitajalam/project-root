@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import type { Browser } from 'playwright-core';
 import { review } from './coordinator.ts';
 import { remember } from './memory.ts';
-import { cut } from './png.ts';
+import { draw } from './png.ts';
 import { launch, openStage, TALLEST } from './stage/browser.ts';
 import type { Review, ReviewerId } from './types.ts';
 
@@ -56,7 +56,7 @@ export async function crit(ask: Ask): Promise<Review> {
             return { src: `data:image/jpeg;base64,${jpg.toString('base64')}`, w: width, h };
           })
         : undefined;
-      const r = await review(stage, { version: VERSION, cut, ...(ask.only?.length ? { only: ask.only } : {}) });
+      const r = await review(stage, { version: VERSION, draw, ...(ask.only?.length ? { only: ask.only } : {}) });
       if (shot) r.shot = shot;
       if (ask.memory && !('html' in open) && !ask.only?.length) {
         const since = remember(r, ask.memory);

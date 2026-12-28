@@ -6,6 +6,18 @@ import type { RuleId } from '../rules.ts';
 import type { Stage } from '../stage/types.ts';
 import type { Finding, Opinion, Raw, ReviewerId } from '../types.ts';
 
+const kept = new WeakMap<Stage, Map<string, Promise<unknown>>>();
+/** The same measurement is taken once for each page, however many findings ask for it. */
+export function once<T>(stage: Stage, key: string, work: () => Promise<T>): Promise<T> {
+  let m = kept.get(stage);
+  if (!m) {
+    m = new Map();
+    kept.set(stage, m);
+  }
+  if (!m.has(key)) m.set(key, work());
+  return m.get(key) as Promise<T>;
+}
+
 /** A second opinion on a finding that sits in one place. Null means this reviewer has nothing to measure. */
 export type Answer = (stage: Stage, finding: Finding) => Promise<Omit<Opinion, 'by'> | null>;
 

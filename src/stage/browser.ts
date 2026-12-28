@@ -61,6 +61,7 @@ export async function openStage(browser: Browser, open: Open): Promise<Stage & {
       return (q.isNavigationRequest() && q.frame() === page.mainFrame()) || q.method() !== 'GET' ? route.abort('aborted') : route.continue();
     });
     await page.evaluate(await pageScript());
+    await page.evaluate(() => (globalThis as unknown as { __critwall: (n: string, a: unknown[]) => void }).__critwall('sheet', ['steady', true]));
   } catch (e) {
     await context.close();
     throw e;

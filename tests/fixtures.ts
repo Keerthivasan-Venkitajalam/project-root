@@ -119,6 +119,7 @@ export const PAIRS: Record<RuleId, Pair> = {
     bad: sheet('<p style="color:#999">Pay by Friday</p>'),
     alsoBad: [
       sheet('<p style="opacity:.4">Pay by Friday</p>'),
+      sheet('<div style="background:linear-gradient(#fff,#eee)"><p style="color:#aaa">Pay by Friday</p></div>'),
       sheet('<div style="background:#fff"><p style="background:rgba(255,255,255,.6);color:#8a8a8a">Pay by Friday</p></div>'),
       sheet('<form><input id="b" aria-label="Boat" type="search" placeholder="Search boats" style="--x:1"><button class="btn">Go</button></form>', {
         css: '::placeholder{color:#bbb}',
@@ -128,6 +129,14 @@ export const PAIRS: Record<RuleId, Pair> = {
     alsoGood: [
       sheet('<p><button class="btn" disabled style="color:#aaa;background:#ddd">Pay</button></p>'),
       sheet('<p style="color:#888;font-size:28px">Pay by Friday</p>'),
+      // White on dark, below a section that changes height with the window: a picture of the whole page would be off.
+      sheet(
+        '<div style="height:100vh"></div><div style="background:linear-gradient(#123,#234)"><p style="color:#fff">Pay by Friday</p></div><div style="height:900px"></div>',
+      ),
+      // The stylesheet says white on white. What is really behind it is dark.
+      sheet(
+        '<div style="position:relative;height:80px"><div style="position:absolute;inset:0;background:#123"></div><p style="position:relative;color:#fff">Pay by Friday</p></div>',
+      ),
     ],
   },
   'image-alt': {

@@ -134,6 +134,16 @@ export function texts(win: Win): TextFact[] {
   return out;
 }
 
+/** Words around it, in its own block, that are not other links. */
+function inSentence(win: Win, el: Element): boolean {
+  let block = up(el);
+  while (block && css(win, block).display === 'inline') block = up(block);
+  if (!block) return false;
+  let words = squash((block as HTMLElement).innerText);
+  for (const a of block.querySelectorAll('a,button')) words = words.replace(squash((a as HTMLElement).innerText), '');
+  return (words.match(/\p{L}/gu)?.length ?? 0) >= 3;
+}
+
 /** Targets under 24 px whose 24 px circle meets a neighbour (WCAG 2.5.8 and its exceptions). */
 export function targets(win: Win): Raw[] {
   const els = walk(win.document).filter(
@@ -160,14 +170,7 @@ export function targets(win: Win): Raw[] {
   for (const { el, b } of boxes) {
     if (!small(b)) continue;
     const s = css(win, el);
-    const parent = up(el);
-    if (
-      s.display === 'inline' &&
-      parent &&
-      squash((parent as HTMLElement).textContent).length > squash((el as HTMLElement).textContent).length + 2 &&
-      ownText(parent).length > 2
-    )
-      continue; // in a sentence
+    if (s.display === 'inline' && inSentence(win, el)) continue; // in a sentence
     if (['checkbox', 'radio'].includes((el as HTMLInputElement).type) && s.appearance === 'auto' && b.w <= 13.5) continue; // drawn by the browser
     const [cx, cy] = [b.x + b.w / 2, b.y + b.h / 2];
     let near: { el: Element; d: number } | null = null;
@@ -272,7 +275,7 @@ export function colourAlone(win: Win): Raw[] {
   const all = walk(win.document);
   for (const el of all) {
     if (tag(el) !== 'a' || role(el) !== 'link' || !seen(win, el)) continue;
-    const words = squash((el as HTMLElement).textContent);
+    const words = squash((el as HTMLElement).innerText);
     let block = up(el);
     while (block && css(win, block).display.startsWith('inline')) block = up(block);
     if (!block || !words || within(el, (e) => tag(e) === 'nav')) continue;
@@ -295,7 +298,7 @@ export function colourAlone(win: Win): Raw[] {
     const [mine, theirs] = [parseColour(s.color), parseColour(b.color)];
     if (!mine || !theirs) continue;
     const c = contrast(over(mine, bg), over(theirs, bg));
-    if (c >= 3) continue;
+    if (c >= 3 || c < 1.02) continue;
     out.push(
       raw(win, 'link-colour-only', el, {
         measured: `${hex(over(mine, bg))} beside ${hex(over(theirs, bg))}: contrast ${ratio(c)}, no underline`,
@@ -322,6 +325,9 @@ export function colourAlone(win: Win): Raw[] {
     )
       continue;
     const c = parseColour(css(win, el).backgroundColor);
+    const drawn = css(win, el);
+    // A mask or a picture gives it a shape, so colour is not all there is.
+    if (drawn.backgroundImage !== 'none' || (drawn.maskImage !== 'none' && drawn.maskImage !== '') || within(el, isControl)) continue;
     if (!c || c[3] < 0.9 || name(win, el) || el.getAttribute('title')) continue;
     const key = `${tag(el)} ${Math.round(r.width)}x${Math.round(r.height)} ${css(win, el).borderRadius}`;
     marks.set(key, [...(marks.get(key) ?? []), { el, c: [c[0], c[1], c[2]] }]);
@@ -330,7 +336,7 @@ export function colourAlone(win: Win): Raw[] {
     const colours = [...new Set(l.map((m) => hex(m.c)))];
     if (colours.length < 2 || l.length < 3) continue;
     // A legend, or a word beside each mark that changes with the colour, says the same thing twice.
-    const word = (m: { el: Element }) => squash((up(m.el) as HTMLElement | null)?.textContent).toLowerCase();
+    const word = (m: { el: Element }) => squash((up(m.el) as HTMLElement | null)?.innerText).toLowerCase();
     const byColour = new Map(colours.map((c) => [c, l.filter((m) => hex(m.c) === c).map(word)]));
     const shared = (list: string[]) => (list[0] ?? '').split(/\W+/).filter((w) => w.length > 1 && list.every((t) => t.split(/\W+/).includes(w)));
     const told =
@@ -360,7 +366,7 @@ export function colourAlone(win: Win): Raw[] {
     /\b(?:(?:button|link|menu|box|form|field|column|panel|sidebar|icon|list|section)\s+(?:is\s+|are\s+)?(?:(?:on|to|at|in)\s+the\s+(?:left|right|top|bottom|upper|lower|far)|below|above)|(?:round|square|circular|triangular|big|large|small)\s+(?:button|icon)|(?:left|right)[- ]hand\s+(?:side|column|menu|panel))\b/i;
   for (const { el } of textRuns(win)) {
     if (within(el, (e) => ['nav', 'pre', 'code'].includes(tag(e)))) continue;
-    const text = squash((el as HTMLElement).textContent);
+    const text = squash((el as HTMLElement).innerText);
     const hit = COLOUR.exec(text) ?? WHERE.exec(text);
     if (hit)
       out.push(
@@ -521,7 +527,9 @@ export function order(win: Win): Raw[] {
   for (const el of all) {
     const s = css(win, el);
     if (!/flex|grid/.test(s.display)) continue;
-    const kids = Array.from(el.children).filter((k) => seen(win, k) && (tabbable(win, k) || Array.from(k.querySelectorAll('*')).some((e) => tabbable(win, e))));
+    const kids = Array.from(el.children).filter(
+      (k) => seen(win, k) && k.getBoundingClientRect().height <= 120 && (tabbable(win, k) || Array.from(k.querySelectorAll('*')).some((e) => tabbable(win, e))),
+    );
     for (let i = 1; i < kids.length; i++) {
       const [a, b] = [kids[i - 1]!.getBoundingClientRect(), kids[i]!.getBoundingClientRect()];
       const rtl = s.direction === 'rtl';
@@ -641,16 +649,30 @@ export function tabstops(win: Win): Place[] {
     .map((el) => place(win, el));
 }
 
-/** Nothing lies over it, once it is scrolled to. */
-export function onTop(win: Win, selector: string): boolean {
+export interface Brought {
+  /** In the window, after scrolling to it. */
+  box: Rect;
+  lines: Rect[];
+  /** Nothing lies over it. */
+  top: boolean;
+}
+/** Scrolls to an element, so that it can be looked at where it really is. */
+export function bring(win: Win, selector: string): Brought | null {
   const el = win.document.querySelector(selector);
-  if (!el) return false;
-  el.scrollIntoView({ block: 'center', behavior: 'instant' });
-  const range = win.document.createRange();
-  range.selectNodeContents(el);
-  const r = range.getClientRects()[0] ?? el.getBoundingClientRect();
-  const hit = win.document.elementFromPoint(r.left + Math.min(r.width / 2, 40), r.top + r.height / 2);
-  return hit !== null && (hit === el || el.contains(hit) || hit.contains(el));
+  if (!el) return null;
+  el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+  const lines: DOMRect[] = [];
+  for (const n of el.childNodes) {
+    if (n.nodeType !== 3 || !squash(n.nodeValue)) continue;
+    const range = win.document.createRange();
+    range.selectNodeContents(n);
+    for (const r of range.getClientRects()) if (r.width > 1 && r.height > 1) lines.push(r);
+  }
+  const b = el.getBoundingClientRect();
+  const inView = visibleLines(win, el, lines.length ? lines : [b]).map((l) => ({ ...l, x: l.x - win.scrollX, y: l.y - win.scrollY }));
+  const r = inView[0] ?? { x: b.left, y: b.top, w: b.width, h: b.height };
+  const hit = win.document.elementFromPoint(r.x + Math.min(r.w / 2, 40), r.y + r.h / 2);
+  return { box: { x: b.left, y: b.top, w: b.width, h: b.height }, lines: inView, top: hit !== null && (hit === el || el.contains(hit) || hit.contains(el)) };
 }
 
 /** For a page that cannot press Tab: the look of each control with and without focus. */

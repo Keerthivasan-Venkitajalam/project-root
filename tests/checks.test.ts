@@ -10,7 +10,7 @@ import { PAIRS } from './fixtures.ts';
 
 afterAll(quit);
 
-export async function look(html: string): Promise<Review> {
+async function look(html: string): Promise<Review> {
   const stage = await openStage(await browser(), { html });
   try {
     return await review(stage, { version: 'test' });

@@ -13,7 +13,7 @@ function typeSizes(win: Win, runs: TextRun[]): Raw[] {
     const s = round(px(css(win, r.el).fontSize));
     sizes.set(s, [...(sizes.get(s) ?? []), r]);
     if (s < 12) {
-      out.push(raw(win, 'text-tiny', r.el, { measured: `${s} px`, limit: '12 px', fix: `Set this text to 12 px or more.`, group: `${s}` }));
+      out.push(raw(win, 'text-tiny', r.el, { measured: `${s} px`, limit: '12 px', fix: `Set this text to 12 px or more.`, group: 'page' }));
     }
   }
   for (const [size, few] of sizes) {
@@ -26,7 +26,7 @@ function typeSizes(win: Win, runs: TextRun[]): Raw[] {
           measured: `${size} px here, ${near[0]} px in ${near[1].length} other places`,
           limit: 'one size for one job',
           fix: `Use ${near[0]} px here too.`,
-          group: `${size}/${near[0]}`,
+          group: 'page',
         }),
       );
   }
@@ -95,7 +95,7 @@ function nearColours(win: Win, els: Element[], runs: TextRun[]): Raw[] {
             measured: `${kind} ${b.h} (${b.l.length}×) and ${a.h} (${a.l.length}×), difference ${round(d)}`,
             limit: 'a difference of 2 or more',
             fix: `Use ${a.h} in both places.`,
-            group: `${kind} ${a.h} ${b.h}`,
+            group: 'page',
           }),
         );
       }
@@ -171,7 +171,7 @@ function prose(win: Win, runs: TextRun[]): Raw[] {
   }
   for (const el of blocks) {
     const s = css(win, el);
-    const text = squash((el as HTMLElement).textContent);
+    const text = squash((el as HTMLElement).innerText);
     const range = win.document.createRange();
     range.selectNodeContents(el);
     const tops: number[] = [];
@@ -193,18 +193,18 @@ function prose(win: Win, runs: TextRun[]): Raw[] {
           measured: `about ${each} characters on a line`,
           limit: '80 characters',
           fix: `Give this block a width, for example max-width: 65ch.`,
-          group: `${tag(el)} ${Math.round(widest - left)}`,
+          group: 'page',
         }),
       );
     const size = px(s.fontSize);
     const lead = s.lineHeight === 'normal' ? null : px(s.lineHeight) / size;
-    if (lines >= 3 && lead !== null && lead < 1.3 && size < 24)
+    if (lines >= 3 && text.length > 160 && lead !== null && lead < 1.295 && size < 24)
       out.push(
         raw(win, 'lines-tight', el, {
           measured: `line height ${round(lead, 2)}`,
           limit: '1.3',
           fix: 'Set line-height to 1.5 for running text.',
-          group: `${tag(el)} ${round(lead, 2)}`,
+          group: 'page',
         }),
       );
     const slow = (what: string, fix: string) =>

@@ -262,7 +262,7 @@ export function selector(win: Win, el: Element): string {
 
 export function place(win: Win, el: Element, value?: string): Place {
   const shell = (el.cloneNode(false) as Element).outerHTML;
-  const text = squash((el as HTMLElement).textContent ?? el.textContent) || name(win, el);
+  const text = squash((el as HTMLElement).innerText ?? el.textContent) || name(win, el);
   return {
     selector: selector(win, el),
     html: cut(shell.replace(/(src|href|srcset|d|style)="([^"]{60})[^"]*"/g, '$1="$2…"'), 220),

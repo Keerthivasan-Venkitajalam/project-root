@@ -35,6 +35,13 @@ function one(f: Finding, n: string, paint: Paint, mark: string): string[] {
   return out;
 }
 
+/** What the memory says about one finding. */
+export function change(r: Pick<Review, 'since'>, id: string): string {
+  const s = r.since?.still.find((x) => x.id === id);
+  if (r.since?.fresh.includes(id)) return '  (new)';
+  return s && s.was !== s.now ? `  (${s.was} places last time, ${s.now} now)` : '';
+}
+
 export function text(r: Review, paint: Paint = plain): string {
   const out = ['', `${paint('bold', r.title || 'No title')}  ${paint('dim', r.page)}`, `${summary(r)}. ${(r.took / 1000).toFixed(1)} s`, ''];
   if (r.since)
@@ -44,7 +51,7 @@ export function text(r: Review, paint: Paint = plain): string {
       '',
     );
   r.findings.forEach((f, i) => {
-    out.push(...one(f, String(i + 1), paint, r.since?.fresh.includes(f.id) ? '  (new)' : ''), '');
+    out.push(...one(f, String(i + 1), paint, change(r, f.id)), '');
   });
   if (r.objected.length) {
     out.push(paint('bold', 'Said by one reviewer, contradicted by another. Not counted.'));

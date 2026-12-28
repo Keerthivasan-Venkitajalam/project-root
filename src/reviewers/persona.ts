@@ -1,12 +1,12 @@
 // Not a made-up person: what happens when the page is used without a mouse, zoomed in, with one thumb,
 // with wider spacing, without red and green, and by someone who asked for less motion.
 
-import type { Board } from '../board.ts';
-import { needs, readContrast, type Reading } from '../contrast.ts';
+import { ratio } from '../colour.ts';
+import { needs, readClose, readContrast, type Reading, unreadable } from '../contrast.ts';
 import type { Stop, TextFact } from '../page/use.ts';
 import { type Held, PHONE, type Pixels, type Stage, ZOOMED } from '../stage/types.ts';
 import type { Raw } from '../types.ts';
-import { type Answer, lowContrast, type Reviewer } from './shared.ts';
+import { type Answer, lowContrast, once, type Reviewer } from './shared.ts';
 
 const MOST = 200;
 const PICTURED = 60;
@@ -18,9 +18,6 @@ interface Walk {
   /** Tab came round, so what it never reached is known. */
   whole: boolean;
 }
-const walks = new WeakMap<Stage, Promise<Walk | null>>();
-const walls = new WeakMap<Stage, Promise<Map<string, { text: TextFact; read: Reading | null }> | null>>();
-
 /** How many pixels are clearly different. */
 export function changed(a: Pixels, b: Pixels): number {
   if (a.w !== b.w || a.h !== b.h) return Number.POSITIVE_INFINITY;
@@ -119,54 +116,32 @@ async function press(p: Required<Pick<Held, 'press' | 'view'>> & Held): Promise<
   return out;
 }
 
-function walked(stage: Stage): Promise<Walk | null> {
-  let w = walks.get(stage);
-  if (!w) {
-    w = stage.at({}, async (p) => (p.press && p.view ? press(p as Parameters<typeof press>[0]) : null));
-    walks.set(stage, w);
-  }
-  return w;
-}
+const walked = (stage: Stage) => once(stage, 'walk', () => stage.at({}, async (p) => (p.press && p.view ? press(p as Parameters<typeof press>[0]) : null)));
 
-/** Every piece of text, read from the pixels behind it. */
-function wall(stage: Stage) {
-  let w = walls.get(stage);
-  if (!w) {
-    w = stage.at({}, async (p) => {
+interface Low {
+  text: TextFact;
+  read: Reading;
+}
+/** Text that fails by the pixels behind it: found on a picture of the whole page, then read again up close. */
+const lowText = (stage: Stage) =>
+  once(stage, 'low text', () =>
+    stage.at({}, async (p): Promise<{ all: number; low: Low[]; fine: Set<string> } | null> => {
       if (!p.whole) return null;
-      const texts = await p.probe('texts');
+      const texts = (await p.probe('texts')).filter((t) => t.under && !unreadable(t));
       await p.probe('sheet', 'no-words', true);
-      const pixels = await p.whole();
+      const wall = await p.whole();
       await p.probe('sheet', 'no-words', false);
-      const out = new Map<string, { text: TextFact; read: Reading | null }>();
-      for (const t of texts) {
-        const read = t.why.startsWith('the text is filled') || t.why.startsWith('a filter') ? null : readContrast(t, pixels);
-        out.set(t.place.selector, { text: t, read });
+      const maybe = texts.filter((t) => (readContrast(t, wall)?.low ?? 21) < needs(t));
+      const read = await readClose(p, maybe.slice(0, 150));
+      const low: Low[] = [];
+      const fine = new Set(texts.filter((t) => !maybe.includes(t)).map((t) => t.place.selector));
+      for (const [text, r] of read) {
+        if (r.low < needs(text)) low.push({ text, read: r });
+        else fine.add(text.place.selector);
       }
-      return out;
-    });
-    walls.set(stage, w);
-  }
-  return w;
-}
-
-async function lowVision(stage: Stage, board: Board): Promise<void> {
-  const all = await wall(stage);
-  if (!all) return;
-  const only: { text: TextFact; read: Reading }[] = [];
-  for (const { text, read } of all.values()) {
-    if (!read || !text.under || read.low >= needs(text)) continue;
-    // The stylesheet says it passes and the pixels say it does not. Only worth saying if the text is really there.
-    only.push({ text, read });
-  }
-  const raws: Raw[] = [];
-  await stage.at({}, async (p) => {
-    for (const { text, read } of only.slice(0, 40))
-      if (await p.probe('onTop', text.place.selector)) raws.push(lowContrast(text, read.low, read.front, read.behind, ', from pixels'));
-  });
-  board.pin('persona', raws);
-  board.note('persona', `the pixels behind ${all.size} pieces of text`);
-}
+      return { all: texts.length, low, fine };
+    }),
+  );
 
 const named: Answer = async (stage, f) => {
   const said = await stage.at({}, async (p) => (p.spoken ? { is: await p.spoken(f.places[0]!.selector) } : null));
@@ -182,7 +157,7 @@ const named: Answer = async (stage, f) => {
 const elsewhere =
   (rule: string): Answer =>
   async (stage, f) => {
-    const at = await stage.at({ width: 1024, height: 800 }, (p) => p.probe('look'));
+    const at = await once(stage, 'look at 1024', () => stage.at({ width: 1024, height: 800 }, (p) => p.probe('look')));
     const same = at.find((r) => r.rule === rule && r.place.selector === f.places[0]!.selector);
     return same
       ? { verdict: 'confirms', how: 'measured again in a 1024 px window', measured: same.measured }
@@ -244,7 +219,14 @@ export const persona: Reviewer = {
       'persona',
       stage.how === 'browser' ? 'what still moves after asking for less motion' : 'what moves, and whether the page has rules for less motion',
     );
-    await lowVision(stage, board);
+    const dim = await lowText(stage);
+    if (dim) {
+      board.pin(
+        'persona',
+        dim.low.map(({ text, read }) => lowContrast(text, read.low, read.front, read.behind, ', from pixels')),
+      );
+      board.note('persona', `the pixels behind ${dim.all} pieces of text`);
+    }
 
     const walk = await walked(stage);
     if (!walk) {
@@ -274,11 +256,11 @@ export const persona: Reviewer = {
     'edge-odd': elsewhere('edge-odd'),
     async contrast(stage, f) {
       if (f.measured.includes('from pixels')) return null;
-      const t = (await wall(stage))?.get(f.places[0]!.selector);
-      if (!t?.read) return null;
+      const seen = await lowText(stage);
       const how = 'read the pixels behind the words';
-      const measured = `${Math.floor(t.read.low * 100) / 100}:1`;
-      return { verdict: t.read.low < needs(t.text) ? 'confirms' : 'objects', how, measured };
+      const low = seen?.low.find((l) => l.text.place.selector === f.places[0]!.selector);
+      if (low) return { verdict: 'confirms', how, measured: `${ratio(low.read.low)}:1` };
+      return seen?.fine.has(f.places[0]!.selector) ? { verdict: 'objects', how, measured: 'they are far enough apart' } : null;
     },
     async 'focus-unseen'(stage, f) {
       const walk = await walked(stage);
@@ -300,7 +282,9 @@ export const persona: Reviewer = {
           how: 'asked the browser for its handlers',
           measured: 'it has a click handler, so it does something. A <button> would say so',
         };
-      return acts(l.around) ? null : { verdict: 'confirms', how: 'asked the browser for its handlers', measured: 'no click handler, here or around it' };
+      return acts(l.around)
+        ? { verdict: 'objects', how: 'asked the browser for its handlers', measured: 'something around it listens for clicks, so it may do something' }
+        : { verdict: 'confirms', how: 'asked the browser for its handlers', measured: 'no click handler, here or around it' };
     },
     async 'action-far'(stage, f) {
       const at = (await walked(stage))?.stops.findIndex((s) => s.place.selector === f.places[0]!.selector) ?? -1;

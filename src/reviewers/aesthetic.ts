@@ -2,7 +2,7 @@ import { hex, ratio } from '../colour.ts';
 import { drawn, needs } from '../contrast.ts';
 import { contrast } from '../colour.ts';
 import { PHONE } from '../stage/types.ts';
-import type { Reviewer } from './shared.ts';
+import { once, type Reviewer } from './shared.ts';
 
 export const aesthetic: Reviewer = {
   id: 'aesthetic',
@@ -17,7 +17,7 @@ export const aesthetic: Reviewer = {
     // The accessibility reviewer reads pixels only when it must; this one goes back to the stylesheet's colours.
     async contrast(stage, f) {
       const place = f.places[0]!;
-      const t = (await stage.at({}, (p) => p.probe('texts'))).find((x) => x.place.selector === place.selector);
+      const t = (await once(stage, 'texts', () => stage.at({}, (p) => p.probe('texts')))).find((x) => x.place.selector === place.selector);
       if (!t?.under || !f.measured.includes('from pixels')) return null;
       const front = drawn(t, t.under);
       const c = contrast(front, t.under);
@@ -26,12 +26,12 @@ export const aesthetic: Reviewer = {
         : null;
     },
     async 'actions-compete'(stage, f) {
-      const again = await stage.at(PHONE, (p) => p.probe('flow'));
+      const again = await once(stage, 'flow on a phone', () => stage.at(PHONE, (p) => p.probe('flow')));
       const same = again.raws.find((r) => r.rule === 'actions-compete' && r.place.selector === f.places[0]!.selector);
       return same ? { verdict: 'confirms', how: 'weighed them again at phone width', measured: same.measured } : null;
     },
     async 'sideways-scroll'(stage) {
-      const at = await stage.at({ width: 360, height: 640 }, (p) => p.probe('reflow'));
+      const at = await once(stage, 'reflow at 360', () => stage.at({ width: 360, height: 640 }, (p) => p.probe('reflow')));
       return at.page > at.window + 1 ? { verdict: 'confirms', how: 'tried a 360 px phone as well', measured: `${at.page} px wide in ${at.window} px` } : null;
     },
   },

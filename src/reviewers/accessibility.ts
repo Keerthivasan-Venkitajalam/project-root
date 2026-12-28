@@ -1,5 +1,5 @@
 import { contrast } from '../colour.ts';
-import { drawn, needs, readContrast } from '../contrast.ts';
+import { drawn, needs, readClose, unreadable } from '../contrast.ts';
 import type { Raw } from '../types.ts';
 import { lowContrast, type Reviewer } from './shared.ts';
 
@@ -19,21 +19,16 @@ export const accessibility: Reviewer = {
         const c = contrast(front, t.under);
         if (c < needs(t)) raws.push(lowContrast(t, c, front, t.under, ''));
       }
-      if (unsure.length && p.whole) {
-        await p.probe('sheet', 'no-words', true);
-        const wall = await p.whole();
-        await p.probe('sheet', 'no-words', false);
-        let lost = 0;
-        for (const t of unsure) {
-          const r = t.why.startsWith('the text is filled') || t.why.startsWith('a filter') ? null : readContrast(t, wall);
-          if (!r) lost++;
-          else if (r.low < needs(t)) raws.push(lowContrast(t, r.low, r.front, r.behind, ', from pixels'));
-        }
+      if (unsure.length && p.view) {
+        const near = unsure.filter((t) => !unreadable(t)).slice(0, 150);
+        const read = await readClose(p, near);
+        for (const [t, r] of read) if (r.low < needs(t)) raws.push(lowContrast(t, r.low, r.front, r.behind, ', from pixels'));
+        const lost = unsure.length - read.size;
         if (lost)
           board.leave(
             'accessibility',
             `The contrast of ${lost} ${lost === 1 ? 'piece' : 'pieces'} of text`,
-            'Its own colour comes from a picture, a gradient, a filter, or it is too far down the page.',
+            'Its own colour comes from a picture, a gradient or a filter, something lies over it, or there were more than 150 to look at one by one.',
           );
       } else if (unsure.length)
         board.leave(

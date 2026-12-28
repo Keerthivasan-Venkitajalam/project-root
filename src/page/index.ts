@@ -4,13 +4,15 @@ import { access } from './access.ts';
 import { squash, walk, type Win } from './dom.ts';
 import { flow, tabbable } from './flow.ts';
 import { look } from './look.ts';
-import { bigger, colourAlone, cutText, focusLooks, motion, mouseOnly, onTop, order, pointers, push, reflow, stop, tabstops, targets, texts } from './use.ts';
+import { bigger, bring, colourAlone, cutText, focusLooks, motion, mouseOnly, order, pointers, push, reflow, stop, tabstops, targets, texts } from './use.ts';
 
 /** Letter, word, line and paragraph spacing from WCAG 1.4.12. */
 const SPACING = '*{letter-spacing:.12em!important;word-spacing:.16em!important;line-height:1.5!important}p{margin-bottom:2em!important}';
 const NO_WORDS =
   '*,*::before,*::after,*::placeholder{-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;caret-color:transparent!important;transition:none!important}';
-const SHEETS = { spacing: SPACING, 'no-words': NO_WORDS } as const;
+/** Scrolling and changes of state happen at once, so nothing is measured half way. */
+const STEADY = '*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}';
+const SHEETS = { spacing: SPACING, 'no-words': NO_WORDS, steady: STEADY } as const;
 
 export const PROBES = {
   look,
@@ -30,7 +32,7 @@ export const PROBES = {
   push,
   bigger,
   tabstops,
-  onTop,
+  bring,
   blur: (win: Win) => {
     (win.document.activeElement as HTMLElement | null)?.blur?.();
   },
@@ -60,7 +62,7 @@ export const PROBES = {
       url: win.location.href,
       width: root.clientWidth,
       height: Math.max(root.scrollHeight, win.document.body?.scrollHeight ?? 0),
-      words: squash(win.document.body?.textContent).length,
+      words: squash(win.document.body?.innerText).length,
       elements: all.length,
       controls: all.filter((e) => tabbable(win, e)).length,
       frames: win.document.querySelectorAll('iframe').length,

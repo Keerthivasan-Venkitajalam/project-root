@@ -6,20 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": [
-      "**",
-      "!**/node_modules",
-      "!**/dist",
-      "!**/vendor",
-      "!**/out",
-      "!**/.output",
-      "!**/.wxt",
-      "!**/forge-test",
-      "!**/cache",
-      "!**/.tools",
-      "!**/*.json",
-      "!src/brand/icons.ts"
-    ]
+    "includes": ["**", "!**/node_modules", "!**/dist", "!**/coverage", "!**/*.json", "!site/fonts", "!bench/pages"]
   },
   "formatter": {
     "enabled": true,
@@ -46,6 +33,9 @@
       },
       "suspicious": {
         "noExplicitAny": "error"
+      },
+      "performance": {
+        "useDomNodeTextContent": "off"
       }
     }
   },
@@ -57,26 +47,6 @@
     }
   },
   "overrides": [
-    {
-      "includes": ["site/style.css"],
-      "linter": {
-        "rules": {
-          "style": {
-            "noDescendingSpecificity": "off"
-          }
-        }
-      }
-    },
-    {
-      "includes": ["src/ast.ts", "src/compile.ts"],
-      "linter": {
-        "rules": {
-          "suspicious": {
-            "noExplicitAny": "off"
-          }
-        }
-      }
-    },
     {
       "includes": ["tests/**", "scripts/**"],
       "linter": {
