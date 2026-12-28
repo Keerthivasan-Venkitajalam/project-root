@@ -1,0 +1,65 @@
+{
+  "name": "critwall",
+  "version": "1.0.0",
+  "description": "Four reviewers look at one web page in a real browser, check each other's measurements, and agree on one list. Command line and MCP server.",
+  "keywords": [
+    "design-review",
+    "accessibility",
+    "wcag",
+    "ux",
+    "mcp",
+    "playwright",
+    "keyboard"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Keerthivasan-Venkitajalam/project-root.git"
+  },
+  "homepage": "https://github.com/Keerthivasan-Venkitajalam/project-root#readme",
+  "bugs": {
+    "url": "https://github.com/Keerthivasan-Venkitajalam/project-root/issues"
+  },
+  "type": "module",
+  "bin": {
+    "critwall": "dist/cli.mjs"
+  },
+  "files": [
+    "dist/cli.mjs",
+    "dist/mcp.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:site": "node scripts/build-site.mjs",
+    "prepack": "npm run build",
+    "crit": "tsx src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome ci .",
+    "format": "biome check --write .",
+    "test:coverage": "vitest run --coverage",
+    "check": "npm run lint && npm run typecheck && npm run build && npm run build:site && npm run test:coverage",
+    "bench": "tsx bench/run.ts",
+    "sbom": "npm sbom --sbom-format cyclonedx --omit dev > sbom.cdx.json"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^5.1.2",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  }
+}
