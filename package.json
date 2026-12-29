@@ -52,7 +52,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
     "@modelcontextprotocol/sdk": "^1.32.3",
-    "@types/node": "^22.20.8",
+    "@types/node": "^26.6.12",
     "@types/three": "^0.188.0",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
