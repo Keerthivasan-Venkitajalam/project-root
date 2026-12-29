@@ -1,7 +1,9 @@
 // critwall <page>: the command line.
 
 import { writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { CLIENTS, type Client, connect } from './connect.ts';
 import { crit, VERSION } from './crit.ts';
 import { page as htmlReport } from './report/html.ts';
 import { colours, plain, text } from './report/text.ts';
@@ -15,6 +17,7 @@ Four reviewers look at one web page in the browser you have, check each other, a
   critwall <address or file.html>      review a page
   critwall checks                      list every check and what it is held against
   critwall mcp                         run as an MCP server on stdin and stdout
+  critwall connect <agent>             how to add it to claude, codex, kiro or other
 
   --html <file>        write the report as one HTML file, with pictures
   --json [file]        write the review as JSON (to stdout without a file)
@@ -23,6 +26,8 @@ Four reviewers look at one web page in the browser you have, check each other, a
   --memory <folder>    where to keep what the last review said (default .critwall)
   --no-memory          do not compare with the last review, and keep nothing
   --interact           also press safe buttons and hover menus, to check dialogs, menus and messages
+  --model <name>       experimental: a local model finds text in pictures and lists doubts about wording,
+                       for example qwen3.5:2b in Ollama (crops of the page go to --endpoint)
   --browser <name>     chrome, msedge or chromium (default: the first one found)
   --words <model>      let a model rephrase the findings, for example llama3.2 in Ollama
   --endpoint <url>     an OpenAI-compatible address (default http://localhost:11434/v1)
@@ -60,6 +65,15 @@ export async function main(
     for (const id of RULE_IDS) out(`${id.padEnd(20)} ${RULES[id].by.padEnd(14)} ${RULES[id].title}. ${RULES[id].source}`);
     return 0;
   }
+  if (p[0] === 'connect') {
+    const who = (p[1] ?? '') as Client;
+    if (!CLIENTS.includes(who) || p.length > 2) {
+      err(`Which agent? critwall connect <${CLIENTS.join('|')}>`);
+      return 2;
+    }
+    out(connect(who, resolve(process.argv[1] ?? 'critwall')));
+    return 0;
+  }
   if (p[0] === 'mcp') {
     const { serve } = await import('./mcp.ts');
     await serve();
@@ -78,6 +92,7 @@ export async function main(
       shot: Boolean(o.html),
       ...(only ? { only: only as ReviewerId[] } : {}),
       ...(o.interact ? { interact: true } : {}),
+      ...(o.model ? { model: { name: o.model, endpoint: o.endpoint } } : {}),
       ...(o.browser ? { channel: o.browser } : {}),
     });
     if (o.words) {
@@ -125,6 +140,7 @@ function read(args: string[]) {
       browser: { type: 'string' },
       interact: { type: 'boolean', default: false },
       words: { type: 'string' },
+      model: { type: 'string' },
       endpoint: { type: 'string', default: 'http://localhost:11434/v1' },
       help: { type: 'boolean', short: 'h', default: false },
       version: { type: 'boolean', short: 'v', default: false },

@@ -4,7 +4,8 @@ import { access } from './access.ts';
 import { find, rectOf, squash, walk, type Win } from './dom.ts';
 import { flow, tabbable } from './flow.ts';
 import { look } from './look.ts';
-import { dialogs, focusAt, focusOn, focusTrigger, menus, messages, openers, shownIn, watch } from './open.ts';
+import { meanings } from './meaning.ts';
+import { dialogs, focusAt, focusOn, focusTrigger, menus, messages, openers, forms, reading, unheard, shownIn, watch } from './open.ts';
 import { bigger, bring, colourAlone, cutText, focusLooks, motion, mouseOnly, order, pointers, push, reflow, stop, tabstops, targets, texts } from './use.ts';
 
 /** Letter, word, line and paragraph spacing from WCAG 1.4.12. */
@@ -34,7 +35,11 @@ export const PROBES = {
   bigger,
   tabstops,
   bring,
+  meanings,
   openers,
+  forms,
+  reading,
+  unheard,
   dialogs,
   focusAt,
   focusOn,

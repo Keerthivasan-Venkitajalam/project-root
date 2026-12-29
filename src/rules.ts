@@ -101,6 +101,14 @@ export const RULES = {
   contrast: r('accessibility', 'Text too close in colour to what is behind it', 'slows', low, 'small', wcag('1.4.3', 'contrast-minimum')),
   'image-alt': r('accessibility', 'An image with nothing said about it', 'stops', reader, 'small', wcag('1.1.1', 'non-text-content')),
   'alt-words': r('accessibility', 'An image description that does not describe', 'slows', reader, 'small', wcag('1.1.1', 'non-text-content')),
+  'image-text': r(
+    'accessibility',
+    'Words that exist only inside a picture',
+    'slows',
+    `${reader}, anyone who zooms in`,
+    'medium',
+    wcag('1.4.5', 'images-of-text'),
+  ),
   'control-name': r('accessibility', 'A control with no name', 'stops', reader, 'small', wcag('4.1.2', 'name-role-value')),
   'field-name': r('accessibility', 'A field with no name', 'stops', reader, 'small', wcag('4.1.2', 'name-role-value')),
   'frame-title': r('accessibility', 'A frame with no title', 'slows', reader, 'small', wcag('4.1.2', 'name-role-value')),
@@ -164,6 +172,7 @@ export const RULES = {
     'small',
     `${OURS}: 5 seconds. See ${wcag('2.2.1', 'timing-adjustable')}`,
   ),
+  'error-silent': r('persona', 'A form error that is only visible', 'stops', reader, 'small', wcag('3.3.1', 'error-identification')),
   'sideways-scroll': r('persona', 'The page scrolls sideways at 400% zoom', 'slows', 'people who zoom in', 'medium', wcag('1.4.10', 'reflow')),
   'cut-at-zoom': r('persona', 'Text is cut off at 400% zoom', 'slows', 'people who zoom in', 'medium', wcag('1.4.10', 'reflow')),
   'cut-when-spaced': r(

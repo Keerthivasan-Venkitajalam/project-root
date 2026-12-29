@@ -3,6 +3,8 @@ import { drawn, needs, readClose, unreadable } from '../contrast.ts';
 import type { Raw } from '../types.ts';
 import { lowContrast, type Reviewer } from './shared.ts';
 
+import { meaning } from './meaning.ts';
+
 export const accessibility: Reviewer = {
   id: 'accessibility',
   name: 'Accessibility',
@@ -54,11 +56,20 @@ export const accessibility: Reviewer = {
         })),
     );
     board.note('accessibility', `names, headings, landmarks, language, tables, lists, and the focus style of ${looks.length} controls`);
-    board.leave(
-      'accessibility',
-      'Whether descriptions and labels are true',
-      'It can tell that alt text exists and is not a file name. Whether it fits the picture takes a person.',
-    );
+    if (!board.judge)
+      board.leave(
+        'accessibility',
+        'Whether descriptions and labels are true',
+        stage.how === 'browser'
+          ? 'It can tell that alt text exists and is not a file name. To ask whether it fits, run it with --model.'
+          : 'It can tell that alt text exists and is not a file name. Whether it fits the picture takes a person.',
+      );
+    else
+      try {
+        await meaning(stage, board, board.judge);
+      } catch (e) {
+        board.leave('accessibility', 'Whether descriptions and labels are true', `The model did not answer: ${(e as Error).message.split('\n')[0]}`, true);
+      }
   },
   answers: {
     async 'mouse-only'(stage, f) {

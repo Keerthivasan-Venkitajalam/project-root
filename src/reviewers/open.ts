@@ -124,6 +124,23 @@ async function menus(p: Hands): Promise<{ raws: Raw[]; tried: number }> {
   return { raws, tried };
 }
 
+/** Sends one form with nothing filled in, which the guard stops at the door, and listens for the answer. */
+async function form(p: Hands, f: { form: string; button: Place }): Promise<Raw[]> {
+  await p.probe('reading', f.form);
+  if (!(await p.probe('focusOn', f.button.selector))) return [];
+  await p.press('Enter');
+  await p.wait(500);
+  return (await p.probe('unheard', f.form)).map((m) =>
+    raw(
+      'error-silent',
+      m,
+      `“${m.text.slice(0, 60)}” appears after sending an empty form, is tied to no field, is no live region and focus does not go to it`,
+      'the person is told, by focus, by the field’s description or by role="alert"',
+      'Point the field at the message with aria-describedby and move focus to the first wrong field, or give the message role="alert".',
+    ),
+  );
+}
+
 export async function open(stage: Stage, board: Board): Promise<void> {
   const again = stage.again?.bind(stage);
   if (!again) return;
@@ -146,6 +163,18 @@ export async function open(stage: Stage, board: Board): Promise<void> {
         copy = null;
       }
     }
+    let sent = 0;
+    for (const f of await stage.at({}, (p) => p.probe('forms'))) {
+      if (performance.now() > until) break;
+      copy ??= await again();
+      const raws = await copy.at({}, async (p) => (handy(p) ? form(p, f) : null));
+      if (!raws) break;
+      sent++;
+      board.pin('persona', raws);
+      await copy.close();
+      copy = null;
+    }
+    if (sent) board.note('persona', `${sent} empty ${sent === 1 ? 'form' : 'forms'} tried, with nothing let out`);
     copy ??= await again();
     const out = await copy.at({}, async (p) => (handy(p) ? menus(p) : null));
     if (out) board.pin('persona', out.raws);

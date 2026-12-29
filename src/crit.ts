@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { Browser } from 'playwright-core';
 import { review } from './coordinator.ts';
+import { judge } from './judge.ts';
 import { remember } from './memory.ts';
 import { draw } from './png.ts';
 import { launch, openStage, TALLEST } from './stage/browser.ts';
@@ -19,6 +20,8 @@ export interface Ask {
   only?: ReviewerId[];
   /** Press the buttons that are safe to press. */
   interact?: boolean;
+  /** A local model that judges whether words fit what they stand for. */
+  model?: { name: string; endpoint?: string };
   /** Folder for the memory, or null to keep nothing. */
   memory: string | null;
   channel?: string;
@@ -58,7 +61,22 @@ export async function crit(ask: Ask): Promise<Review> {
             return { src: `data:image/jpeg;base64,${jpg.toString('base64')}`, w: width, h };
           })
         : undefined;
-      const r = await review(stage, { version: VERSION, draw, ...(ask.only?.length ? { only: ask.only } : {}), ...(ask.interact ? { interact: true } : {}) });
+      const r = await review(stage, {
+        version: VERSION,
+        draw,
+        ...(ask.only?.length ? { only: ask.only } : {}),
+        ...(ask.interact ? { interact: true } : {}),
+        ...(ask.model
+          ? {
+              judge: judge({
+                model: ask.model.name,
+                endpoint: ask.model.endpoint ?? 'http://localhost:11434/v1',
+                draw,
+                ...(process.env.CRITWALL_KEY ? { key: process.env.CRITWALL_KEY } : {}),
+              }),
+            }
+          : {}),
+      });
       if (shot) r.shot = shot;
       if (ask.memory && !('html' in open) && !ask.only?.length) {
         const since = remember(r, ask.memory);

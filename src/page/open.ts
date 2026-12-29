@@ -2,7 +2,7 @@
 // a mouse can open, and the messages that leave before they can be read.
 
 import type { Place } from '../types.ts';
-import { find, isControl, isOff, name, place, seen, squash, tag, up, walk, type Win, within } from './dom.ts';
+import { css, find, isControl, isOff, name, place, seen, squash, tag, up, walk, type Win, within } from './dom.ts';
 import { tabbable } from './flow.ts';
 
 /** A button whose name says it spends, sends, removes or agrees is never pressed. */
@@ -121,4 +121,49 @@ export function watch(win: Win): void {
 export function messages(win: Win): { gone: Gone[]; here: number } {
   const said = (win as Watched).__critwallSaid;
   return { gone: said?.gone ?? [], here: said?.here.size ?? 0 };
+}
+
+/** Forms that can be tried empty: nothing to do with a password, a file or money, and something that has to be filled in. */
+export function forms(win: Win): { form: string; button: Place }[] {
+  return walk(win.document)
+    .filter((el) => tag(el) === 'form' && seen(win, el))
+    .flatMap((form) => {
+      const inside = walk(form);
+      if (inside.some((e) => e.matches('input[type=password],input[type=file],[autocomplete^="cc-"]'))) return [];
+      if (!inside.some((e) => e.matches('[required],[aria-required=true]')) && !form.hasAttribute('novalidate')) return [];
+      const button = inside.find((e) => e.matches('button:not([type]),button[type=submit],input[type=submit]') && tabbable(win, e));
+      return button ? [{ form: place(win, form).selector, button: place(win, button) }] : [];
+    })
+    .slice(0, 3);
+}
+
+type Read = Win & { __critwallRead?: Set<string> };
+/** Elements of a form that hold words of their own and can be seen. */
+const said = (win: Win, form: Element) =>
+  walk(form).filter(
+    (e) => Array.from(e.childNodes).some((n) => n.nodeType === 3 && squash(n.textContent)) && seen(win, e) && css(win, e).visibility === 'visible',
+  );
+/** Remembers what a form says before it is sent. */
+export function reading(win: Win, selector: string): void {
+  const form = find(win, selector);
+  if (form) (win as Read).__critwallRead = new Set(said(win, form).map((e) => squash(e.textContent)));
+}
+/** Messages that came with sending, and that a person who cannot see the screen is never told of. */
+export function unheard(win: Win, selector: string): Place[] {
+  const form = find(win, selector);
+  const before = (win as Read).__critwallRead;
+  if (!form || !before) return [];
+  const fresh = said(win, form).filter((e) => !before.has(squash(e.textContent)));
+  if (!fresh.length) return [];
+  const focus = active(win);
+  const fields = walk(form).filter((e) => e.matches('input,select,textarea'));
+  const named = new Set(
+    fields.flatMap((f) => ['aria-describedby', 'aria-errormessage', 'aria-labelledby'].flatMap((a) => (f.getAttribute(a) ?? '').split(/\s+/)).filter(Boolean)),
+  );
+  const heard = (e: Element) =>
+    within(e, (x) => named.has(x.id) || x.matches('[role=alert],[role=status],[aria-live]:not([aria-live=off]),label')) !== null ||
+    (focus !== null && (e.contains(focus) || within(e, (x) => x === focus) !== null));
+  // Told of one, a person knows to look. Nothing is said only when none of the new words reaches them.
+  if (fresh.some(heard) || (focus?.getAttribute('aria-invalid') === 'true' && named.size)) return [];
+  return fresh.slice(0, 4).map((e) => place(win, e));
 }

@@ -14,7 +14,7 @@ it('presses a button without anything reaching the server', async () => {
   const server = createServer((q, s) => {
     heard.push(`${q.method} ${q.url}`);
     s.setHeader('content-type', 'text/html');
-    s.end(`<!doctype html><html lang="en"><title>Club</title><main><h1>Club</h1><button type="button">Show times</button></main>
+    s.end(`<!doctype html><html lang="en"><title>Club</title><main><h1>Club</h1><button type="button">Show times</button><form novalidate action="/form" method="get"><label>Email <input name="e" required></label><button>Join</button></form></main>
 <script>document.querySelector('button').onclick = () => {
   fetch('/fetched', { method: 'POST' });
   navigator.sendBeacon('/beacon', 'x');

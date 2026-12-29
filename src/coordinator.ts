@@ -2,6 +2,7 @@
 
 import { Board, type Pin } from './board.ts';
 import { clean } from './clean.ts';
+import type { Judge } from './judge.ts';
 import { accessibility } from './reviewers/accessibility.ts';
 import { aesthetic } from './reviewers/aesthetic.ts';
 import { flow } from './reviewers/flow.ts';
@@ -141,6 +142,8 @@ export interface Options {
   only?: readonly ReviewerId[];
   /** Press the buttons that are safe to press, and measure what they open. */
   interact?: boolean;
+  /** Judges whether words fit what they stand for. */
+  judge?: Judge;
   /** Turns pixels into a picture, for one picture of each finding. */
   draw?: (p: Pixels) => string;
   /** Called when something happens, for a page that shows the review as it goes. */
@@ -152,6 +155,7 @@ export async function review(stage: Stage, o: Options): Promise<Review> {
   const started = performance.now();
   const board = new Board();
   board.interact = o.interact ?? false;
+  if (o.judge) board.judge = o.judge;
   const team = REVIEWERS.filter((r) => !o.only || o.only.includes(r.id));
   const page = await stage.at({}, (p) => p.probe('page'));
   if (!team.some((r) => r.id === 'flow')) board.tell('main', null);

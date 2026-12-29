@@ -1,5 +1,6 @@
 // The shared board. Reviewers pin what they measured, read what the others pinned, and can wait for a fact another one is finding out.
 
+import type { Judge } from './judge.ts';
 import type { Raw, ReviewerId, Unjudged } from './types.ts';
 
 export interface Pin {
@@ -17,6 +18,8 @@ export class Board {
   readonly pins: Pin[] = [];
   /** Whether buttons may be pressed to see what they open. */
   interact = false;
+  /** A model for the questions only meaning can settle. */
+  judge?: Judge;
   readonly unjudged: Unjudged[] = [];
   readonly looked: Record<ReviewerId, string[]> = { aesthetic: [], flow: [], accessibility: [], persona: [] };
   #facts = new Map<string, { promise: Promise<unknown>; tell: (v: unknown) => void }>();

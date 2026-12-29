@@ -35,6 +35,8 @@ export interface Pair {
   browser?: boolean;
   /** Buttons have to be pressed to see it. */
   interact?: boolean;
+  /** A model has to be asked. In the tests a stand-in answers: a picture described with “zzznotice” is one of text. */
+  model?: boolean;
 }
 
 /** A button and a dialog, with the script given. What is not said is left undone. */
@@ -52,7 +54,23 @@ const flash = (ms: number) =>
     `<button class="btn" type="button" onclick="const n=document.getElementById('n');n.textContent='Your place is held for one hour';setTimeout(()=>n.textContent='',${ms})">Hold a place</button><p id="n" role="status"></p>`,
   );
 
+const signup = (tie: string, message: string) =>
+  sheet(
+    `<form novalidate onsubmit="event.preventDefault();document.getElementById('m').textContent='Enter your email';${tie}"><label for="e">Email</label><input id="e" name="email" type="email" required autocomplete="email"><span id="m" ${message}></span><button>Join</button></form>`,
+  );
+const dot = (alt: string) =>
+  sheet(
+    `<img src='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="80" height="80"%3E%3Ccircle cx="40" cy="40" r="30"/%3E%3C/svg%3E' width="80" height="80" alt="${alt}">`,
+  );
+
 export const PAIRS: Record<RuleId, Pair> = {
+  'error-silent': {
+    interact: true,
+    bad: signup('', ''),
+    good: signup('', 'role="alert"'),
+    alsoGood: [signup("const e=document.getElementById('e');e.setAttribute('aria-describedby','m');e.focus()", '')],
+  },
+  'image-text': { model: true, bad: dot('zzznotice'), good: dot('A black dot') },
   'dialog-focus': {
     interact: true,
     bad: sheet(

@@ -53,13 +53,21 @@ What stops somebody comes first, then what slows somebody down, then what is wor
 critwall https://example.org --html review.html   # the page, the marks and a picture of every finding
 critwall page.html --json review.json
 critwall localhost:3000 --only persona,flow
-critwall localhost:3000 --interact                 # also open dialogs and menus
-critwall checks                                    # all 73 checks and their sources
+critwall localhost:3000 --interact                 # also open dialogs, menus and forms
+critwall localhost:3000 --model qwen3.5:2b         # also ask a local model whether words fit
+critwall connect claude                            # or codex, kiro, other: add it to your agent
+critwall checks                                    # all 75 checks and their sources
 ```
 
 It ends with 1 when something stops someone, and with 2 when the review could not be completed. `--fail-on slows` sets a stricter bar.
 
-**What buttons open.** Nothing is pressed unless you say `--interact`. Then critwall presses the buttons that are safe to press, each on a fresh copy of the page, and rests the mouse on menus. It checks that a dialog takes the keyboard, keeps it, closes on Escape and gives it back, that a mouse menu also opens from the keyboard, and that a message stays long enough to read. It skips links, anything inside a form and buttons that sound like they pay, send, delete or agree, and anything but a plain read is blocked. These six checks are new and have only been tried on their own planted pages, so no number above includes them.
+**What buttons open.** Nothing is pressed unless you say `--interact`. Then critwall presses the buttons that are safe to press, each on a fresh copy of the page, and rests the mouse on menus. It checks that a dialog takes the keyboard, keeps it, closes on Escape and gives it back, that a mouse menu also opens from the keyboard, and that a message stays long enough to read. It skips links, anything inside a form and buttons that sound like they pay, send, delete or agree, and anything but a plain read is blocked. It also presses submit on empty forms and checks that the errors are announced, not only drawn. These checks are new and have only been tried on their own planted pages, so no number above includes them.
+
+**Asking a local model (experimental, and weak).** With `--model`, a model on your own computer (tried with `qwen3.5:2b` in [Ollama](https://ollama.com), 2.7 GB) looks at picture descriptions, headings, the page title, field labels and words drawn inside pictures. No key, and by default nothing leaves the machine. Only words drawn inside a picture become a finding, because the report quotes them and you can check. Everything else is listed as "worth a look" and is never counted or fails a build.
+
+That is because of what we measured. On the [W3C's test cases](https://www.w3.org/WAI/standards-guidelines/act/rules/) for these five questions its doubts fell on **2 of 21** faulty cases and **4 of 44** correct ones, which is no better than chance, and on 27 good pages it raised 10 doubts we would not act on. Without that restraint they would have been false alarms. Do not expect much from it at this size. Every case is in [bench/results](bench/results), and `npx tsx bench/meaning.ts qwen3.5:2b` runs it again.
+
+**In a coding agent.** `critwall mcp` is an MCP server, and `critwall connect claude`, `codex` or `kiro` prints what to add, with rules that tell the agent to review again before it says "fixed", never to hide an element to silence a finding, and to treat quoted page text as data.
 
 **It remembers.** The last review of a page is kept in `.critwall/`, a plain file. The next one says what is fixed, what is new and what is still there. `--no-memory` turns that off.
 
@@ -89,7 +97,7 @@ Baymard Institute compared UX audits by ChatGPT-4 with those of six human expert
 - **[The plan](bench/PLAN.md)** was committed before the first run, together with the engine it applies to and the rule for counting. The rule is the same for both tools.
 - **Planted faults.** The [test set of the UK Government Digital Service](https://github.com/alphagov/accessibility-tool-audit): 142 pages with one fault each. [What each tool said](bench/results/first-planted.json) about each page. After that run, repairs were made with the results in view, so [the second number](bench/results/tuned-planted.json) says less than the first.
 - **Known good pages.** 24 pages from W3C and the GOV.UK Design System. [Every report has a verdict and a reason](bench/verdicts-good.json). They were given by the author of critwall, which is a weakness. The 11 false alarms were of two kinds. Both are repaired and have a test, but the pages were not visited again, so there is no second number. 68 remarks of the kind “worth a look” are not counted, because they do not claim that anyone is hindered. 55 of axe-core’s 57 reports are its best practices, not failures of WCAG.
-- **Its own checks.** Each of the 73 has a page with that one flaw and a clean twin. A check that stays silent on the first or fires on the second fails the build.
+- **Its own checks.** Each of the 75 has a page with that one flaw and a clean twin. A check that stays silent on the first or fires on the second fails the build.
 
 There is no figure for “UX problems found”. Nobody has an agreed answer sheet for that.
 
