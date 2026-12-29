@@ -54,7 +54,7 @@ critwall https://example.org --html review.html   # the page, the marks and a pi
 critwall page.html --json review.json
 critwall localhost:3000 --only persona,flow
 critwall localhost:3000 --interact                 # also open dialogs, menus and forms
-critwall localhost:3000 --model qwen3.5:2b         # also ask a local model whether words fit
+critwall localhost:3000 --model qwen3.5:4b         # also ask a local model whether words fit
 critwall connect claude                            # or codex, kiro, other: add it to your agent
 critwall checks                                    # all 75 checks and their sources
 ```
@@ -63,9 +63,16 @@ It ends with 1 when something stops someone, and with 2 when the review could no
 
 **What buttons open.** Nothing is pressed unless you say `--interact`. Then critwall presses the buttons that are safe to press, each on a fresh copy of the page, and rests the mouse on menus. It checks that a dialog takes the keyboard, keeps it, closes on Escape and gives it back, that a mouse menu also opens from the keyboard, and that a message stays long enough to read. It skips links, anything inside a form and buttons that sound like they pay, send, delete or agree, and anything but a plain read is blocked. It also presses submit on empty forms and checks that the errors are announced, not only drawn. These checks are new and have only been tried on their own planted pages, so no number above includes them.
 
-**Asking a local model (experimental, and weak).** With `--model`, a model on your own computer (tried with `qwen3.5:2b` in [Ollama](https://ollama.com), 2.7 GB) looks at picture descriptions, headings, the page title, field labels and words drawn inside pictures. No key, and by default nothing leaves the machine. Only words drawn inside a picture become a finding, because the report quotes them and you can check. Everything else is listed as "worth a look" and is never counted or fails a build.
+**Asking a local model (experimental, and weak).** With `--model`, a model on your own computer (tried with `qwen3.5` in [Ollama](https://ollama.com)) looks at picture descriptions, headings, the page title, field labels and words drawn inside pictures. No key, and by default nothing leaves the machine. Only words drawn inside a picture become a finding, because the report quotes them and you can check. Everything else is listed as "worth a look" and is never counted or fails a build.
 
-That is because of what we measured. On the [W3C's test cases](https://www.w3.org/WAI/standards-guidelines/act/rules/) for these five questions its doubts fell on **2 of 21** faulty cases and **4 of 44** correct ones, which is no better than chance, and on 27 good pages it raised 10 doubts we would not act on. Without that restraint they would have been false alarms. Do not expect much from it at this size. Every case is in [bench/results](bench/results), and `npx tsx bench/meaning.ts qwen3.5:2b` runs it again.
+That is because of what we measured, on the [W3C's test cases](https://www.w3.org/WAI/standards-guidelines/act/rules/) for these five questions and on 27 good pages:
+
+| model | doubts on faulty cases | doubts on correct cases | doubts on 27 good pages |
+|---|---|---|---|
+| `qwen3.5:2b` (2.7 GB) | 2 of 21 | 4 of 44 | 10 |
+| `qwen3.5:4b` (3.3 GB) | 8 of 21 | 5 of 44 | 17 |
+
+The small one is no better than chance. The larger one is some help, most with field labels (4 of 6 faulty, 1 of 10 correct), but most of what it says about good pages we would not act on. Without the restraint those would have been false alarms. Every case is in [bench/results](bench/results), and `npx tsx bench/meaning.ts qwen3.5:4b` runs it again.
 
 **In a coding agent.** `critwall mcp` is an MCP server, and `critwall connect claude`, `codex` or `kiro` prints what to add, with rules that tell the agent to review again before it says "fixed", never to hide an element to silence a finding, and to treat quoted page text as data.
 

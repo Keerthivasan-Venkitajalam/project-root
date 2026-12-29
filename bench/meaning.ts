@@ -1,6 +1,7 @@
 // The exam for the checks that need a model: the W3C's own test cases for whether words fit what they stand for.
 // The prompts and the threshold were settled before this file was first run, on examples of our own.
 // Run: npx tsx bench/meaning.ts [model]     Without a model name it scores the rules alone.
+// CRITWALL_ENDPOINT points it at a model server other than the local Ollama.
 
 import { writeFileSync } from 'node:fs';
 import { crit } from '../src/crit.ts';
@@ -29,7 +30,13 @@ const browser = await launch();
 const rows: (Case & { found: string[]; doubted: boolean; error?: string })[] = [];
 for (const c of all) {
   try {
-    const r = await crit({ page: c.url, memory: null, browser, only: ['accessibility'], ...(model ? { model: { name: model } } : {}) });
+    const r = await crit({
+      page: c.url,
+      memory: null,
+      browser,
+      only: ['accessibility'],
+      ...(model ? { model: { name: model, ...(process.env.CRITWALL_ENDPOINT ? { endpoint: process.env.CRITWALL_ENDPOINT } : {}) } } : {}),
+    });
     const broke = r.unjudged.find((u) => u.broke);
     const found = r.findings.map((f) => f.rule).filter((x) => RULES[c.ruleId]!.includes(x));
     rows.push({ ...c, found, doubted: r.unjudged.some((u) => u.what.startsWith('Worth a look')), ...(broke ? { error: broke.why } : {}) });
