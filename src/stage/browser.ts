@@ -32,6 +32,32 @@ export async function launch(channel?: string): Promise<Browser> {
 /** Longer pages are measured up to here, and the review says so. */
 export const TALLEST = 12_000;
 
+/** Longest wait for things that are still fading in. */
+const FADES = 4000;
+
+/**
+ * Goes down the page once and back, so that what appears on the way has appeared, and lets every movement that ends come to
+ * its end. Text measured halfway through a fade looks paler than anybody will ever read it.
+ */
+async function settle(page: Page): Promise<void> {
+  await page.evaluate(
+    async ([tallest, most]) => {
+      const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
+      const until = performance.now() + most;
+      const end = Math.min(document.documentElement.scrollHeight, tallest);
+      for (let y = innerHeight; y < end && performance.now() < until; y += innerHeight) {
+        scrollTo({ left: 0, top: y, behavior: 'instant' });
+        await pause(60);
+      }
+      scrollTo({ left: 0, top: 0, behavior: 'instant' });
+      await pause(60);
+      const ends = (a: Animation) => a.playState === 'running' && Number.isFinite(Number(a.effect?.getComputedTiming().endTime));
+      while (document.getAnimations().some(ends) && performance.now() < until) await pause(50);
+    },
+    [TALLEST, FADES] as const,
+  );
+}
+
 export async function openStage(browser: Browser, open: Open, sealed = false): Promise<Stage & { page: Page }> {
   const context = await browser.newContext({
     viewport: DESK,
@@ -72,6 +98,7 @@ export async function openStage(browser: Browser, open: Open, sealed = false): P
         if (moves === 3) throw new Error('The page keeps sending the browser somewhere else, so there is nothing to hold on to');
         await page.waitForLoadState('load', { timeout });
       }
+    await settle(page);
     if (page.url().startsWith('chrome-error:')) throw new Error('The page sent the browser to an address that does not answer');
     if (status >= 400) throw new Error(`${page.url()} answered ${status}, so there is no page to review`);
     // From here on the page stays where it is, and nothing leaves it.

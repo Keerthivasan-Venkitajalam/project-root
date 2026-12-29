@@ -8,6 +8,7 @@ The project starts again as critwall (1.0.0, not released yet). The idea is the 
 
 ### Added
 
+- Nothing is measured while it is still fading in. The page is scrolled through once and every movement that ends comes to its end first. Before, a grey of about 5:1 was read as 1.93:1 halfway through a fade.
 - A one minute film in [promo/film](promo/film), made from a review of a real seven page website. The report no longer lets the reviewer tabs run over the list in a middle sized window.
 - One engine that runs inside a real page: 75 checks by four reviewers (aesthetic, UX flow, accessibility, persona). Every finding names the element, the measurement, the limit with its source, and the change to make.
 - `--interact`: presses safe buttons with real keys and rests the mouse on menus, to check that dialogs take, keep and return the keyboard and close on Escape, that mouse menus open from the keyboard too, and that messages stay long enough to read. Off by default.

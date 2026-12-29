@@ -129,6 +129,26 @@ describe('colours', () => {
   });
 });
 
+describe('what is still fading in', () => {
+  it('is measured when it has arrived, also when it only comes on the way down', async () => {
+    const words =
+      '<div class="see-through"><p class="late">Pay by Friday</p></div><div style="height:2600px"></div><div class="see-through"><p id="far">Or ring the club</p></div>';
+    const r = await look(
+      sheet(`<style>
+        .see-through { background: rgba(25, 25, 25, 0.96); background-image: linear-gradient(#0000, #0001) }
+        p { color: #999 }
+        .late { animation: come 2.2s }
+        #far { opacity: 0.35; transition: opacity 0.9s }
+        #far.here { opacity: 1 }
+        @keyframes come { from { opacity: 0.2 } }
+      </style><script>
+        addEventListener('DOMContentLoaded', () => new IntersectionObserver((s) => s[0].isIntersecting && far.classList.add('here')).observe(far))
+      </script>${words}`),
+    );
+    expect(r.findings.filter((f) => f.rule === 'contrast').map((f) => f.measured)).toEqual([]);
+  });
+});
+
 describe('the reviewers answer each other', () => {
   it('one measures in the stylesheet, another in the pixels, and they agree', async () => {
     const r = await look(sheet('<p style="color:#999">Pay by Friday</p>'));

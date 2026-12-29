@@ -113,7 +113,6 @@ There is no figure for “UX problems found”. Nobody has an agreed answer shee
 ## What it does not do
 
 - Judge taste, or whether a page fits its brand.
-- Always get contrast right where it has to read it from the pixels, as with see-through backgrounds. A grey that passes has been reported as failing. Such findings say “from pixels”: check them.
 - Replace people who use a screen reader, or any test with real people.
 - Change real data. It never types or sends a form, and presses nothing unless you ask with `--interact`. Then it presses on a sealed copy of the page, from which nothing is sent.
 - Sign in. It sees what a stranger sees.
