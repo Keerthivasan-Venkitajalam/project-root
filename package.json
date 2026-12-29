@@ -1,0 +1,33 @@
+{
+  "name": "critwall",
+  "version": "1.0.0",
+  "description": "Four reviewers look at one web page in a real browser, check each other's measurements, and agree on one list. Command line and MCP server.",
+  "keywords": [
+    "design-review",
+    "accessibility",
+    "wcag",
+    "ux",
+    "mcp",
+    "playwright",
+    "keyboard"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Keerthivasan-Venkitajalam/critwall.git"
+  },
+  "homepage": "https://github.com/Keerthivasan-Venkitajalam/critwall#readme",
+  "bugs": {
+    "url": "https://github.com/Keerthivasan-Venkitajalam/critwall/issues"
+  },
+  "type": "module",
+  "bin": {
+    "critwall": "dist/cli.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
