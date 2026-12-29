@@ -19,6 +19,8 @@ const TYPES: Record<string, string> = {
   '.js': 'text/javascript',
   '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2',
+  '.mp4': 'video/mp4',
+  '.vtt': 'text/vtt',
 };
 let server: Server;
 let home = '';
@@ -69,6 +71,19 @@ async function visit(work: (p: Page, sent: string[]) => Promise<void>, o: { colo
 }
 
 describe('the website', () => {
+  it('plays its film, which its own policy once blocked', () =>
+    visit(async (p) => {
+      const seconds = await p.evaluate(async () => {
+        const v = document.querySelector('video')!;
+        v.preload = 'metadata';
+        const known = new Promise((done) => v.addEventListener('loadedmetadata', done));
+        v.load();
+        await Promise.race([known, new Promise((done) => setTimeout(done, 10_000))]);
+        return v.duration;
+      });
+      expect(seconds).toBeGreaterThan(60);
+    }));
+
   it('passes its own review: nothing stops anyone, nothing slows anyone down', async () => {
     const r = await crit({ page: home, memory: null, browser: await browser() });
     expect(broke(r)).toEqual([]);

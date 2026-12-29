@@ -291,6 +291,9 @@ export function raw(win: Win, rule: string, el: Element, f: Partly): Raw {
   return { rule, place: p, group: group ?? (p.text || p.selector), ...rest };
 }
 
+/** The group of things made by one piece of code: forty dots of one board are one fault, not forty. */
+export const alike = (el: Element): { group?: string } => (el.classList[0] ? { group: `${tag(el)}.${el.classList[0]}` } : {});
+
 const NATIVE = 'a[href],area[href],button,input:not([type=hidden]),select,textarea,summary,iframe,audio[controls],video[controls]';
 /** Can be operated: a native control, or something that says it is one. */
 export function isControl(el: Element): boolean {

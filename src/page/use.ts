@@ -2,7 +2,28 @@
 
 import { contrast, deltaE, hex, lab, over, parseColour, type Rgb, type Rgba, ratio, round, seenWith } from '../colour.ts';
 import type { Place, Raw, Rect } from '../types.ts';
-import { cut, css, find, isControl, isOff, name, ownText, place, raw, rectOf, role, seen, squash, tag, textRuns, up, walk, type Win, within } from './dom.ts';
+import {
+  alike,
+  cut,
+  css,
+  find,
+  isControl,
+  isOff,
+  name,
+  ownText,
+  place,
+  raw,
+  rectOf,
+  role,
+  seen,
+  squash,
+  tag,
+  textRuns,
+  up,
+  walk,
+  type Win,
+  within,
+} from './dom.ts';
 import { behind, tabbable } from './flow.ts';
 
 export interface TextFact {
@@ -514,6 +535,7 @@ export function mouseOnly(win: Win): Raw[] {
         measured: `<${tag(el)}${click ? ` ${click}` : says ? ` role="${el.getAttribute('role')}"` : ''}> and no tabindex`,
         limit: 'reached with Tab, worked with Enter',
         fix: 'Make it a <button>, or a link with an address.',
+        ...alike(el),
       }),
     );
   }
@@ -738,6 +760,7 @@ export function pointers(win: Win): Raw[] {
         measured: `<${tag(el)}> with a click handler and no tabindex`,
         limit: 'reached with Tab, worked with Enter',
         fix: 'Make it a <button>, or a link with an address.',
+        ...alike(el),
       }),
     );
 }

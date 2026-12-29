@@ -129,6 +129,22 @@ describe('colours', () => {
   });
 });
 
+describe('one fault in many places', () => {
+  it('is one finding', async () => {
+    const dots = Array.from(
+      { length: 12 },
+      () => '<span class="dot" style="cursor:pointer;display:inline-block;width:30px;height:30px;background:#000"></span>',
+    ).join('');
+    const r = await look(
+      sheet(
+        `${dots}<script>document.addEventListener('DOMContentLoaded',()=>{for(const d of document.querySelectorAll('.dot'))d.addEventListener('click',()=>{})})</script>`,
+      ),
+    );
+    const found = r.findings.filter((f) => f.rule === 'mouse-only');
+    expect(found.map((f) => f.places.length)).toEqual([12]);
+  });
+});
+
 describe('what is still fading in', () => {
   it('is measured when it has arrived, also when it only comes on the way down', async () => {
     const words =

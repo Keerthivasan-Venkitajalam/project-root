@@ -169,7 +169,7 @@ function links(win: Win, all: Element[]): Raw[] {
     const vague = VAGUE.test(key);
     out.push(
       raw(win, 'same-words', [...m.values()][0]![0]!, {
-        measured: `${m.size} links read “${cut(key, 40)}” and go to ${m.size} addresses`,
+        measured: `${[...m.values()].flat().length} links read “${cut(key, 40)}” and go to ${m.size} addresses`,
         limit: 'one name for one place',
         fix: 'Add what each one is about to its words.',
         group: vague ? 'vague' : 'named',

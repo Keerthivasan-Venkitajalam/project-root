@@ -1,7 +1,7 @@
 // Accessibility, inside the page: what a screen reader is told, against what is drawn.
 
 import type { Raw } from '../types.ts';
-import { cut, css, isControl, isOff, name, ownText, raw, role, seen, silent, squash, tag, up, walk, type Win, within } from './dom.ts';
+import { cut, alike, css, isControl, isOff, name, ownText, raw, role, seen, silent, squash, tag, up, walk, type Win, within } from './dom.ts';
 import { guess } from './language.ts';
 
 const ROLES = new Set(
@@ -435,6 +435,8 @@ function structure(win: Win, all: Element[]): Raw[] {
       if (
         /\p{L}{3}/u.test(said) &&
         win.getComputedStyle(el, side).display !== 'none' &&
+        // A tooltip that waits for the mouse is not on the page yet.
+        win.getComputedStyle(el, side).opacity !== '0' &&
         !/icon|symbol|material|awesome/i.test(win.getComputedStyle(el, side).fontFamily)
       )
         out.push(
@@ -443,6 +445,7 @@ function structure(win: Win, all: Element[]): Raw[] {
             limit: 'words in the HTML',
             fix: 'Move the words into the page.',
             group: said,
+            ...alike(el),
           }),
         );
     }
