@@ -7,7 +7,9 @@ Pin up a web page. Four reviewers measure it together, check each other and agre
   <img src="docs/wall-light.png" alt="A rowing club’s web page with the marks of four reviewers on it: red rings, black arrows, blue dimension lines and green dashed boxes, with numbers. Next to it the list they agreed on. 3 stop someone, 6 slow someone down, 7 are worth a look.">
 </picture>
 
-[![The film: the front page of vercel.com in a dark studio, taken apart into five sheets: the ground, the pictures, the words, where things lead and what things are called](promo/film/poster.jpg)](promo/film/critwall.mp4)
+https://github.com/user-attachments/assets/7034d626-ec5e-401e-a57c-2bb33e99df5a
+
+The front page of vercel.com, taken apart, and what each reviewer is there for. [Full quality](promo/film/critwall.mp4), [captions](promo/film/critwall.vtt), [how it was made and what each claim rests on](promo/film/WHY.md). Not connected with Vercel.
 
 ```bash
 npx github:Keerthivasan-Venkitajalam/critwall https://example.org
