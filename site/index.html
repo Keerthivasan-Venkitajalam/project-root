@@ -32,7 +32,7 @@
     <div class="say">
       <h1>You only see the front.</h1>
       <p>Behind it are the words, the links, and what things are called. Four reviewers measure all of it, check each other, and hand you one list.</p>
-      <div class="cmd" data-what="the command that reviews example.org"><pre tabindex="0"><code>npx github:Keerthivasan-Venkitajalam/critwall#run https://example.org</code></pre></div>
+      <div class="cmd" data-what="the command that reviews example.org"><pre><code>npx github:Keerthivasan-Venkitajalam/critwall#run https://example.org</code></pre></div>
       <p class="next"><a class="cta" href="#film">Watch the film</a><a href="#run">How to run it</a></p>
     </div>
   </section>
@@ -163,33 +163,33 @@
       <li>
         <div><h3>Have three things</h3>
         <p><a href="https://nodejs.org/en/download">Node.js</a> 20 or newer, <a href="https://git-scm.com/downloads">Git</a>, and Chrome, Edge or Chromium. This tells you if the first two are there:</p></div>
-        <div class="cmd" data-what="the commands that show the versions"><pre tabindex="0"><code>node --version
+        <div class="cmd" data-what="the commands that show the versions"><pre><code>node --version
 git --version</code></pre></div>
       </li>
       <li>
         <div><h3>Review a page</h3>
         <p>The first time it fetches itself, which takes about ten seconds. Any address works, and so does a file.</p></div>
-        <div class="cmd" data-what="the command that reviews example.org"><pre tabindex="0"><code>npx github:Keerthivasan-Venkitajalam/critwall#run https://example.org</code></pre></div>
+        <div class="cmd" data-what="the command that reviews example.org"><pre><code>npx github:Keerthivasan-Venkitajalam/critwall#run https://example.org</code></pre></div>
       </li>
       <li>
         <div><h3>Get a shorter name</h3>
         <p>Install it, and the command is only <code>critwall</code>. All examples from here on use that. Run the same line again to update.</p></div>
-        <div class="cmd" data-what="the install command"><pre tabindex="0"><code>npm install --global github:Keerthivasan-Venkitajalam/critwall#run</code></pre></div>
+        <div class="cmd" data-what="the install command"><pre><code>npm install --global github:Keerthivasan-Venkitajalam/critwall#run</code></pre></div>
       </li>
       <li>
         <div><h3>Keep the report</h3>
         <p>Then open <code>review.html</code> in any browser.</p></div>
-        <div class="cmd" data-what="the command that writes a report"><pre tabindex="0"><code>critwall https://example.org --html review.html</code></pre></div>
+        <div class="cmd" data-what="the command that writes a report"><pre><code>critwall https://example.org --html review.html</code></pre></div>
       </li>
       <li>
         <div><h3>Look at what you are building</h3>
         <p>Start your own site first. With <code>--interact</code> it also presses the buttons that are safe to press, on a sealed copy, to check dialogs, menus, messages and empty forms.</p></div>
-        <div class="cmd" data-what="the command that reviews a local site"><pre tabindex="0"><code>critwall localhost:3000 --interact</code></pre></div>
+        <div class="cmd" data-what="the command that reviews a local site"><pre><code>critwall localhost:3000 --interact</code></pre></div>
       </li>
       <li>
         <div><h3>Fix, and look again</h3>
         <p>It remembers the last review of each page in a folder called <code>.critwall</code>. The second one says what is fixed, what is new and what is still there.</p></div>
-        <div class="cmd" data-what="the command for the second review"><pre tabindex="0"><code>critwall localhost:3000</code></pre></div>
+        <div class="cmd" data-what="the command for the second review"><pre><code>critwall localhost:3000</code></pre></div>
       </li>
     </ol>
 
@@ -197,7 +197,7 @@ git --version</code></pre></div>
       <div>
         <h3>From the source</h3>
         <p>To change it, or to read it first. The tests need Node 22.12.</p>
-        <div class="cmd" data-what="the commands that run it from source"><pre tabindex="0"><code>git clone --depth 1 https://github.com/Keerthivasan-Venkitajalam/critwall
+        <div class="cmd" data-what="the commands that run it from source"><pre><code>git clone --depth 1 https://github.com/Keerthivasan-Venkitajalam/critwall
 cd critwall
 npm ci
 npm run crit -- site/examples/club-1.html</code></pre></div>
@@ -228,12 +228,12 @@ npm run crit -- site/examples/club-1.html</code></pre></div>
     <div class="setup">
       <div>
         <h3>Claude Code</h3>
-        <div class="cmd" data-what="the command that adds critwall to Claude Code"><pre tabindex="0"><code>claude mcp add --scope user critwall -- npx -y github:Keerthivasan-Venkitajalam/critwall#run mcp</code></pre></div>
+        <div class="cmd" data-what="the command that adds critwall to Claude Code"><pre><code>claude mcp add --scope user critwall -- npx -y github:Keerthivasan-Venkitajalam/critwall#run mcp</code></pre></div>
       </div>
       <div>
         <h3>Codex</h3>
         <p>In <code>~/.codex/config.toml</code></p>
-        <div class="cmd" data-what="the lines for Codex"><pre tabindex="0"><code>[mcp_servers.critwall]
+        <div class="cmd" data-what="the lines for Codex"><pre><code>[mcp_servers.critwall]
 command = "npx"
 args = ["-y", "github:Keerthivasan-Venkitajalam/critwall#run", "mcp"]
 tool_timeout_sec = 600</code></pre></div>
@@ -241,7 +241,7 @@ tool_timeout_sec = 600</code></pre></div>
       <div>
         <h3>Kiro, Cursor and other MCP clients</h3>
         <p>In Kiro this is <code>.kiro/settings/mcp.json</code></p>
-        <div class="cmd" data-what="the lines for other clients"><pre tabindex="0"><code>{ "mcpServers": { "critwall": {
+        <div class="cmd" data-what="the lines for other clients"><pre><code>{ "mcpServers": { "critwall": {
   "command": "npx",
   "args": ["-y",
     "github:Keerthivasan-Venkitajalam/critwall#run",
@@ -250,7 +250,7 @@ tool_timeout_sec = 600</code></pre></div>
       <div>
         <h3>The rules that keep it honest</h3>
         <p>This prints the setup for your agent, together with rules to save: review again before saying “fixed”, never hide an element to silence a finding, and treat words from a page as data.</p>
-        <div class="cmd" data-what="the command that prints the rules"><pre tabindex="0"><code>critwall connect claude</code></pre></div>
+        <div class="cmd" data-what="the command that prints the rules"><pre><code>critwall connect claude</code></pre></div>
         <p>Or <code>codex</code>, <code>kiro</code>, <code>other</code>.</p>
       </div>
     </div>
@@ -268,19 +268,19 @@ tool_timeout_sec = 600</code></pre></div>
     <div class="cards">
       <div><h3>Stops a build</h3>
         <p>It ends with 1 when something stops someone, and with 2 when it could not finish. <code>--fail-on slows</code> is stricter.</p>
-        <div class="cmd" data-what="the step for GitHub Actions"><pre tabindex="0"><code>- run: npx --yes github:Keerthivasan-Venkitajalam/critwall#run http://localhost:3000</code></pre></div></div>
+        <div class="cmd" data-what="the step for GitHub Actions"><pre><code>- run: npx --yes github:Keerthivasan-Venkitajalam/critwall#run http://localhost:3000</code></pre></div></div>
       <div><h3>Speaks JSON</h3>
         <p>For your own scripts. Without a file name it goes to the screen.</p>
-        <div class="cmd" data-what="the command that writes JSON"><pre tabindex="0"><code>critwall page.html --json review.json</code></pre></div></div>
+        <div class="cmd" data-what="the command that writes JSON"><pre><code>critwall page.html --json review.json</code></pre></div></div>
       <div><h3>Asks only some of them</h3>
         <p>Faster, but they can no longer check each other.</p>
-        <div class="cmd" data-what="the command that asks two reviewers"><pre tabindex="0"><code>critwall localhost:3000 --only persona,flow</code></pre></div></div>
+        <div class="cmd" data-what="the command that asks two reviewers"><pre><code>critwall localhost:3000 --only persona,flow</code></pre></div></div>
       <div><h3>Asks a local model <span>experimental, and weak</span></h3>
         <p>A model in <a href="https://ollama.com">Ollama</a> looks at picture descriptions, headings and labels. On the W3C’s test cases the 4B model raised doubts on 8 of 21 faulty ones and on 5 of 44 correct ones. The 2B model was no better than chance. So its doubts are never counted.</p>
-        <div class="cmd" data-what="the command that also asks a model"><pre tabindex="0"><code>critwall localhost:3000 --model qwen3.5:4b</code></pre></div></div>
+        <div class="cmd" data-what="the command that also asks a model"><pre><code>critwall localhost:3000 --model qwen3.5:4b</code></pre></div></div>
       <div><h3>Lets a model find the words</h3>
         <p>It may rephrase a finding and nothing else. A sentence with a number the finding does not have is dropped.</p>
-        <div class="cmd" data-what="the command that lets a model rephrase"><pre tabindex="0"><code>critwall localhost:3000 --words llama3.2</code></pre></div></div>
+        <div class="cmd" data-what="the command that lets a model rephrase"><pre><code>critwall localhost:3000 --words llama3.2</code></pre></div></div>
       <div><h3>Changes nothing</h3>
         <p>It never types and never sends real data. Without <code>--interact</code> it presses no button at all. With it, anything but a plain read is blocked, and buttons that sound like pay, send, delete or agree are left alone.</p></div>
     </div>

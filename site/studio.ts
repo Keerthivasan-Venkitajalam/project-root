@@ -649,13 +649,19 @@ export async function open(canvas: HTMLCanvasElement, calm: MediaQueryList): Pro
     pointer[1] = (0.5 - e.clientY / innerHeight) * 2.5;
   });
   const end = () => scenes.at(-1)!.a + innerHeight * 0.4;
+  const movie = film.querySelector('video')!;
+  /** The film gets the graphics card to itself while it plays. */
+  const showing = () => {
+    const r = movie.getBoundingClientRect();
+    return !movie.paused && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7;
+  };
   const loop = (now: number) => {
     if (calm.matches || renderer.getContext().isContextLost()) {
       canvas.hidden = true;
       document.documentElement.classList.remove('live');
       return;
     }
-    if (scrollY < end() && canvas.clientWidth > 0) {
+    if (scrollY < end() && canvas.clientWidth > 0 && !showing()) {
       const dt = now - last;
       frame(now);
       // Too much for this graphics card: fewer pixels. If that does not help, the pictures take over.
