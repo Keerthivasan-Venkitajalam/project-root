@@ -77,7 +77,7 @@ textarea {
 /* The switches: the strip of each tracing sheet that sticks out over the page. */
 .tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(176px, 1fr));
   gap: 8px;
   padding: 0 24px;
 }

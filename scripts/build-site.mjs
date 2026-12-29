@@ -87,3 +87,11 @@ await build({
   loader: { '.html': 'text' },
   define: { __VERSION__: JSON.stringify(version) },
 });
+
+// The film and its captions, as they are in the repository.
+for (const [from, to] of [
+  ['critwall.mp4', 'critwall.mp4'],
+  ['poster.jpg', 'film.jpg'],
+  ['critwall.vtt', 'critwall.vtt'],
+])
+  cpSync(`promo/film/${from}`, `${out}/${to}`);

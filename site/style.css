@@ -475,3 +475,11 @@ footer p:first-child {
     animation: none;
   }
 }
+
+.film video {
+  display: block;
+  width: min(100%, 720px);
+  height: auto;
+  margin: 0 auto 48px;
+  border: 2px solid var(--line);
+}

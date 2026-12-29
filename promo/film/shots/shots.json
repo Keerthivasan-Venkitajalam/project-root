@@ -1,0 +1,134 @@
+{
+ "index": {
+  "w": 1280,
+  "h": 900,
+  "boxes": {}
+ },
+ "home": {
+  "w": 1280,
+  "h": 900,
+  "boxes": {}
+ },
+ "about": {
+  "w": 1280,
+  "h": 900,
+  "boxes": {
+   "name": [
+    {
+     "x": 274.203125,
+     "y": 64.71875,
+     "w": 203.1875,
+     "h": 30.71875,
+     "text": "KVaS@portfolio:~$\n                    cd about"
+    },
+    {
+     "x": 945.234375,
+     "y": 65.21875,
+     "w": 210.6875,
+     "h": 29.71875,
+     "text": "KVaS@portfolio:~$\n                    cd resume"
+    },
+    {
+     "x": 490.390625,
+     "y": 65.21875,
+     "w": 225.65625,
+     "h": 29.71875,
+     "text": "KVaS@portfolio:~$\n                    cd projects"
+    },
+    {
+     "x": 1168.921875,
+     "y": 65.21875,
+     "w": 173.234375,
+     "h": 29.71875,
+     "text": "KVaS@portfolio:~$\n                    bash"
+    },
+    {
+     "x": 35,
+     "y": 68.984375,
+     "w": 230.203125,
+     "h": 37.1875,
+     "text": "KVaS@portfolio:~$\n                cd /about"
+    },
+    {
+     "x": 729.046875,
+     "y": 65.21875,
+     "w": 203.1875,
+     "h": 29.71875,
+     "text": "KVaS@portfolio:~$\n                    cd feats"
+    }
+   ]
+  }
+ },
+ "projects": {
+  "w": 1280,
+  "h": 900,
+  "boxes": {}
+ },
+ "feats": {
+  "w": 1280,
+  "h": 900,
+  "boxes": {}
+ },
+ "resume": {
+  "w": 1280,
+  "h": 900,
+  "boxes": {}
+ },
+ "terminal": {
+  "w": 1280,
+  "h": 900,
+  "boxes": {
+   "trap": [
+    {
+     "x": 469.21875,
+     "y": 758,
+     "w": 482.40625,
+     "h": 31,
+     "text": ""
+    }
+   ]
+  }
+ },
+ "close": {
+  "w": 400,
+  "h": 281,
+  "boxes": {
+   "grey": [
+    {
+     "x": 73.046875,
+     "y": 21,
+     "w": 14,
+     "h": 18
+    },
+    {
+     "x": 95.046875,
+     "y": 22,
+     "w": 29.765625,
+     "h": 16
+    }
+   ]
+  }
+ },
+ "zoom": {
+  "w": 320,
+  "h": 568,
+  "boxes": {
+   "cut": [
+    {
+     "x": 56,
+     "y": 255.34375,
+     "w": 208,
+     "h": 955.578125,
+     "text": "emoji_eventsML.Cbe GenAI · 2nd Prize2025smart_toy Agentic AIKavalanLive Digital-"
+    },
+    {
+     "x": 56,
+     "y": -795.015625,
+     "w": 208,
+     "h": 1002.359375,
+     "text": "emoji_eventsPatent Approved · IEEE Paper Under Review2025memory Robotics & IoTIo"
+    }
+   ]
+  }
+ }
+}

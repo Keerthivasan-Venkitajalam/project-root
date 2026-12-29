@@ -1,0 +1,2578 @@
+{
+  "tool": "critwall",
+  "version": "1.0.0",
+  "page": "https://www.keerthivasan.site/feats",
+  "title": "Accomplishments · Keerthivasan S V (Keerthivasan Venkitajalam) | Patents, Hackathon Wins, Recognition",
+  "when": "2026-12-29T10:02:05.813Z",
+  "how": "browser",
+  "took": 12410,
+  "findings": [
+    {
+      "id": "contrast-0denp",
+      "rule": "contrast",
+      "title": "Text too close in colour to what is behind it",
+      "weight": "stops",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "2.37:1, #535352 on #141516, 11 px, from pixels",
+      "limit": "4.5:1",
+      "source": "WCAG 2.2, 1.4.3 https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
+      "fix": "#80807f on the same background gives 4.62:1.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div:nth-of-type(9) > div:nth-of-type(1) > tag:nth-of-type(1)",
+          "html": "<tag></tag>",
+          "text": "Python 3.14",
+          "rect": {
+            "x": 887.65625,
+            "y": 1813.59375,
+            "w": 90.609375,
+            "h": 24.5
+          }
+        },
+        {
+          "selector": "div:nth-of-type(9) > div:nth-of-type(1) > tag:nth-of-type(2)",
+          "html": "<tag></tag>",
+          "text": "PEP 703",
+          "rect": {
+            "x": 984.265625,
+            "y": 1813.59375,
+            "w": 64.203125,
+            "h": 24.5
+          },
+          "value": "2.36:1, #535252 on #141416, 11 px, from pixels"
+        },
+        {
+          "selector": "div:nth-of-type(9) > div:nth-of-type(1) > tag:nth-of-type(3)",
+          "html": "<tag></tag>",
+          "text": "MCP",
+          "rect": {
+            "x": 1054.46875,
+            "y": 1813.59375,
+            "w": 37.8125,
+            "h": 24.5
+          },
+          "value": "2.36:1, #525252 on #131416, 11 px, from pixels"
+        },
+        {
+          "selector": "div:nth-of-type(9) > div:nth-of-type(1) > tag:nth-of-type(4)",
+          "html": "<tag></tag>",
+          "text": "PyPI",
+          "rect": {
+            "x": 1098.28125,
+            "y": 1813.59375,
+            "w": 44.40625,
+            "h": 24.5
+          },
+          "value": "2.36:1, #525252 on #131416, 11 px, from pixels"
+        },
+        {
+          "selector": "div:nth-of-type(9) > div:nth-of-type(1) > tag:nth-of-type(5)",
+          "html": "<tag></tag>",
+          "text": "OSS",
+          "rect": {
+            "x": 1148.6875,
+            "y": 1813.59375,
+            "w": 37.8125,
+            "h": 24.5
+          },
+          "value": "2.36:1, #525252 on #131416, 11 px, from pixels"
+        },
+        {
+          "selector": "div:nth-of-type(10) > div:nth-of-type(1) > tag:nth-of-type(1)",
+          "html": "<tag></tag>",
+          "text": "ThingQbator",
+          "rect": {
+            "x": 93,
+            "y": 2518.78125,
+            "w": 90.609375,
+            "h": 24.5
+          },
+          "value": "2.36:1, #525252 on #131416, 11 px, from pixels"
+        },
+        {
+          "selector": "div:nth-of-type(10) > div:nth-of-type(1) > tag:nth-of-type(2)",
+          "html": "<tag></tag>",
+          "text": "Cisco CSR",
+          "rect": {
+            "x": 189.609375,
+            "y": 2518.78125,
+            "w": 77.40625,
+            "h": 24.5
+          },
+          "value": "2.36:1, #535252 on #141416, 11 px, from pixels"
+        },
+        {
+          "selector": "div:nth-of-type(10) > div:nth-of-type(1) > tag:nth-of-type(3)",
+          "html": "<tag></tag>",
+          "text": "Nasscom",
+          "rect": {
+            "x": 273.015625,
+            "y": 2518.78125,
+            "w": 64.203125,
+            "h": 24.5
+          }
+        },
+        {
+          "selector": "div:nth-of-type(10) > div:nth-of-type(1) > tag:nth-of-type(4)",
+          "html": "<tag></tag>",
+          "text": "HealthTech",
+          "rect": {
+            "x": 93,
+            "y": 2549.28125,
+            "w": 84,
+            "h": 24.5
+          },
+          "value": "2.36:1, #525252 on #131416, 11 px, from pixels"
+        },
+        {
+          "selector": "div:nth-of-type(11) > div:nth-of-type(1) > tag:nth-of-type(1)",
+          "html": "<tag></tag>",
+          "text": "Microsoft",
+          "rect": {
+            "x": 490.328125,
+            "y": 2518.78125,
+            "w": 77.40625,
+            "h": 24.5
+          },
+          "value": "2.36:1, #535352 on #141517, 11 px, from pixels"
+        },
+        {
+          "selector": "div:nth-of-type(11) > div:nth-of-type(1) > tag:nth-of-type(2)",
+          "html": "<tag></tag>",
+          "text": "Azure",
+          "rect": {
+            "x": 573.734375,
+            "y": 2518.78125,
+            "w": 51,
+            "h": 24.5
+          },
+          "value": "2.36:1, #535352 on #141517, 11 px, from pixels"
+        },
+        {
+          "selector": "div:nth-of-type(11) > div:nth-of-type(1) > tag:nth-of-type(3)",
+          "html": "<tag></tag>",
+          "text": "AI/ML",
+          "rect": {
+            "x": 630.734375,
+            "y": 2518.78125,
+            "w": 51,
+            "h": 24.5
+          },
+          "value": "2.36:1, #535352 on #141517, 11 px, from pixels"
+        },
+        {
+          "selector": "div:nth-of-type(11) > div:nth-of-type(1) > tag:nth-of-type(4)",
+          "html": "<tag></tag>",
+          "text": "Certification",
+          "rect": {
+            "x": 490.328125,
+            "y": 2549.28125,
+            "w": 103.8125,
+            "h": 24.5
+          },
+          "value": "2.36:1, #535352 on #141517, 11 px, from pixels"
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "contrast-1dy29",
+      "rule": "contrast",
+      "title": "Text too close in colour to what is behind it",
+      "weight": "stops",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "2.17:1, #974000 on #2e2515, 11 px, from pixels",
+      "limit": "4.5:1",
+      "source": "WCAG 2.2, 1.4.3 https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
+      "fix": "#bc8527 on the same background gives 4.68:1.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div:nth-of-type(9) > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "Live on PyPI",
+          "rect": {
+            "x": 887.65625,
+            "y": 1894.09375,
+            "w": 111.53125,
+            "h": 26.5
+          }
+        },
+        {
+          "selector": "div:nth-of-type(9) > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "242 pytest cases",
+          "rect": {
+            "x": 1005.1875,
+            "y": 1894.09375,
+            "w": 138.375,
+            "h": 26.5
+          },
+          "value": "2.16:1, #963f00 on #2d2414, 11 px, from pixels"
+        },
+        {
+          "selector": "div:nth-of-type(9) > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "10× target speedup",
+          "rect": {
+            "x": 887.65625,
+            "y": 1926.59375,
+            "w": 151.78125,
+            "h": 26.5
+          }
+        },
+        {
+          "selector": "div:nth-of-type(10) > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "3 ideas selected",
+          "rect": {
+            "x": 93,
+            "y": 2629.78125,
+            "w": 138.375,
+            "h": 26.5
+          },
+          "value": "2.16:1, #963f00 on #2d2414, 11 px, from pixels"
+        },
+        {
+          "selector": "div:nth-of-type(10) > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "Top 125 nationwide",
+          "rect": {
+            "x": 237.375,
+            "y": 2629.78125,
+            "w": 151.78125,
+            "h": 26.5
+          },
+          "value": "2.16:1, #974000 on #2e2515, 11 px, from pixels"
+        },
+        {
+          "selector": "div:nth-of-type(10) > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "Across 2 cohorts",
+          "rect": {
+            "x": 93,
+            "y": 2662.28125,
+            "w": 138.375,
+            "h": 26.5
+          },
+          "value": "2.16:1, #963f00 on #2d2414, 11 px, from pixels"
+        },
+        {
+          "selector": "div:nth-of-type(11) > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "Renewed Nov 2025",
+          "rect": {
+            "x": 490.328125,
+            "y": 2629.78125,
+            "w": 138.375,
+            "h": 26.5
+          },
+          "value": "2.16:1, #974000 on #2f2515, 11 px, from pixels"
+        },
+        {
+          "selector": "div:nth-of-type(11) > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "AI-102 exam",
+          "rect": {
+            "x": 634.703125,
+            "y": 2629.78125,
+            "w": 104.8125,
+            "h": 26.5
+          },
+          "value": "2.16:1, #974000 on #2f2515, 11 px, from pixels"
+        },
+        {
+          "selector": "div:nth-of-type(11) > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "Industry-recognised",
+          "rect": {
+            "x": 490.328125,
+            "y": 2662.28125,
+            "w": 158.5,
+            "h": 26.5
+          },
+          "value": "2.15:1, #974100 on #2f2616, 11 px, from pixels"
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "contrast-1v0nz",
+      "rule": "contrast",
+      "title": "Text too close in colour to what is behind it",
+      "weight": "stops",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "2.81:1, #006f00 on #151517, 20 px, from pixels",
+      "limit": "4.5:1",
+      "source": "WCAG 2.2, 1.4.3 https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
+      "fix": "#279239 on the same background gives 4.56:1.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div:nth-of-type(9) > p:nth-of-type(1)",
+          "html": "<p class=\"title\"></p>",
+          "text": "PyPI Package Author · SIOF",
+          "rect": {
+            "x": 867.65625,
+            "y": 1751.59375,
+            "w": 339.34375,
+            "h": 26
+          }
+        },
+        {
+          "selector": "div:nth-of-type(10) > p:nth-of-type(1)",
+          "html": "<p class=\"title\"></p>",
+          "text": "Top 125 Nationwide · ThingQbator Cohorts 7 & 8",
+          "rect": {
+            "x": 73,
+            "y": 2430.78125,
+            "w": 339.328125,
+            "h": 52
+          },
+          "value": "2.79:1, #006e00 on #141416, 20 px, from pixels"
+        },
+        {
+          "selector": "div:nth-of-type(11) > p:nth-of-type(1)",
+          "html": "<p class=\"title\"></p>",
+          "text": "Microsoft Azure AI Engineer Associate",
+          "rect": {
+            "x": 470.328125,
+            "y": 2430.78125,
+            "w": 339.328125,
+            "h": 52
+          },
+          "value": "2.79:1, #006e00 on #141517, 20 px, from pixels"
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "contrast-1bk79",
+      "rule": "contrast",
+      "title": "Text too close in colour to what is behind it",
+      "weight": "slows",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "3.84:1, #727272 on #131416, 14 px, from pixels",
+      "limit": "4.5:1",
+      "source": "WCAG 2.2, 1.4.3 https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
+      "fix": "#808080 on the same background gives 4.66:1.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div:nth-of-type(9) > p:nth-of-type(2)",
+          "html": "<p class=\"context\"></p>",
+          "text": "Published SIOF (Semantic Integrity & Orchestration Framework) on PyPI. AI-native Python a…",
+          "rect": {
+            "x": 867.65625,
+            "y": 2050.09375,
+            "w": 339.34375,
+            "h": 173.5
+          }
+        },
+        {
+          "selector": "div:nth-of-type(10) > p:nth-of-type(2)",
+          "html": "<p class=\"context\"></p>",
+          "text": "Three ideas in ThingQbator's Top 125 nationwide across Cohorts 7 and 8 (Nasscom Foundatio…",
+          "rect": {
+            "x": 73,
+            "y": 2785.78125,
+            "w": 339.328125,
+            "h": 151.8125
+          },
+          "value": "3.83:1, #727272 on #131416, 14 px, from pixels"
+        },
+        {
+          "selector": "div:nth-of-type(11) > p:nth-of-type(2)",
+          "html": "<p class=\"context\"></p>",
+          "text": "Microsoft Azure AI Engineer Associate (AI-102). Renewed November 2025. Build, manage, dep…",
+          "rect": {
+            "x": 470.328125,
+            "y": 2785.78125,
+            "w": 339.328125,
+            "h": 108.4375
+          },
+          "value": "3.84:1, #747373 on #151618, 14 px, from pixels"
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "label-in-name-086v6",
+      "rule": "label-in-name",
+      "title": "The spoken name leaves out the words on the button",
+      "weight": "slows",
+      "who": "people who control the page by voice",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "shows “kvas@portfolio:~$ cd about”, is called “About page”",
+      "limit": "the shown words, somewhere in the name",
+      "source": "WCAG 2.2, 2.5.3 https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
+      "fix": "Start the aria-label with “kvas@portfolio:~$ cd about”, or drop it.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "li:nth-of-type(1) > a",
+          "html": "<a href=\"./about.html\" class=\"nav-link terminal-style\" data-text=\"About\" aria-label=\"About page\"></a>",
+          "text": "KVaS@portfolio:~$ cd about",
+          "rect": {
+            "x": 384.84375,
+            "y": 82.3125,
+            "w": 0,
+            "h": 0
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "label-in-name-0bnv5",
+      "rule": "label-in-name",
+      "title": "The spoken name leaves out the words on the button",
+      "weight": "slows",
+      "who": "people who control the page by voice",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "shows “kvas@portfolio:~$ cd /feats”, is called “Home - Keerthivasan Venkitajalam Portfo…”",
+      "limit": "the shown words, somewhere in the name",
+      "source": "WCAG 2.2, 2.5.3 https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
+      "fix": "Start the aria-label with “kvas@portfolio:~$ cd /feats”, or drop it.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "header > div > div:nth-of-type(2) > a",
+          "html": "<a href=\"./home.html\" class=\"logo-link\" aria-label=\"Home - Keerthivasan Venkitajalam Portfolio\"></a>",
+          "text": "KVaS@portfolio:~$ cd /feats",
+          "rect": {
+            "x": 35,
+            "y": 63.71875,
+            "w": 247.25,
+            "h": 37.1875
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "label-in-name-0fljl",
+      "rule": "label-in-name",
+      "title": "The spoken name leaves out the words on the button",
+      "weight": "slows",
+      "who": "people who control the page by voice",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "shows “kvas@portfolio:~$ cd resume”, is called “Resume page”",
+      "limit": "the shown words, somewhere in the name",
+      "source": "WCAG 2.2, 2.5.3 https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
+      "fix": "Start the aria-label with “kvas@portfolio:~$ cd resume”, or drop it.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "li:nth-of-type(4) > a",
+          "html": "<a href=\"./resume.html\" class=\"nav-link terminal-style\" data-text=\"Resume\" aria-label=\"Resume page\"></a>",
+          "text": "KVaS@portfolio:~$ cd resume",
+          "rect": {
+            "x": 1035.625,
+            "y": 82.3125,
+            "w": 0,
+            "h": 0
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "label-in-name-0mgf6",
+      "rule": "label-in-name",
+      "title": "The spoken name leaves out the words on the button",
+      "weight": "slows",
+      "who": "people who control the page by voice",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "shows “kvas@portfolio:~$ cd projects”, is called “Projects page”",
+      "limit": "the shown words, somewhere in the name",
+      "source": "WCAG 2.2, 2.5.3 https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
+      "fix": "Start the aria-label with “kvas@portfolio:~$ cd projects”, or drop it.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "li:nth-of-type(2) > a",
+          "html": "<a href=\"./projects.html\" class=\"nav-link terminal-style\" data-text=\"Projects\" aria-label=\"Projects page\"></a>",
+          "text": "KVaS@portfolio:~$ cd projects",
+          "rect": {
+            "x": 604.265625,
+            "y": 82.3125,
+            "w": 0,
+            "h": 0
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "label-in-name-0wdyg",
+      "rule": "label-in-name",
+      "title": "The spoken name leaves out the words on the button",
+      "weight": "slows",
+      "who": "people who control the page by voice",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "shows “kvas@portfolio:~$ bash”, is called “Terminal page”",
+      "limit": "the shown words, somewhere in the name",
+      "source": "WCAG 2.2, 2.5.3 https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
+      "fix": "Start the aria-label with “kvas@portfolio:~$ bash”, or drop it.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "li:nth-of-type(5) > a",
+          "html": "<a href=\"./terminal.html\" class=\"nav-link terminal-style\" data-text=\"Terminal\" aria-label=\"Terminal page\"></a>",
+          "text": "KVaS@portfolio:~$ bash",
+          "rect": {
+            "x": 1232.5859375,
+            "y": 82.3125,
+            "w": 0,
+            "h": 0
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "label-in-name-1c8sq",
+      "rule": "label-in-name",
+      "title": "The spoken name leaves out the words on the button",
+      "weight": "slows",
+      "who": "people who control the page by voice",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "shows “kvas@portfolio:~$ cd feats”, is called “Achievements page”",
+      "limit": "the shown words, somewhere in the name",
+      "source": "WCAG 2.2, 2.5.3 https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
+      "fix": "Start the aria-label with “kvas@portfolio:~$ cd feats”, or drop it.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "li:nth-of-type(3) > a",
+          "html": "<a href=\"./feats.html\" class=\"nav-link terminal-style active\" data-text=\"Feats\" aria-label=\"Achievements page\"></a>",
+          "text": "KVaS@portfolio:~$ cd feats",
+          "rect": {
+            "x": 823.6875,
+            "y": 82.3125,
+            "w": 0,
+            "h": 0
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "motion-00gdu",
+      "rule": "motion",
+      "title": "Movement that does not stop",
+      "weight": "slows",
+      "who": "people made ill or distracted by motion",
+      "by": [
+        "persona"
+      ],
+      "measured": "repeats for ever, also when the browser asks for less motion",
+      "limit": "5 seconds, or a way to stop it",
+      "source": "WCAG 2.2, 2.2.2 https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide",
+      "fix": "Turn it off inside @media (prefers-reduced-motion: reduce), and give it a pause button.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "#typing-title > span",
+          "html": "<span class=\"typing-cursor\"></span>",
+          "text": "",
+          "rect": {
+            "x": 906.21875,
+            "y": 233.5,
+            "w": 3,
+            "h": 72
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "motion-0nnvc",
+      "rule": "motion",
+      "title": "Movement that does not stop",
+      "weight": "slows",
+      "who": "people made ill or distracted by motion",
+      "by": [
+        "persona"
+      ],
+      "measured": "repeats for ever, also when the browser asks for less motion",
+      "limit": "5 seconds, or a way to stop it",
+      "source": "WCAG 2.2, 2.2.2 https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide",
+      "fix": "Turn it off inside @media (prefers-reduced-motion: reduce), and give it a pause button.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "body > div:nth-of-type(3)",
+          "html": "<div class=\"terminal-scanline\" style=\"\"></div>",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 26.73386573791504,
+            "w": 1280,
+            "h": 2
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "motion-0z5r0",
+      "rule": "motion",
+      "title": "Movement that does not stop",
+      "weight": "slows",
+      "who": "people made ill or distracted by motion",
+      "by": [
+        "persona"
+      ],
+      "measured": "repeats for ever, also when the browser asks for less motion",
+      "limit": "5 seconds, or a way to stop it",
+      "source": "WCAG 2.2, 2.2.2 https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide",
+      "fix": "Turn it off inside @media (prefers-reduced-motion: reduce), and give it a pause button.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "a > div",
+          "html": "<div class=\"cli\"></div>",
+          "text": "KVaS@portfolio:~$ cd /feats",
+          "rect": {
+            "x": 35,
+            "y": 63.71875,
+            "w": 247.25,
+            "h": 34.1875
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "zoom-blocked-0oefj",
+      "rule": "zoom-blocked",
+      "title": "The page does not let you zoom",
+      "weight": "slows",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no",
+      "limit": "zoom to 200% at the least",
+      "source": "WCAG 2.2, 1.4.4 https://www.w3.org/WAI/WCAG22/Understanding/resize-text",
+      "fix": "Remove user-scalable and maximum-scale.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "head > meta:nth-of-type(3)",
+          "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\">",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "sideways-scroll-0ogwr",
+      "rule": "sideways-scroll",
+      "title": "The page scrolls sideways at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "the page is 334 px wide in a 320 px window. This reaches 334 px",
+      "limit": "320 px",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Replace its fixed width with max-width: 100%, or let the row wrap.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "body > div:nth-of-type(2)",
+          "html": "<div class=\"content\"></div>",
+          "text": "// WINS & RECOGNITIONS Accomplishments Hackathon wins, patents, publications. The work th…",
+          "rect": {
+            "x": 0,
+            "y": 120,
+            "w": 1280,
+            "h": 2993.59375
+          }
+        }
+      ],
+      "opinions": [
+        {
+          "by": "flow",
+          "verdict": "confirms",
+          "how": "pushed the page sideways",
+          "measured": "it moved 14 px"
+        }
+      ]
+    },
+    {
+      "id": "cut-at-zoom-0004x",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "13 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "div > div:nth-of-type(11)",
+          "html": "<div class=\"feat\" style=\"--stagger:600ms\"></div>",
+          "text": "Microsoft Azure AI Engineer Associate Microsoft Azure AI/ML Certification Renewed Nov 202…",
+          "rect": {
+            "x": 449.328125,
+            "y": 2409.78125,
+            "w": 381.328125,
+            "h": 576.4375
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-03c42",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "17 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "div > div:nth-of-type(10)",
+          "html": "<div class=\"feat\" style=\"--stagger:540ms\"></div>",
+          "text": "Top 125 Nationwide · ThingQbator Cohorts 7 & 8 ThingQbator Cisco CSR Nasscom HealthTech 3…",
+          "rect": {
+            "x": 52,
+            "y": 2409.78125,
+            "w": 381.328125,
+            "h": 619.8125
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-03d1m",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "18 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "main > div > div:nth-of-type(1)",
+          "html": "<div class=\"feat\" style=\"--stagger:0ms\"></div>",
+          "text": "1st Prize · Hack Web3Conf 2025 Blockchain FHE Optimism L2 DeGov AI × Web3 $1,000 USD 1st …",
+          "rect": {
+            "x": 52,
+            "y": 437.28125,
+            "w": 381.328125,
+            "h": 615.5
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-05jgh",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "18 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "div > div:nth-of-type(7)",
+          "html": "<div class=\"feat\" style=\"--stagger:360ms\"></div>",
+          "text": "Founding Cohort · Smartly Ventures Applied AI Founding Engineer Agents Equity $6M SAFE ro…",
+          "rect": {
+            "x": 52,
+            "y": 1730.59375,
+            "w": 381.328125,
+            "h": 615.5
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-0gtxy",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "5 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "div > div:nth-of-type(5)",
+          "html": "<div class=\"feat\" style=\"--stagger:240ms\"></div>",
+          "text": "2nd Prize · ML.Cbe GenAI Hackathon 2025 GenAI Gemini Flash MediaPipe Real-time Safety 2nd…",
+          "rect": {
+            "x": 449.328125,
+            "y": 1073.09375,
+            "w": 381.328125,
+            "h": 641.5
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-0m2vk",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "13 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "div > div:nth-of-type(6)",
+          "html": "<div class=\"feat\" style=\"--stagger:300ms\"></div>",
+          "text": "Runner-up · Thiran AI Innovate 2024 AI Sign Language Accessibility PyTorch MediaPipe Runn…",
+          "rect": {
+            "x": 846.65625,
+            "y": 1073.09375,
+            "w": 381.34375,
+            "h": 598.125
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-0rewq",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "18 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "div > div:nth-of-type(4)",
+          "html": "<div class=\"feat\" style=\"--stagger:180ms\"></div>",
+          "text": "Patent Approved · IoT Computer Vision Patent Edge AI YOLOv11 Computer Vision IEEE Patent …",
+          "rect": {
+            "x": 52,
+            "y": 1073.09375,
+            "w": 381.328125,
+            "h": 598.125
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-10iwu",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "6 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "div > div:nth-of-type(8)",
+          "html": "<div class=\"feat\" style=\"--stagger:420ms\"></div>",
+          "text": "Cohort 6 Contributor · Protocol Labs Dev Guild Open Source libp2p Interop Testing Protoco…",
+          "rect": {
+            "x": 449.328125,
+            "y": 1730.59375,
+            "w": 381.328125,
+            "h": 663.1875
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-1azko",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "18 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "main > div > div:nth-of-type(2)",
+          "html": "<div class=\"feat\" style=\"--stagger:60ms\"></div>",
+          "text": "Grand Prize · SpinSci AI Hackathon 2025 AI Voice Agents Production Healthcare Pivot ₹1,00…",
+          "rect": {
+            "x": 449.328125,
+            "y": 437.28125,
+            "w": 381.328125,
+            "h": 619.8125
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-1fwj5",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "7 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "div > div:nth-of-type(9)",
+          "html": "<div class=\"feat\" style=\"--stagger:480ms\"></div>",
+          "text": "PyPI Package Author · SIOF Python 3.14 PEP 703 MCP PyPI OSS Live on PyPI 242 pytest cases…",
+          "rect": {
+            "x": 846.65625,
+            "y": 1730.59375,
+            "w": 381.34375,
+            "h": 585
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-1v8tm",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "27 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "div > div:nth-of-type(3)",
+          "html": "<div class=\"feat\" style=\"--stagger:120ms\"></div>",
+          "text": "Automation Track Winner · WeMakeDevs Automation AI Semantic Diffing Reports Track Winner …",
+          "rect": {
+            "x": 846.65625,
+            "y": 437.28125,
+            "w": 381.34375,
+            "h": 576.4375
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "text-tiny-1iuks",
+      "rule": "text-tiny",
+      "title": "Very small text",
+      "weight": "look",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "11.2 px",
+      "limit": "12 px",
+      "source": "Our own limit, not a standard: 12 px",
+      "fix": "Set this text to 12 px or more.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "li:nth-of-type(1) > a > span:nth-of-type(1)",
+          "html": "<span class=\"terminal-prompt\" aria-hidden=\"true\"></span>",
+          "text": "KVaS@portfolio:~$",
+          "rect": {
+            "x": 384.84375,
+            "y": 82.3125,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "selector": "li:nth-of-type(1) > a > span:nth-of-type(1) > span",
+          "html": "<span class=\"term-path\"></span>",
+          "text": "~",
+          "rect": {
+            "x": 384.84375,
+            "y": 82.3125,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "selector": "li:nth-of-type(2) > a > span:nth-of-type(1)",
+          "html": "<span class=\"terminal-prompt\" aria-hidden=\"true\"></span>",
+          "text": "KVaS@portfolio:~$",
+          "rect": {
+            "x": 604.265625,
+            "y": 82.3125,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "selector": "li:nth-of-type(2) > a > span:nth-of-type(1) > span",
+          "html": "<span class=\"term-path\"></span>",
+          "text": "~",
+          "rect": {
+            "x": 604.265625,
+            "y": 82.3125,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "selector": "li:nth-of-type(3) > a > span:nth-of-type(1)",
+          "html": "<span class=\"terminal-prompt\" aria-hidden=\"true\"></span>",
+          "text": "KVaS@portfolio:~$",
+          "rect": {
+            "x": 823.6875,
+            "y": 82.3125,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "selector": "li:nth-of-type(3) > a > span:nth-of-type(1) > span",
+          "html": "<span class=\"term-path\"></span>",
+          "text": "~",
+          "rect": {
+            "x": 823.6875,
+            "y": 82.3125,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "selector": "li:nth-of-type(4) > a > span:nth-of-type(1)",
+          "html": "<span class=\"terminal-prompt\" aria-hidden=\"true\"></span>",
+          "text": "KVaS@portfolio:~$",
+          "rect": {
+            "x": 1035.625,
+            "y": 82.3125,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "selector": "li:nth-of-type(4) > a > span:nth-of-type(1) > span",
+          "html": "<span class=\"term-path\"></span>",
+          "text": "~",
+          "rect": {
+            "x": 1035.625,
+            "y": 82.3125,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "selector": "li:nth-of-type(5) > a > span:nth-of-type(1)",
+          "html": "<span class=\"terminal-prompt\" aria-hidden=\"true\"></span>",
+          "text": "KVaS@portfolio:~$",
+          "rect": {
+            "x": 1232.5859375,
+            "y": 82.3125,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "selector": "li:nth-of-type(5) > a > span:nth-of-type(1) > span",
+          "html": "<span class=\"term-path\"></span>",
+          "text": "~",
+          "rect": {
+            "x": 1232.5859375,
+            "y": 82.3125,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > tag:nth-of-type(1)",
+          "html": "<tag></tag>",
+          "text": "Blockchain",
+          "rect": {
+            "x": 93,
+            "y": 520.28125,
+            "w": 84,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > tag:nth-of-type(2)",
+          "html": "<tag></tag>",
+          "text": "FHE",
+          "rect": {
+            "x": 183,
+            "y": 520.28125,
+            "w": 37.8125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > tag:nth-of-type(3)",
+          "html": "<tag></tag>",
+          "text": "Optimism L2",
+          "rect": {
+            "x": 226.8125,
+            "y": 520.28125,
+            "w": 90.609375,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > tag:nth-of-type(4)",
+          "html": "<tag></tag>",
+          "text": "DeGov",
+          "rect": {
+            "x": 323.421875,
+            "y": 520.28125,
+            "w": 51,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > tag:nth-of-type(5)",
+          "html": "<tag></tag>",
+          "text": "AI × Web3",
+          "rect": {
+            "x": 93,
+            "y": 550.78125,
+            "w": 77.40625,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "$1,000 USD",
+          "rect": {
+            "x": 93,
+            "y": 631.28125,
+            "w": 98.109375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "1st of 120+ hackers",
+          "rect": {
+            "x": 197.109375,
+            "y": 631.28125,
+            "w": 158.5,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "AI × Web3 track",
+          "rect": {
+            "x": 93,
+            "y": 663.78125,
+            "w": 131.65625,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > tag:nth-of-type(1)",
+          "html": "<tag></tag>",
+          "text": "AI",
+          "rect": {
+            "x": 490.328125,
+            "y": 546.28125,
+            "w": 31.203125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > tag:nth-of-type(2)",
+          "html": "<tag></tag>",
+          "text": "Voice Agents",
+          "rect": {
+            "x": 527.53125,
+            "y": 546.28125,
+            "w": 97.203125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > tag:nth-of-type(3)",
+          "html": "<tag></tag>",
+          "text": "Production",
+          "rect": {
+            "x": 630.734375,
+            "y": 546.28125,
+            "w": 84,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > tag:nth-of-type(4)",
+          "html": "<tag></tag>",
+          "text": "Healthcare",
+          "rect": {
+            "x": 490.328125,
+            "y": 576.78125,
+            "w": 84,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > tag:nth-of-type(5)",
+          "html": "<tag></tag>",
+          "text": "Pivot",
+          "rect": {
+            "x": 580.328125,
+            "y": 576.78125,
+            "w": 51,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "₹1,00,000",
+          "rect": {
+            "x": 490.328125,
+            "y": 657.28125,
+            "w": 90.84375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "1st of 20 teams",
+          "rect": {
+            "x": 587.171875,
+            "y": 657.28125,
+            "w": 131.65625,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "Built in 6.5 hours",
+          "rect": {
+            "x": 490.328125,
+            "y": 689.78125,
+            "w": 151.78125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(3) > div:nth-of-type(1) > tag:nth-of-type(1)",
+          "html": "<tag></tag>",
+          "text": "Automation",
+          "rect": {
+            "x": 887.65625,
+            "y": 546.28125,
+            "w": 84,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(3) > div:nth-of-type(1) > tag:nth-of-type(2)",
+          "html": "<tag></tag>",
+          "text": "AI",
+          "rect": {
+            "x": 977.65625,
+            "y": 546.28125,
+            "w": 31.203125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(3) > div:nth-of-type(1) > tag:nth-of-type(3)",
+          "html": "<tag></tag>",
+          "text": "Semantic Diffing",
+          "rect": {
+            "x": 1014.859375,
+            "y": 546.28125,
+            "w": 123.609375,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(3) > div:nth-of-type(1) > tag:nth-of-type(4)",
+          "html": "<tag></tag>",
+          "text": "Reports",
+          "rect": {
+            "x": 887.65625,
+            "y": 576.78125,
+            "w": 64.203125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "Track Winner",
+          "rect": {
+            "x": 887.65625,
+            "y": 657.28125,
+            "w": 111.53125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "Hours → minutes",
+          "rect": {
+            "x": 1005.1875,
+            "y": 657.28125,
+            "w": 131.109375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(3) > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "Automated reports",
+          "rect": {
+            "x": 887.65625,
+            "y": 689.78125,
+            "w": 145.078125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(4) > div:nth-of-type(1) > tag:nth-of-type(1)",
+          "html": "<tag></tag>",
+          "text": "Patent",
+          "rect": {
+            "x": 93,
+            "y": 1182.09375,
+            "w": 57.609375,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(4) > div:nth-of-type(1) > tag:nth-of-type(2)",
+          "html": "<tag></tag>",
+          "text": "Edge AI",
+          "rect": {
+            "x": 156.609375,
+            "y": 1182.09375,
+            "w": 64.203125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(4) > div:nth-of-type(1) > tag:nth-of-type(3)",
+          "html": "<tag></tag>",
+          "text": "YOLOv11",
+          "rect": {
+            "x": 226.8125,
+            "y": 1182.09375,
+            "w": 64.203125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(4) > div:nth-of-type(1) > tag:nth-of-type(4)",
+          "html": "<tag></tag>",
+          "text": "Computer Vision",
+          "rect": {
+            "x": 93,
+            "y": 1212.59375,
+            "w": 117,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(4) > div:nth-of-type(1) > tag:nth-of-type(5)",
+          "html": "<tag></tag>",
+          "text": "IEEE",
+          "rect": {
+            "x": 216,
+            "y": 1212.59375,
+            "w": 44.40625,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(4) > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "Patent 202541075966",
+          "rect": {
+            "x": 93,
+            "y": 1293.09375,
+            "w": 158.5,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(4) > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "98.7% accuracy",
+          "rect": {
+            "x": 257.5,
+            "y": 1293.09375,
+            "w": 124.953125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(4) > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "IEEE under review",
+          "rect": {
+            "x": 93,
+            "y": 1325.59375,
+            "w": 145.078125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(5) > div:nth-of-type(1) > tag:nth-of-type(1)",
+          "html": "<tag></tag>",
+          "text": "GenAI",
+          "rect": {
+            "x": 490.328125,
+            "y": 1182.09375,
+            "w": 51,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(5) > div:nth-of-type(1) > tag:nth-of-type(2)",
+          "html": "<tag></tag>",
+          "text": "Gemini Flash",
+          "rect": {
+            "x": 547.328125,
+            "y": 1182.09375,
+            "w": 97.203125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(5) > div:nth-of-type(1) > tag:nth-of-type(3)",
+          "html": "<tag></tag>",
+          "text": "MediaPipe",
+          "rect": {
+            "x": 650.53125,
+            "y": 1182.09375,
+            "w": 77.40625,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(5) > div:nth-of-type(1) > tag:nth-of-type(4)",
+          "html": "<tag></tag>",
+          "text": "Real-time",
+          "rect": {
+            "x": 490.328125,
+            "y": 1212.59375,
+            "w": 77.40625,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(5) > div:nth-of-type(1) > tag:nth-of-type(5)",
+          "html": "<tag></tag>",
+          "text": "Safety",
+          "rect": {
+            "x": 573.734375,
+            "y": 1212.59375,
+            "w": 57.609375,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(5) > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "2nd Prize",
+          "rect": {
+            "x": 490.328125,
+            "y": 1293.09375,
+            "w": 91.390625,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(5) > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "AI Tamil Nadu + Google",
+          "rect": {
+            "x": 587.71875,
+            "y": 1293.09375,
+            "w": 178.625,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(5) > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "Privacy-preserving",
+          "rect": {
+            "x": 490.328125,
+            "y": 1325.59375,
+            "w": 151.78125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(6) > div:nth-of-type(1) > tag:nth-of-type(1)",
+          "html": "<tag></tag>",
+          "text": "AI",
+          "rect": {
+            "x": 887.65625,
+            "y": 1182.09375,
+            "w": 31.203125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(6) > div:nth-of-type(1) > tag:nth-of-type(2)",
+          "html": "<tag></tag>",
+          "text": "Sign Language",
+          "rect": {
+            "x": 924.859375,
+            "y": 1182.09375,
+            "w": 103.8125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(6) > div:nth-of-type(1) > tag:nth-of-type(3)",
+          "html": "<tag></tag>",
+          "text": "Accessibility",
+          "rect": {
+            "x": 1034.671875,
+            "y": 1182.09375,
+            "w": 103.8125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(6) > div:nth-of-type(1) > tag:nth-of-type(4)",
+          "html": "<tag></tag>",
+          "text": "PyTorch",
+          "rect": {
+            "x": 887.65625,
+            "y": 1212.59375,
+            "w": 64.203125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(6) > div:nth-of-type(1) > tag:nth-of-type(5)",
+          "html": "<tag></tag>",
+          "text": "MediaPipe",
+          "rect": {
+            "x": 957.859375,
+            "y": 1212.59375,
+            "w": 77.40625,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(6) > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "Runner-up of 47",
+          "rect": {
+            "x": 887.65625,
+            "y": 1293.09375,
+            "w": 131.65625,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(6) > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "94%+ accuracy",
+          "rect": {
+            "x": 1025.3125,
+            "y": 1293.09375,
+            "w": 118.234375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(6) > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "₹15K prize",
+          "rect": {
+            "x": 887.65625,
+            "y": 1325.59375,
+            "w": 97.5625,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(7) > div:nth-of-type(1) > tag:nth-of-type(1)",
+          "html": "<tag></tag>",
+          "text": "Applied AI",
+          "rect": {
+            "x": 93,
+            "y": 1813.59375,
+            "w": 84,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(7) > div:nth-of-type(1) > tag:nth-of-type(2)",
+          "html": "<tag></tag>",
+          "text": "Founding Engineer",
+          "rect": {
+            "x": 183,
+            "y": 1813.59375,
+            "w": 130.203125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(7) > div:nth-of-type(1) > tag:nth-of-type(3)",
+          "html": "<tag></tag>",
+          "text": "Agents",
+          "rect": {
+            "x": 319.203125,
+            "y": 1813.59375,
+            "w": 57.609375,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(7) > div:nth-of-type(1) > tag:nth-of-type(4)",
+          "html": "<tag></tag>",
+          "text": "Equity",
+          "rect": {
+            "x": 93,
+            "y": 1844.09375,
+            "w": 57.609375,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(7) > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "$6M SAFE round",
+          "rect": {
+            "x": 93,
+            "y": 1924.59375,
+            "w": 124.953125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(7) > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "Founding builder",
+          "rect": {
+            "x": 223.953125,
+            "y": 1924.59375,
+            "w": 138.375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(7) > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "Applied AI studio",
+          "rect": {
+            "x": 93,
+            "y": 1957.09375,
+            "w": 145.078125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(8) > div:nth-of-type(1) > tag:nth-of-type(1)",
+          "html": "<tag></tag>",
+          "text": "Open Source",
+          "rect": {
+            "x": 490.328125,
+            "y": 1839.59375,
+            "w": 90.609375,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(8) > div:nth-of-type(1) > tag:nth-of-type(2)",
+          "html": "<tag></tag>",
+          "text": "libp2p",
+          "rect": {
+            "x": 586.9375,
+            "y": 1839.59375,
+            "w": 57.609375,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(8) > div:nth-of-type(1) > tag:nth-of-type(3)",
+          "html": "<tag></tag>",
+          "text": "Interop Testing",
+          "rect": {
+            "x": 650.546875,
+            "y": 1839.59375,
+            "w": 117,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(8) > div:nth-of-type(1) > tag:nth-of-type(4)",
+          "html": "<tag></tag>",
+          "text": "Protocol Labs",
+          "rect": {
+            "x": 490.328125,
+            "y": 1870.09375,
+            "w": 103.8125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(8) > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "12-week cohort",
+          "rect": {
+            "x": 490.328125,
+            "y": 1950.59375,
+            "w": 124.953125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(8) > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "8 CI bugs fixed",
+          "rect": {
+            "x": 621.28125,
+            "y": 1950.59375,
+            "w": 131.65625,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(8) > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "49+ protocol combos",
+          "rect": {
+            "x": 490.328125,
+            "y": 1983.09375,
+            "w": 158.5,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(9) > div:nth-of-type(1) > tag:nth-of-type(1)",
+          "html": "<tag></tag>",
+          "text": "Python 3.14",
+          "rect": {
+            "x": 887.65625,
+            "y": 1813.59375,
+            "w": 90.609375,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(9) > div:nth-of-type(1) > tag:nth-of-type(2)",
+          "html": "<tag></tag>",
+          "text": "PEP 703",
+          "rect": {
+            "x": 984.265625,
+            "y": 1813.59375,
+            "w": 64.203125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(9) > div:nth-of-type(1) > tag:nth-of-type(3)",
+          "html": "<tag></tag>",
+          "text": "MCP",
+          "rect": {
+            "x": 1054.46875,
+            "y": 1813.59375,
+            "w": 37.8125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(9) > div:nth-of-type(1) > tag:nth-of-type(4)",
+          "html": "<tag></tag>",
+          "text": "PyPI",
+          "rect": {
+            "x": 1098.28125,
+            "y": 1813.59375,
+            "w": 44.40625,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(9) > div:nth-of-type(1) > tag:nth-of-type(5)",
+          "html": "<tag></tag>",
+          "text": "OSS",
+          "rect": {
+            "x": 1148.6875,
+            "y": 1813.59375,
+            "w": 37.8125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(9) > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "Live on PyPI",
+          "rect": {
+            "x": 887.65625,
+            "y": 1894.09375,
+            "w": 111.53125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(9) > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "242 pytest cases",
+          "rect": {
+            "x": 1005.1875,
+            "y": 1894.09375,
+            "w": 138.375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(9) > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "10× target speedup",
+          "rect": {
+            "x": 887.65625,
+            "y": 1926.59375,
+            "w": 151.78125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(10) > div:nth-of-type(1) > tag:nth-of-type(1)",
+          "html": "<tag></tag>",
+          "text": "ThingQbator",
+          "rect": {
+            "x": 93,
+            "y": 2518.78125,
+            "w": 90.609375,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(10) > div:nth-of-type(1) > tag:nth-of-type(2)",
+          "html": "<tag></tag>",
+          "text": "Cisco CSR",
+          "rect": {
+            "x": 189.609375,
+            "y": 2518.78125,
+            "w": 77.40625,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(10) > div:nth-of-type(1) > tag:nth-of-type(3)",
+          "html": "<tag></tag>",
+          "text": "Nasscom",
+          "rect": {
+            "x": 273.015625,
+            "y": 2518.78125,
+            "w": 64.203125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(10) > div:nth-of-type(1) > tag:nth-of-type(4)",
+          "html": "<tag></tag>",
+          "text": "HealthTech",
+          "rect": {
+            "x": 93,
+            "y": 2549.28125,
+            "w": 84,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(10) > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "3 ideas selected",
+          "rect": {
+            "x": 93,
+            "y": 2629.78125,
+            "w": 138.375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(10) > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "Top 125 nationwide",
+          "rect": {
+            "x": 237.375,
+            "y": 2629.78125,
+            "w": 151.78125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(10) > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "Across 2 cohorts",
+          "rect": {
+            "x": 93,
+            "y": 2662.28125,
+            "w": 138.375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(11) > div:nth-of-type(1) > tag:nth-of-type(1)",
+          "html": "<tag></tag>",
+          "text": "Microsoft",
+          "rect": {
+            "x": 490.328125,
+            "y": 2518.78125,
+            "w": 77.40625,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(11) > div:nth-of-type(1) > tag:nth-of-type(2)",
+          "html": "<tag></tag>",
+          "text": "Azure",
+          "rect": {
+            "x": 573.734375,
+            "y": 2518.78125,
+            "w": 51,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(11) > div:nth-of-type(1) > tag:nth-of-type(3)",
+          "html": "<tag></tag>",
+          "text": "AI/ML",
+          "rect": {
+            "x": 630.734375,
+            "y": 2518.78125,
+            "w": 51,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(11) > div:nth-of-type(1) > tag:nth-of-type(4)",
+          "html": "<tag></tag>",
+          "text": "Certification",
+          "rect": {
+            "x": 490.328125,
+            "y": 2549.28125,
+            "w": 103.8125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(11) > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "Renewed Nov 2025",
+          "rect": {
+            "x": 490.328125,
+            "y": 2629.78125,
+            "w": 138.375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(11) > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "AI-102 exam",
+          "rect": {
+            "x": 634.703125,
+            "y": 2629.78125,
+            "w": 104.8125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "div:nth-of-type(11) > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"highlight-pill\"></span>",
+          "text": "Industry-recognised",
+          "rect": {
+            "x": 490.328125,
+            "y": 2662.28125,
+            "w": 158.5,
+            "h": 26.5
+          },
+          "value": "11 px"
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "new-window-1j5eu",
+      "rule": "new-window",
+      "title": "A link opens a new window without saying so",
+      "weight": "look",
+      "who": "people who listen to the page, anyone who uses Back",
+      "by": [
+        "flow"
+      ],
+      "measured": "target=\"_blank\", and the words do not say so",
+      "limit": "said before it happens",
+      "source": "WCAG 2.2, 3.2.5 (AAA) https://www.w3.org/WAI/WCAG22/Understanding/change-on-request",
+      "fix": "Add “(opens in a new tab)” to the link, or drop target=\"_blank\".",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div:nth-of-type(1) > a",
+          "html": "<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.linkedin.com/posts/keerthivasansv_ai-web3-degov-…\" class=\"source-link\"></a>",
+          "text": "View Details arrow_forward",
+          "rect": {
+            "x": 73,
+            "y": 992.78125,
+            "w": 134.890625,
+            "h": 39
+          }
+        },
+        {
+          "selector": "main > div > div:nth-of-type(2) > a",
+          "html": "<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.linkedin.com/posts/asai-coimbatore_aiinnovation-…\" class=\"source-link\"></a>",
+          "text": "View Details arrow_forward",
+          "rect": {
+            "x": 470.328125,
+            "y": 997.09375,
+            "w": 134.890625,
+            "h": 39
+          }
+        },
+        {
+          "selector": "div:nth-of-type(3) > a",
+          "html": "<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/Keerthivasan-Venkitajalam/competitor-inte…\" class=\"source-link\"></a>",
+          "text": "View Details arrow_forward",
+          "rect": {
+            "x": 867.65625,
+            "y": 953.71875,
+            "w": 134.890625,
+            "h": 39
+          }
+        },
+        {
+          "selector": "div:nth-of-type(4) > a",
+          "html": "<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.linkedin.com/posts/keerthivasansv_after-a-brief-…\" class=\"source-link\"></a>",
+          "text": "View Details arrow_forward",
+          "rect": {
+            "x": 73,
+            "y": 1611.21875,
+            "w": 134.890625,
+            "h": 39
+          }
+        },
+        {
+          "selector": "div:nth-of-type(5) > a",
+          "html": "<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/Keerthivasan-Venkitajalam/Kavalan-Lite\" class=\"source-link\"></a>",
+          "text": "View Details arrow_forward",
+          "rect": {
+            "x": 470.328125,
+            "y": 1654.59375,
+            "w": 134.890625,
+            "h": 39
+          }
+        },
+        {
+          "selector": "div:nth-of-type(6) > a",
+          "html": "<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.linkedin.com/posts/keerthivasansv_our-team-thuda…\" class=\"source-link\"></a>",
+          "text": "View Details arrow_forward",
+          "rect": {
+            "x": 867.65625,
+            "y": 1611.21875,
+            "w": 134.890625,
+            "h": 39
+          }
+        },
+        {
+          "selector": "div:nth-of-type(7) > a",
+          "html": "<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.linkedin.com/in/keerthivasansv/\" class=\"source-link\"></a>",
+          "text": "View Details arrow_forward",
+          "rect": {
+            "x": 73,
+            "y": 2286.09375,
+            "w": 134.890625,
+            "h": 39
+          }
+        },
+        {
+          "selector": "div:nth-of-type(8) > a",
+          "html": "<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://github.com/libp2p/unified-testing\" class=\"source-link\"></a>",
+          "text": "View Details arrow_forward",
+          "rect": {
+            "x": 470.328125,
+            "y": 2333.78125,
+            "w": 134.890625,
+            "h": 39
+          }
+        },
+        {
+          "selector": "div:nth-of-type(9) > a",
+          "html": "<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://pypi.org/project/siof/\" class=\"source-link\"></a>",
+          "text": "View Details arrow_forward",
+          "rect": {
+            "x": 867.65625,
+            "y": 2255.59375,
+            "w": 134.890625,
+            "h": 39
+          }
+        },
+        {
+          "selector": "div:nth-of-type(10) > a",
+          "html": "<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.linkedin.com/posts/keerthivasansv_certificate-of…\" class=\"source-link\"></a>",
+          "text": "View Details arrow_forward",
+          "rect": {
+            "x": 73,
+            "y": 2969.59375,
+            "w": 134.890625,
+            "h": 39
+          }
+        },
+        {
+          "selector": "div:nth-of-type(11) > a",
+          "html": "<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.linkedin.com/in/keerthivasansv/\" class=\"source-link\"></a>",
+          "text": "View Details arrow_forward",
+          "rect": {
+            "x": 470.328125,
+            "y": 2926.21875,
+            "w": 134.890625,
+            "h": 39
+          }
+        },
+        {
+          "selector": "span > a:nth-of-type(2)",
+          "html": "<a href=\"index.html\" target=\"_blank\" title=\"rss\"></a>",
+          "text": "rss",
+          "rect": {
+            "x": 899.8125,
+            "y": 3176.59375,
+            "w": 18,
+            "h": 24
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "type-near-1d3jb",
+      "rule": "type-near",
+      "title": "A text size used once or twice, next to one used everywhere",
+      "weight": "look",
+      "who": "everyone",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "14.8 px here, 14 px in 22 other places",
+      "limit": "one size for one job",
+      "source": "Our own limit, not a standard",
+      "fix": "Use 14 px here too.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "a > div > span:nth-of-type(2)",
+          "html": "<span class=\"logo__text\"></span>",
+          "text": "cd /feats",
+          "rect": {
+            "x": 181.328125,
+            "y": 69.71875,
+            "w": 79.921875,
+            "h": 22.1875
+          }
+        },
+        {
+          "selector": "#ist-time",
+          "html": "<span id=\"ist-time\"></span>",
+          "text": "29 Dec 2026, 03:31:52 pm IST (GMT+5:30)",
+          "rect": {
+            "x": 969.6875,
+            "y": 4,
+            "w": 300.3125,
+            "h": 18
+          },
+          "value": "12 px here, 11 px in 83 other places"
+        },
+        {
+          "selector": "main > span",
+          "html": "<span class=\"page-eyebrow\"></span>",
+          "text": "// WINS & RECOGNITIONS",
+          "rect": {
+            "x": 32,
+            "y": 184,
+            "w": 1216,
+            "h": 19.5
+          },
+          "value": "13 px here, 14 px in 22 other places"
+        },
+        {
+          "selector": "footer > div > div > span",
+          "html": "<span></span>",
+          "text": "© 2026 • Keerthivasan (Keerthivasan S V) Venkitajalam •",
+          "rect": {
+            "x": 362.1875,
+            "y": 3176.59375,
+            "w": 555.625,
+            "h": 24
+          },
+          "value": "16 px here, 15 px in 11 other places"
+        },
+        {
+          "selector": "span > a:nth-of-type(1)",
+          "html": "<a href=\"index.html\"></a>",
+          "text": "Keerthivasan (Keerthivasan S V) Venkitajalam",
+          "rect": {
+            "x": 448.59375,
+            "y": 3176.59375,
+            "w": 422.40625,
+            "h": 24
+          },
+          "value": "16 px here, 15 px in 11 other places"
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "same-words-1qpgx",
+      "rule": "same-words",
+      "title": "The same words lead to different places",
+      "weight": "look",
+      "who": "people who listen to the page, anyone scanning",
+      "by": [
+        "flow"
+      ],
+      "measured": "10 links read “view details arrow_forward” and go to 10 addresses",
+      "limit": "one name for one place",
+      "source": "WCAG 2.2, 2.4.4 https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
+      "fix": "Add what each one is about to its words.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div:nth-of-type(1) > a",
+          "html": "<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.linkedin.com/posts/keerthivasansv_ai-web3-degov-…\" class=\"source-link\"></a>",
+          "text": "View Details arrow_forward",
+          "rect": {
+            "x": 73,
+            "y": 992.78125,
+            "w": 134.890625,
+            "h": 39
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "family-count-11up9",
+      "rule": "family-count",
+      "title": "Many font families",
+      "weight": "look",
+      "who": "everyone",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "4 families: JetBrains Mono (84), Fira Code (34), Inter (23), Material Icons (11)",
+      "limit": "3 families",
+      "source": "Our own limit, not a standard",
+      "fix": "Material Icons is used in 11 places. Use one of the others there.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "div:nth-of-type(1) > a > i",
+          "html": "<i class=\"material-icons\"></i>",
+          "text": "arrow_forward",
+          "rect": {
+            "x": 177.890625,
+            "y": 1004.78125,
+            "w": 15,
+            "h": 15
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "type-count-0fqv8",
+      "rule": "type-count",
+      "title": "Many different text sizes",
+      "weight": "look",
+      "who": "everyone",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "12 sizes: 11 px (83), 14 px (22), 20 px (11), 15 px (11), 11.2 px (10), 12.5 px (8), 16 px (2), 14.8 px (1), 12 px (1), 13 px (1), 60 px (1), 18 px (1)",
+      "limit": "8 sizes",
+      "source": "Our own limit, not a standard",
+      "fix": "Start with the sizes used least: 13 px, 60 px, 18 px.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "main > p",
+          "html": "<p class=\"page-subtitle\"></p>",
+          "text": "Hackathon wins, patents, publications. The work that earned them.",
+          "rect": {
+            "x": 320,
+            "y": 321.5,
+            "w": 640,
+            "h": 55.78125
+          }
+        }
+      ],
+      "opinions": []
+    }
+  ],
+  "objected": [
+    {
+      "id": "target-small-1v8lj",
+      "rule": "target-small",
+      "title": "A small target with another one close by",
+      "weight": "slows",
+      "who": "people with one thumb free, or a tremor",
+      "by": [
+        "persona"
+      ],
+      "measured": "18 × 26 px, with “Keerthivasan (Keerthivasan S …” 0 px from its middle",
+      "limit": "24 × 24 px, or 12 px clear around the middle",
+      "source": "WCAG 2.2, 2.5.8 https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum",
+      "fix": "Give it padding until it is 24 px or more each way. 44 px is easier.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "span > a:nth-of-type(2)",
+          "html": "<a href=\"index.html\" target=\"_blank\" title=\"rss\"></a>",
+          "text": "rss",
+          "rect": {
+            "x": 899.8125,
+            "y": 3176.59375,
+            "w": 18,
+            "h": 24
+          }
+        }
+      ],
+      "opinions": [
+        {
+          "by": "flow",
+          "verdict": "objects",
+          "how": "looked for another way there",
+          "measured": "a larger link goes to the same address: span > a:nth-of-type(1)"
+        }
+      ]
+    }
+  ],
+  "unjudged": [
+    {
+      "by": "aesthetic",
+      "what": "Whether it looks good",
+      "why": "That is taste. This reviewer reports counts and outliers."
+    },
+    {
+      "by": "flow",
+      "what": "Where a click leads",
+      "why": "Safe buttons were pressed for dialogs and messages only. Links are not followed and no form is filled in."
+    },
+    {
+      "by": "flow",
+      "what": "Links to other pages",
+      "why": "They are not opened. Only links inside this page are followed."
+    },
+    {
+      "by": "accessibility",
+      "what": "Whether descriptions and labels are true",
+      "why": "It can tell that alt text exists and is not a file name. To ask whether it fits, run it with --model."
+    }
+  ],
+  "looked": {
+    "aesthetic": [
+      "text sizes and families, colours closer than the eye can tell, gaps and edges between neighbours, line length and line height"
+    ],
+    "flow": [
+      "the main action (no filled button in the first view), 20 controls, links on this page, form labels and types"
+    ],
+    "accessibility": [
+      "contrast of 145 pieces of text, 132 of them from pixels",
+      "names, headings, landmarks, language, tables, lists, and the focus style of 19 controls"
+    ],
+    "persona": [
+      "colour as the only difference, and words that point by colour or place",
+      "400% zoom (320 × 256 px)",
+      "wider letter, word and line spacing",
+      "size and distance of targets on a 375 px phone",
+      "what still moves after asking for less motion",
+      "the pixels behind 4 pieces of text",
+      "0 safe buttons pressed, 0 of them opening a dialog, and 0 mouse menus tried with the keyboard",
+      "20 real presses of Tab, all the way round"
+    ]
+  }
+}

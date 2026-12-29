@@ -7,6 +7,8 @@ Pin up a web page. Four reviewers measure it together, check each other and agre
   <img src="docs/wall-light.png" alt="A rowing club’s web page with the marks of four reviewers on it: red rings, black arrows, blue dimension lines and green dashed boxes, with numbers. Next to it the list they agreed on. 3 stop someone, 6 slow someone down, 7 are worth a look.">
 </picture>
 
+[![The one minute film: seven pages of a website pinned to a wall and marked in four colours](promo/film/poster.jpg)](promo/film/critwall.mp4)
+
 ```bash
 npx github:Keerthivasan-Venkitajalam/critwall https://example.org
 ```
@@ -111,8 +113,9 @@ There is no figure for “UX problems found”. Nobody has an agreed answer shee
 ## What it does not do
 
 - Judge taste, or whether a page fits its brand.
+- Always get contrast right where it has to read it from the pixels, as with see-through backgrounds. A grey that passes has been reported as failing. Such findings say “from pixels”: check them.
 - Replace people who use a screen reader, or any test with real people.
-- Click, type, or send a form. That could change real data, so what comes after a click is not reviewed.
+- Change real data. It never types or sends a form, and presses nothing unless you ask with `--interact`. Then it presses on a sealed copy of the page, from which nothing is sent.
 - Sign in. It sees what a stranger sees.
 - Follow links to other pages. One page, one visit.
 

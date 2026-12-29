@@ -9,3 +9,4 @@ bench/pages/
 sbom.cdx.json
 *.log
 dist-site/
+build/

@@ -1,0 +1,264 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}
+@font-face{font-family:Draft;src:url(/fonts/routed-gothic.woff2)}@font-face{font-family:Read;src:url(/fonts/atkinson-next.woff2);font-weight:200 800}@font-face{font-family:Mono;src:url(/fonts/atkinson-mono.woff2);font-weight:200 800}</style>
+<canvas id="c" width="1080" height="1080"></canvas>
+<script type="module">
+import { END, FPS, in_, LINES, STROKES, T } from './lines.mjs';
+const x = document.getElementById('c').getContext('2d');
+const shots = await (await fetch('/shots/shots.json')).json();
+const load = (n) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = `/shots/${n}.png`; });
+// The wall: where each print hangs (centre, width, tilt in degrees), and how many marks its page got.
+const HANG = {
+  index: [0, 0, 640, -1.2, 13, 'front page'], home: [730, -18, 640, 0.9, 13, 'home'], about: [1460, 8, 640, -0.7, 21, 'about'],
+  projects: [-6, 560, 640, 0.8, 66, 'projects'], feats: [724, 548, 640, -1.1, 32, 'accomplishments'], resume: [1466, 566, 640, 0.6, 12, 'resume'],
+  terminal: [0, 1124, 640, -0.6, 17, 'terminal'], close: [730, 1134, 640, 1.0, 0, 'front page, up close'], zoom: [1462, 1170, 250, -1.4, 0, 'projects, on a phone'],
+};
+const img = {};
+for (const n of Object.keys(HANG)) img[n] = await load(n);
+await document.fonts.load('20px Draft'); await document.fonts.load('600 20px Read'); await document.fonts.load('500 20px Mono');
+
+const clamp = (v) => Math.max(0, Math.min(1, v));
+const ease = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
+const size = (n) => [HANG[n][2], (HANG[n][2] * shots[n].h) / shots[n].w];
+/** A spot on a page, in the wall's measure. */
+function spot(n, r) {
+  const [cx, cy, w, tilt] = HANG[n];
+  const [, h] = size(n);
+  const k = w / shots[n].w;
+  const a = (tilt * Math.PI) / 180;
+  const [dx, dy] = [(r.x + r.w / 2) * k - w / 2, (r.y + r.h / 2) * k - h / 2];
+  return { x: cx + dx * Math.cos(a) - dy * Math.sin(a), y: cy + dx * Math.sin(a) + dy * Math.cos(a), w: r.w * k, h: r.h * k };
+}
+const trap = spot('terminal', shots.terminal.boxes.trap[0]);
+const [one, two] = shots.close.boxes.grey;
+const grey = spot('close', { x: one.x, y: one.y, w: two.x + two.w - one.x, h: Math.max(one.h, two.h) });
+const shows = spot('about', shots.about.boxes.name[0]);
+
+// ---------- the camera: one take, never a cut. [time, centre x, centre y, width seen]
+const wall = [730, 620, 2300];
+const CAM = [
+  [0, 730, 600, 2460], [T.open.to, ...wall], [T.walk.to, 730, 560, 2160], [T.four.from + 0.3, ...wall], [T.four.to, 730, 640, 2240],
+  [T.in.from + 1.1, trap.x, trap.y - 90, 640], [T.out.to, trap.x, trap.y - 40, 500], [T.grey.from + 1.1, grey.x + 30, grey.y + 80, 460], [T.grey.to, grey.x + 34, grey.y + 80, 440],
+  [T.name.from + 1.2, shows.x + 110, shows.y + 120, 520], [T.name.to, shows.x + 112, shows.y + 120, 490],
+  [T.zoom.from + 1.1, 1462, 1190, 620], [T.zoom.to, 1462, 1190, 590], [T.every.from + 1.4, ...wall], [T.end.from, 730, 620, 2420], [END, 730, 620, 2560],
+];
+function camera(t) {
+  let i = 0;
+  while (i < CAM.length - 2 && t > CAM[i + 1][0]) i++;
+  const [a, b] = [CAM[i], CAM[i + 1]];
+  const k = ease((t - a[0]) / Math.max(0.01, b[0] - a[0]));
+  // Widths change by proportion, so a long way in does not rush at the end.
+  return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k, a[3] * (b[3] / a[3]) ** k];
+}
+
+// ---------- the wall itself
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const grain = new OffscreenCanvas(512, 512);
+{
+  const g = grain.getContext('2d');
+  g.fillStyle = '#b9b2a6'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 9000; i++) { g.fillStyle = rnd() > 0.5 ? 'rgba(255,250,240,.16)' : 'rgba(60,48,35,.13)'; const s = 0.6 + rnd() * 2.2; g.fillRect(rnd() * 512, rnd() * 512, s, s); }
+}
+const plaster = x.createPattern(grain, 'repeat');
+
+function tape(cx, cy, w, tilt) {
+  x.save(); x.translate(cx, cy); x.rotate(tilt);
+  x.fillStyle = 'rgba(233,219,176,.86)'; x.shadowColor = 'rgba(0,0,0,.18)'; x.shadowBlur = 4; x.shadowOffsetY = 1;
+  x.beginPath(); x.moveTo(-w / 2, -12);
+  for (let i = 0; i <= 8; i++) x.lineTo(-w / 2 + (w * i) / 8, -12 + (i % 2) * 1.5);
+  for (let j = 0; j <= 4; j++) x.lineTo(w / 2 + (j % 2) * 4, -12 + j * 6);
+  x.lineTo(-w / 2, 12);
+  for (let j = 4; j >= 0; j--) x.lineTo(-w / 2 - (j % 2) * 4, -12 + j * 6);
+  x.fill(); x.restore();
+}
+function print(n, t, i) {
+  const [cx, cy, w, tilt, , label] = HANG[n];
+  const [, h] = size(n);
+  const up = ease((t - (in_('walk', 0) - 0.2 + i * 0.12)) / 0.4);
+  x.save(); x.translate(cx, cy); x.rotate((tilt * Math.PI) / 180);
+  x.shadowColor = 'rgba(30,20,10,.42)'; x.shadowBlur = 26; x.shadowOffsetY = 14;
+  x.fillStyle = '#fbf8f1'; x.fillRect(-w / 2 - 10, -h / 2 - 10, w + 20, h + 46);
+  x.shadowColor = 'transparent';
+  x.drawImage(img[n], -w / 2, -h / 2, w, h);
+  x.fillStyle = '#2a2723'; x.font = '19px Draft'; x.textAlign = 'left'; x.fillText(label, -w / 2 + 2, h / 2 + 27);
+  x.restore();
+  if (up > 0) { x.globalAlpha = up; tape(cx, cy - h / 2 - 12 - (1 - up) * 30, Math.min(110, w * 0.4), (i % 2 ? 1 : -1) * 0.05); x.globalAlpha = 1; }
+}
+
+// ---------- the grease pencils
+const INK = { aesthetic: '#2f7cf6', flow: '#f2a50c', access: '#ef3b2c', persona: '#12a86b' };
+/** A hand-drawn line along points, up to part `p` of its length. */
+function pencil(points, p, colour, wide, dash) {
+  if (p <= 0) return;
+  const all = [];
+  for (let i = 0; i < points.length - 1; i++) {
+    const [a, b] = [points[i], points[i + 1]];
+    const n = Math.max(2, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 7));
+    for (let k = 0; k < n; k++) all.push([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]);
+  }
+  all.push(points.at(-1));
+  const upto = Math.max(2, Math.ceil(all.length * clamp(p)));
+  for (const [off, alpha, lw] of [[0, 0.95, wide], [wide * 0.34, 0.45, wide * 0.55]]) {
+    x.beginPath(); x.strokeStyle = colour; x.globalAlpha = alpha; x.lineWidth = lw; x.lineCap = 'round'; x.lineJoin = 'round';
+    x.setLineDash(dash ?? []);
+    for (let i = 0; i < upto; i++) {
+      const [px, py] = all[i];
+      const j = Math.sin(i * 0.9 + off) * wide * 0.16 + Math.sin(i * 0.23 + off * 2) * wide * 0.3;
+      i ? x.lineTo(px + j + off, py - j + off) : x.moveTo(px + off, py + off);
+    }
+    x.stroke();
+  }
+  x.globalAlpha = 1; x.setLineDash([]);
+}
+const oval = (cx, cy, rx, ry, turns = 1.12) => Array.from({ length: 60 }, (_, i) => { const a = -2.4 + (i / 59) * Math.PI * 2 * turns; const s = 1 + (i / 59) * 0.05; return [cx + Math.cos(a) * rx * s, cy + Math.sin(a) * ry * s]; });
+const box = (cx, cy, w, h) => [[cx - w / 2, cy - h / 2], [cx + w / 2, cy - h / 2 - 2], [cx + w / 2 + 2, cy + h / 2], [cx - w / 2 - 2, cy + h / 2 + 2], [cx - w / 2 + 1, cy - h / 2 - 5]];
+const part = (id, t) => { const s = STROKES.find((q) => q.id === id); return clamp((t - s.at) / s.long); };
+
+/** A card taped to the wall with what was measured. `w` is in the wall's measure; k scales its lettering. */
+function card(cx, cy, k, when, t, colour, rows) {
+  const a = ease((t - when) / 0.35);
+  if (a <= 0 ) return;
+  x.save(); x.translate(cx, cy + (1 - a) * 14 * k); x.scale(k, k); x.rotate(-0.012); x.globalAlpha = a;
+  const fonts = { head: '30px Draft', big: '500 27px Mono', small: '400 19px Read' };
+  const high = { head: 40, big: 36, small: 28 };
+  let w = 0;
+  for (const [f, s] of rows) { x.font = fonts[f]; w = Math.max(w, x.measureText(s).width); }
+  w += 44;
+  const h = rows.reduce((n, [f]) => n + high[f], 0) + 28;
+  x.shadowColor = 'rgba(20,12,4,.45)'; x.shadowBlur = 18; x.shadowOffsetY = 8; x.fillStyle = '#fdfaf2'; x.fillRect(-w / 2, -h / 2, w, h); x.shadowColor = 'transparent';
+  x.fillStyle = colour; x.fillRect(-w / 2, -h / 2, 8, h);
+  let y = -h / 2 + 12;
+  x.textAlign = 'left'; x.textBaseline = 'top';
+  for (const [f, s] of rows) { x.font = fonts[f]; x.fillStyle = f === 'small' ? '#5d574d' : '#1d1a16'; x.fillText(s, -w / 2 + 24, y); y += high[f]; }
+  x.textBaseline = 'alphabetic';
+  x.restore();
+}
+
+function marks(t) {
+  // The four show their hands, on the whole wall. These fade before the camera goes in.
+  const first = 1 - ease((t - T.in.from) / 0.8);
+  if (first > 0) {
+    x.save(); x.globalAlpha = first;
+    const L = part('look', t);
+    pencil([[-270, -10], [120, -14]], L, INK.aesthetic, 12); pencil([[-270, -38], [-270, 18]], L * 3 - 2, INK.aesthetic, 12); pencil([[120, -42], [120, 14]], L * 3 - 2, INK.aesthetic, 12);
+    const F = part('flow', t);
+    pencil([[640, -140], [760, -70], [900, 10], [1010, 130], [800, 440], [736, 505]], F, INK.flow, 12); pencil([[800, 478], [732, 508], [736, 432]], F * 4 - 3, INK.flow, 12);
+    pencil(oval(725, 640, 230, 120), part('hear', t), INK.access, 12);
+    pencil(box(0, 1124, 470, 330), part('keys', t), INK.persona, 12, [34, 24]);
+    x.restore();
+  }
+  // Tab goes in and does not come out.
+  pencil(box(trap.x, trap.y, trap.w + 18, trap.h + 14), part('box', t), INK.persona, 4, [13, 9]);
+  const loop = part('loop', t);
+  if (loop > 0) {
+    const around = oval(trap.x, trap.y, trap.w / 2 + 40, 52, 2.6);
+    pencil(around, loop, INK.persona, 4.5);
+    const n = Math.floor((around.length - 1) * loop);
+    const [p, q] = [around[Math.max(0, n - 1)], around[n]];
+    const a = Math.atan2(q[1] - p[1], q[0] - p[0]);
+    pencil([[q[0] - 16 * Math.cos(a - 0.6), q[1] - 16 * Math.sin(a - 0.6)], q, [q[0] - 16 * Math.cos(a + 0.6), q[1] - 16 * Math.sin(a + 0.6)]], 1, INK.persona, 4.5);
+  }
+  if (t > T.in.from + 0.8 && t < T.grey.from) {
+    // The keys being tried. Each goes down and nothing moves.
+    const tries = ['Tab', 'Tab', 'Tab', 'Shift + Tab', 'Tab', 'Shift + Tab', 'Tab', 'Tab'];
+    const i = Math.floor((t - T.in.from - 0.8) / 0.55);
+    if (i >= 0 && i < tries.length) {
+      const down = ((t - T.in.from - 0.8) % 0.55) < 0.18 ? 3 : 0;
+      x.save(); x.translate(trap.x, trap.y - 118);
+      x.font = '26px Draft'; const w = x.measureText(tries[i]).width + 40;
+      x.fillStyle = '#8d867a'; x.beginPath(); x.roundRect(-w / 2, -22 + 6, w, 46, 9); x.fill();
+      x.fillStyle = '#fdfaf2'; x.beginPath(); x.roundRect(-w / 2, -24 + down, w, 46, 9); x.fill();
+      x.fillStyle = '#1d1a16'; x.textAlign = 'center'; x.fillText(tries[i], 0, 8 + down);
+      x.restore();
+    }
+  }
+  card(trap.x, trap.y - 188, 0.6, T.out.from + 1.6, t, INK.persona, [['head', 'The keyboard gets stuck'], ['small', 'measured: 12 presses of Tab stay here'], ['small', 'limit: Tab moves on  (WCAG 2.2, 2.1.2)']]);
+
+  pencil(oval(grey.x, grey.y, grey.w / 2 + 7, grey.h / 2 + 10), part('ring', t), INK.access, 3.5);
+  card(grey.x + 40, grey.y + 130, 0.66, T.grey.from + 1.5, t, INK.access, [['big', '4.42 : 1'], ['small', '#7a7367 on #faf8f3, 12 px. The limit is 4.5 : 1'], ['small', 'fix: #787165 on the same background gives 4.54 : 1']]);
+
+  pencil(box(shows.x, shows.y, shows.w + 10, shows.h + 8), part('shows', t), INK.access, 3.5);
+  const called = part('called', t);
+  pencil([[shows.x, shows.y + shows.h / 2 + 8], [shows.x + 30, shows.y + 62], [shows.x + 66, shows.y + 100]], called, INK.access, 3.5);
+  card(shows.x + 112, shows.y + 150, 0.72, in_('name', 0.36), t, INK.access, [['small', 'shows'], ['big', 'cd about'], ['small', 'a screen reader is told'], ['big', 'About page']]);
+
+  const cross = part('cross', t);
+  pencil([[1348, 1010], [1576, 1330]], cross * 2, INK.persona, 8); pencil([[1576, 1006], [1346, 1334]], cross * 2 - 1, INK.persona, 8);
+  card(1462, 1262, 0.66, T.zoom.from + 2.0, t, INK.persona, [['big', 'user-scalable=no'], ['small', 'limit: zoom to 200% at the least']]);
+
+  // The last look: how many marks each page got.
+  Object.entries(HANG).filter(([, v]) => v[4]).forEach(([n, [cx, cy, w, , count]], i) => {
+    const a = ease((t - T.every.from - 1.3 - i * 0.16) / 0.3);
+    if (a <= 0) return;
+    const [, h] = size(n);
+    x.save(); x.translate(cx + w / 2 - 26, cy - h / 2 + 20); x.scale(1.4 - 0.4 * a, 1.4 - 0.4 * a); x.globalAlpha = a;
+    x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 12; x.shadowOffsetY = 5; x.fillStyle = '#ffd43b'; x.beginPath(); x.arc(0, 0, 54, 0, 7); x.fill(); x.shadowColor = 'transparent';
+    x.fillStyle = '#1d1a16'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '58px Draft'; x.fillText(String(count), 0, 3);
+    x.restore();
+  });
+  x.textBaseline = 'alphabetic';
+}
+
+// ---------- what stays on the glass: the pencils, the words, the end
+function pencils(t) {
+  const names = [['aesthetic', 'Aesthetic'], ['flow', 'UX flow'], ['access', 'Accessibility'], ['persona', 'Persona']];
+  names.forEach(([who, name], i) => {
+    const come = ease((t - in_('walk', 0.35) - i * 0.18) / 0.5) * (1 - ease((t - T.end.from) / 0.5));
+    if (come <= 0) return;
+    const busy = STROKES.some((s) => s.who === who && t >= s.at && t < s.at + s.long);
+    const px = 36 + i * 134;
+    x.save(); x.translate(px, 20 - (1 - come) * 120 + (busy ? 16 : 0));
+    x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 8; x.shadowOffsetY = 4;
+    x.fillStyle = INK[who]; x.beginPath(); x.roundRect(0, -24, 120, 76, 12); x.fill(); x.shadowColor = 'transparent';
+    x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = '600 17px Read'; x.fillText(name, 60, 35);
+    x.restore();
+  });
+}
+function words(t) {
+  const l = LINES.find((q) => t >= T[q.id].from - 0.1 && t < T[q.id].to + 0.3);
+  if (!l || l.id === 'end') return;
+  const a = Math.min(ease((t - T[l.id].from + 0.1) / 0.2), ease((T[l.id].to + 0.3 - t) / 0.2));
+  x.font = '600 40px Read';
+  const rows = [''];
+  for (const w of l.text.split(' ')) { const next = (rows.at(-1) + ' ' + w).trim(); if (x.measureText(next).width > 940 && rows.at(-1)) rows.push(w); else rows[rows.length - 1] = next; }
+  const h = rows.length * 52 + 30;
+  const w = Math.max(...rows.map((r) => x.measureText(r).width)) + 56;
+  x.save(); x.globalAlpha = a; x.translate(540, 1052 - h);
+  x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 16; x.shadowOffsetY = 6; x.fillStyle = 'rgba(22,20,17,.94)'; x.fillRect(-w / 2, 0, w, h); x.shadowColor = 'transparent';
+  x.fillStyle = '#fbf8f1'; x.textAlign = 'center'; rows.forEach((r, i) => x.fillText(r, 0, 53 + i * 52));
+  x.restore();
+}
+function end(t) {
+  const a = ease((t - T.end.from) / 0.7);
+  if (a <= 0) return;
+  x.fillStyle = `rgba(20,17,13,${a * 0.62})`; x.fillRect(0, 0, 1080, 1080);
+  x.save(); x.translate(540, 540 + (1 - a) * 40); x.rotate(-0.008); x.globalAlpha = a;
+  x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 40; x.shadowOffsetY = 18; x.fillStyle = '#fdfaf2'; x.fillRect(-470, -270, 940, 540); x.shadowColor = 'transparent';
+  tape(0, -270, 170, 0.02);
+  x.fillStyle = '#1d1a16'; x.textAlign = 'center';
+  x.font = '132px Draft'; x.fillText('critwall', 0, -90);
+  const k = clamp((t - T.end.from - 0.5) / 0.8);
+  [['aesthetic', -270], ['flow', -90], ['access', 90], ['persona', 270]].forEach(([who, at]) => pencil([[at - 70, -48], [at + 70, -52]], k, INK[who], 11));
+  x.font = '400 36px Read'; x.fillText('One command, in the browser you already have.', 0, 30);
+  x.fillStyle = '#1d1a16'; x.fillRect(-430, 78, 860, 106);
+  x.fillStyle = '#fbf8f1'; x.font = '500 22px Mono'; x.fillText('npx github:Keerthivasan-Venkitajalam/critwall <address>', 0, 140);
+  x.fillStyle = '#5d574d'; x.font = '400 24px Read'; x.fillText('No account and no key. It measures one page at a time.', 0, 232);
+  x.restore();
+}
+
+window.seek = (f) => {
+  const t = f / FPS;
+  const [cx, cy, w] = camera(t);
+  const k = 1080 / w;
+  x.setTransform(k, 0, 0, k, 540 - cx * k, 540 - cy * k);
+  x.fillStyle = plaster; x.fillRect(cx - w, cy - w, w * 2, w * 2);
+  Object.keys(HANG).forEach((n, i) => print(n, t, i));
+  marks(t);
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  const light = x.createRadialGradient(330, 200, 100, 540, 540, 900);
+  light.addColorStop(0, 'rgba(255,240,210,.10)'); light.addColorStop(0.55, 'rgba(0,0,0,0)'); light.addColorStop(1, 'rgba(25,15,5,.34)');
+  x.fillStyle = light; x.fillRect(0, 0, 1080, 1080);
+  pencils(t); words(t); end(t);
+};
+window.ready = true;
+</script>

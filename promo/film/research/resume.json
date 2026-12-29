@@ -1,0 +1,522 @@
+{
+  "tool": "critwall",
+  "version": "1.0.0",
+  "page": "https://www.keerthivasan.site/resume",
+  "title": "Resume · Keerthivasan S V (Keerthivasan Venkitajalam) | AI Engineer at Amrita, Patent Holder",
+  "when": "2026-12-29T10:02:41.017Z",
+  "how": "browser",
+  "took": 3354,
+  "findings": [
+    {
+      "id": "label-in-name-086v6",
+      "rule": "label-in-name",
+      "title": "The spoken name leaves out the words on the button",
+      "weight": "slows",
+      "who": "people who control the page by voice",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "shows “kvas@portfolio:~$ cd about”, is called “About page”",
+      "limit": "the shown words, somewhere in the name",
+      "source": "WCAG 2.2, 2.5.3 https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
+      "fix": "Start the aria-label with “kvas@portfolio:~$ cd about”, or drop it.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "li:nth-of-type(1) > a",
+          "html": "<a href=\"./about.html\" class=\"nav-link terminal-style\" data-text=\"About\" aria-label=\"About page\"></a>",
+          "text": "KVaS@portfolio:~$ cd about",
+          "rect": {
+            "x": 292.140625,
+            "y": 67.453125,
+            "w": 203.1875,
+            "h": 29.71875
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "label-in-name-0fljl",
+      "rule": "label-in-name",
+      "title": "The spoken name leaves out the words on the button",
+      "weight": "slows",
+      "who": "people who control the page by voice",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "shows “kvas@portfolio:~$ cd resume”, is called “Resume page”",
+      "limit": "the shown words, somewhere in the name",
+      "source": "WCAG 2.2, 2.5.3 https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
+      "fix": "Start the aria-label with “kvas@portfolio:~$ cd resume”, or drop it.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "li:nth-of-type(4) > a",
+          "html": "<a href=\"./resume.html\" class=\"nav-link terminal-style active\" data-text=\"Resume\" aria-label=\"Resume page\"></a>",
+          "text": "KVaS@portfolio:~$ cd resume",
+          "rect": {
+            "x": 939.171875,
+            "y": 66.953125,
+            "w": 210.6875,
+            "h": 30.71875
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "label-in-name-0mgf6",
+      "rule": "label-in-name",
+      "title": "The spoken name leaves out the words on the button",
+      "weight": "slows",
+      "who": "people who control the page by voice",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "shows “kvas@portfolio:~$ cd projects”, is called “Projects page”",
+      "limit": "the shown words, somewhere in the name",
+      "source": "WCAG 2.2, 2.5.3 https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
+      "fix": "Start the aria-label with “kvas@portfolio:~$ cd projects”, or drop it.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "li:nth-of-type(2) > a",
+          "html": "<a href=\"./projects.html\" class=\"nav-link terminal-style\" data-text=\"Projects\" aria-label=\"Projects page\"></a>",
+          "text": "KVaS@portfolio:~$ cd projects",
+          "rect": {
+            "x": 500.328125,
+            "y": 67.453125,
+            "w": 225.65625,
+            "h": 29.71875
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "label-in-name-0wdyg",
+      "rule": "label-in-name",
+      "title": "The spoken name leaves out the words on the button",
+      "weight": "slows",
+      "who": "people who control the page by voice",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "shows “kvas@portfolio:~$ bash”, is called “Terminal page”",
+      "limit": "the shown words, somewhere in the name",
+      "source": "WCAG 2.2, 2.5.3 https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
+      "fix": "Start the aria-label with “kvas@portfolio:~$ bash”, or drop it.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "li:nth-of-type(5) > a",
+          "html": "<a href=\"./terminal.html\" class=\"nav-link terminal-style\" data-text=\"Terminal\" aria-label=\"Terminal page\"></a>",
+          "text": "KVaS@portfolio:~$ bash",
+          "rect": {
+            "x": 1154.859375,
+            "y": 67.453125,
+            "w": 173.234375,
+            "h": 29.71875
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "label-in-name-1c8sq",
+      "rule": "label-in-name",
+      "title": "The spoken name leaves out the words on the button",
+      "weight": "slows",
+      "who": "people who control the page by voice",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "shows “kvas@portfolio:~$ cd feats”, is called “Achievements page”",
+      "limit": "the shown words, somewhere in the name",
+      "source": "WCAG 2.2, 2.5.3 https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
+      "fix": "Start the aria-label with “kvas@portfolio:~$ cd feats”, or drop it.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "li:nth-of-type(3) > a",
+          "html": "<a href=\"./feats.html\" class=\"nav-link terminal-style\" data-text=\"Feats\" aria-label=\"Achievements page\"></a>",
+          "text": "KVaS@portfolio:~$ cd feats",
+          "rect": {
+            "x": 730.984375,
+            "y": 67.453125,
+            "w": 203.1875,
+            "h": 29.71875
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "label-in-name-1p2nr",
+      "rule": "label-in-name",
+      "title": "The spoken name leaves out the words on the button",
+      "weight": "slows",
+      "who": "people who control the page by voice",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "shows “kvas@portfolio:~$ cd /resume”, is called “Home - Keerthivasan Venkitajalam Portfo…”",
+      "limit": "the shown words, somewhere in the name",
+      "source": "WCAG 2.2, 2.5.3 https://www.w3.org/WAI/WCAG22/Understanding/label-in-name",
+      "fix": "Start the aria-label with “kvas@portfolio:~$ cd /resume”, or drop it.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "header > div > div:nth-of-type(2) > a",
+          "html": "<a href=\"./home.html\" class=\"logo-link\" aria-label=\"Home - Keerthivasan Venkitajalam Portfolio\"></a>",
+          "text": "KVaS@portfolio:~$ cd /resume",
+          "rect": {
+            "x": 35,
+            "y": 63.71875,
+            "w": 256.140625,
+            "h": 37.1875
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "motion-0nnvc",
+      "rule": "motion",
+      "title": "Movement that does not stop",
+      "weight": "slows",
+      "who": "people made ill or distracted by motion",
+      "by": [
+        "persona"
+      ],
+      "measured": "repeats for ever, also when the browser asks for less motion",
+      "limit": "5 seconds, or a way to stop it",
+      "source": "WCAG 2.2, 2.2.2 https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide",
+      "fix": "Turn it off inside @media (prefers-reduced-motion: reduce), and give it a pause button.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "body > div:nth-of-type(3)",
+          "html": "<div class=\"terminal-scanline\" style=\"\"></div>",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 46.66239929199219,
+            "w": 1280,
+            "h": 2
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "motion-0z5r0",
+      "rule": "motion",
+      "title": "Movement that does not stop",
+      "weight": "slows",
+      "who": "people made ill or distracted by motion",
+      "by": [
+        "persona"
+      ],
+      "measured": "repeats for ever, also when the browser asks for less motion",
+      "limit": "5 seconds, or a way to stop it",
+      "source": "WCAG 2.2, 2.2.2 https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide",
+      "fix": "Turn it off inside @media (prefers-reduced-motion: reduce), and give it a pause button.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "a > div",
+          "html": "<div class=\"cli\"></div>",
+          "text": "KVaS@portfolio:~$ cd /resume",
+          "rect": {
+            "x": 35,
+            "y": 63.71875,
+            "w": 256.140625,
+            "h": 34.1875
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "zoom-blocked-0oefj",
+      "rule": "zoom-blocked",
+      "title": "The page does not let you zoom",
+      "weight": "slows",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no",
+      "limit": "zoom to 200% at the least",
+      "source": "WCAG 2.2, 1.4.4 https://www.w3.org/WAI/WCAG22/Understanding/resize-text",
+      "fix": "Remove user-scalable and maximum-scale.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "head > meta:nth-of-type(3)",
+          "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\">",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "text-tiny-1iuks",
+      "rule": "text-tiny",
+      "title": "Very small text",
+      "weight": "look",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "11.2 px",
+      "limit": "12 px",
+      "source": "Our own limit, not a standard: 12 px",
+      "fix": "Set this text to 12 px or more.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "li:nth-of-type(1) > a > span:nth-of-type(1)",
+          "html": "<span class=\"terminal-prompt\" aria-hidden=\"true\"></span>",
+          "text": "KVaS@portfolio:~$",
+          "rect": {
+            "x": 302.140625,
+            "y": 74.40625,
+            "w": 114.28125,
+            "h": 16.796875
+          }
+        },
+        {
+          "selector": "li:nth-of-type(1) > a > span:nth-of-type(1) > span",
+          "html": "<span class=\"term-path\"></span>",
+          "text": "~",
+          "rect": {
+            "x": 402.953125,
+            "y": 74.40625,
+            "w": 6.734375,
+            "h": 15
+          }
+        },
+        {
+          "selector": "li:nth-of-type(2) > a > span:nth-of-type(1)",
+          "html": "<span class=\"terminal-prompt\" aria-hidden=\"true\"></span>",
+          "text": "KVaS@portfolio:~$",
+          "rect": {
+            "x": 510.328125,
+            "y": 74.40625,
+            "w": 114.28125,
+            "h": 16.796875
+          }
+        },
+        {
+          "selector": "li:nth-of-type(2) > a > span:nth-of-type(1) > span",
+          "html": "<span class=\"term-path\"></span>",
+          "text": "~",
+          "rect": {
+            "x": 611.140625,
+            "y": 74.40625,
+            "w": 6.734375,
+            "h": 15
+          }
+        },
+        {
+          "selector": "li:nth-of-type(3) > a > span:nth-of-type(1)",
+          "html": "<span class=\"terminal-prompt\" aria-hidden=\"true\"></span>",
+          "text": "KVaS@portfolio:~$",
+          "rect": {
+            "x": 740.984375,
+            "y": 74.40625,
+            "w": 114.28125,
+            "h": 16.796875
+          }
+        },
+        {
+          "selector": "li:nth-of-type(3) > a > span:nth-of-type(1) > span",
+          "html": "<span class=\"term-path\"></span>",
+          "text": "~",
+          "rect": {
+            "x": 841.796875,
+            "y": 74.40625,
+            "w": 6.734375,
+            "h": 15
+          }
+        },
+        {
+          "selector": "li:nth-of-type(4) > a > span:nth-of-type(1)",
+          "html": "<span class=\"terminal-prompt\" aria-hidden=\"true\"></span>",
+          "text": "KVaS@portfolio:~$",
+          "rect": {
+            "x": 949.171875,
+            "y": 73.90625,
+            "w": 114.28125,
+            "h": 16.796875
+          }
+        },
+        {
+          "selector": "li:nth-of-type(4) > a > span:nth-of-type(1) > span",
+          "html": "<span class=\"term-path\"></span>",
+          "text": "~",
+          "rect": {
+            "x": 1049.984375,
+            "y": 73.90625,
+            "w": 6.734375,
+            "h": 15
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "type-near-1d3jb",
+      "rule": "type-near",
+      "title": "A text size used once or twice, next to one used everywhere",
+      "weight": "look",
+      "who": "everyone",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "12 px here, 12.5 px in 8 other places",
+      "limit": "one size for one job",
+      "source": "Our own limit, not a standard",
+      "fix": "Use 12.5 px here too.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "#ist-time",
+          "html": "<span id=\"ist-time\"></span>",
+          "text": "29 Dec 2026, 03:32:36 pm IST (GMT+5:30)",
+          "rect": {
+            "x": 969.6875,
+            "y": 4,
+            "w": 300.3125,
+            "h": 18
+          }
+        },
+        {
+          "selector": "section > div:nth-of-type(1) > div:nth-of-type(2) > a:nth-of-type(1)",
+          "html": "<a class=\"doc-action\" href=\"./Resume_Keerthi.pdf\" target=\"_blank\" rel=\"noopener\" aria-label=\"Open resume in new tab\"></a>",
+          "text": "↗ Open",
+          "rect": {
+            "x": 1059.078125,
+            "y": 141,
+            "w": 64.921875,
+            "h": 27.25
+          },
+          "value": "11.5 px here, 12.5 px in 8 other places"
+        },
+        {
+          "selector": "div:nth-of-type(2) > a:nth-of-type(2)",
+          "html": "<a class=\"doc-action\" href=\"./Resume_Keerthi.pdf\" download=\"\" aria-label=\"Download resume\"></a>",
+          "text": "↓ Download",
+          "rect": {
+            "x": 1132,
+            "y": 141,
+            "w": 91,
+            "h": 27.25
+          },
+          "value": "11.5 px here, 12.5 px in 8 other places"
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "colour-near-0qmmr",
+      "rule": "colour-near",
+      "title": "Two colours nobody can tell apart",
+      "weight": "look",
+      "who": "everyone",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "background #000000 (1×) and #0a0a0a (1×), difference 1.6",
+      "limit": "a difference of 2 or more",
+      "source": "Our own limit, not a standard: CIEDE2000 below 2",
+      "fix": "Use #0a0a0a in both places.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "header > div",
+          "html": "<div class=\"terminal-frame\"></div>",
+          "text": "KVas@portfolio:~/resume KVaS@portfolio:~$ cd /resume KVaS@portfolio:~$ cd about KVaS@port…",
+          "rect": {
+            "x": 10,
+            "y": 19,
+            "w": 1260,
+            "h": 96.90625
+          }
+        },
+        {
+          "selector": "main > section",
+          "html": "<section class=\"resume-shell\"></section>",
+          "text": "Resume_Keerthi.pdf · KVas@portfolio:~/resume ↗ Open ↓ Download",
+          "rect": {
+            "x": 16,
+            "y": 100,
+            "w": 1248,
+            "h": 684
+          },
+          "value": "background #111111 (1×) and #0a0a0a (1×), difference 1.4"
+        }
+      ],
+      "opinions": []
+    }
+  ],
+  "objected": [],
+  "unjudged": [
+    {
+      "by": "aesthetic",
+      "what": "Whether it looks good",
+      "why": "That is taste. This reviewer reports counts and outliers."
+    },
+    {
+      "by": "flow",
+      "what": "Where a click leads",
+      "why": "Safe buttons were pressed for dialogs and messages only. Links are not followed and no form is filled in."
+    },
+    {
+      "by": "flow",
+      "what": "Links to other pages",
+      "why": "They are not opened. Only links inside this page are followed."
+    },
+    {
+      "by": "accessibility",
+      "what": "Whether descriptions and labels are true",
+      "why": "It can tell that alt text exists and is not a file name. To ask whether it fits, run it with --model."
+    },
+    {
+      "by": "persona",
+      "what": "What is inside 1 frame",
+      "why": "Review the address of the frame on its own."
+    }
+  ],
+  "looked": {
+    "aesthetic": [
+      "text sizes and families, colours closer than the eye can tell, gaps and edges between neighbours, line length and line height"
+    ],
+    "flow": [
+      "the main action (no filled button in the first view), 10 controls, links on this page, form labels and types"
+    ],
+    "accessibility": [
+      "contrast of 15 pieces of text",
+      "names, headings, landmarks, language, tables, lists, and the focus style of 8 controls"
+    ],
+    "persona": [
+      "colour as the only difference, and words that point by colour or place",
+      "400% zoom (320 × 256 px)",
+      "wider letter, word and line spacing",
+      "size and distance of targets on a 375 px phone",
+      "what still moves after asking for less motion",
+      "the pixels behind 7 pieces of text",
+      "0 safe buttons pressed, 0 of them opening a dialog, and 0 mouse menus tried with the keyboard",
+      "10 real presses of Tab, all the way round"
+    ]
+  }
+}

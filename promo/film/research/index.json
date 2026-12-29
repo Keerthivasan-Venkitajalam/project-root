@@ -1,0 +1,1697 @@
+{
+  "tool": "critwall",
+  "version": "1.0.0",
+  "page": "https://www.keerthivasan.site/",
+  "title": "Keerthivasan S V (Keerthivasan Venkitajalam) · AI Engineer & Builder · Portfolio",
+  "when": "2026-12-29T09:58:40.122Z",
+  "how": "browser",
+  "took": 22574,
+  "findings": [
+    {
+      "id": "contrast-08wjq",
+      "rule": "contrast",
+      "title": "Text too close in colour to what is behind it",
+      "weight": "stops",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "accessibility",
+        "persona"
+      ],
+      "measured": "4.42:1, #7a7367 on #faf8f3, 12 px",
+      "limit": "4.5:1",
+      "source": "WCAG 2.2, 1.4.3 https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
+      "fix": "#787165 on the same background gives 4.54:1.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "#nav > a:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"idx\"></span>",
+          "text": "01",
+          "rect": {
+            "x": 403.046875,
+            "y": 21,
+            "w": 14,
+            "h": 18
+          }
+        },
+        {
+          "selector": "#nav > a:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span></span>",
+          "text": "Work",
+          "rect": {
+            "x": 425.046875,
+            "y": 22,
+            "w": 29.765625,
+            "h": 16
+          }
+        },
+        {
+          "selector": "#nav > a:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"idx\"></span>",
+          "text": "02",
+          "rect": {
+            "x": 478.8125,
+            "y": 21,
+            "w": 14,
+            "h": 18
+          }
+        },
+        {
+          "selector": "#nav > a:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span></span>",
+          "text": "Archive",
+          "rect": {
+            "x": 500.8125,
+            "y": 22,
+            "w": 52.09375,
+            "h": 16
+          }
+        },
+        {
+          "selector": "#nav > a:nth-of-type(4) > span:nth-of-type(1)",
+          "html": "<span class=\"idx\"></span>",
+          "text": "03",
+          "rect": {
+            "x": 576.90625,
+            "y": 21,
+            "w": 14,
+            "h": 18
+          }
+        },
+        {
+          "selector": "#nav > a:nth-of-type(4) > span:nth-of-type(2)",
+          "html": "<span></span>",
+          "text": "Recognition",
+          "rect": {
+            "x": 598.90625,
+            "y": 22,
+            "w": 81.84375,
+            "h": 16
+          }
+        },
+        {
+          "selector": "#nav > a:nth-of-type(5) > span:nth-of-type(1)",
+          "html": "<span class=\"idx\"></span>",
+          "text": "04",
+          "rect": {
+            "x": 704.75,
+            "y": 21,
+            "w": 14,
+            "h": 18
+          }
+        },
+        {
+          "selector": "#nav > a:nth-of-type(5) > span:nth-of-type(2)",
+          "html": "<span></span>",
+          "text": "Stack",
+          "rect": {
+            "x": 726.75,
+            "y": 22,
+            "w": 37.203125,
+            "h": 16
+          }
+        },
+        {
+          "selector": "#nav > a:nth-of-type(6) > span:nth-of-type(1)",
+          "html": "<span class=\"idx\"></span>",
+          "text": "05",
+          "rect": {
+            "x": 787.953125,
+            "y": 21,
+            "w": 14,
+            "h": 18
+          }
+        },
+        {
+          "selector": "#nav > a:nth-of-type(6) > span:nth-of-type(2)",
+          "html": "<span></span>",
+          "text": "Contact",
+          "rect": {
+            "x": 809.953125,
+            "y": 22,
+            "w": 52.09375,
+            "h": 16
+          }
+        },
+        {
+          "selector": "#nav > a:nth-of-type(7) > span:nth-of-type(1)",
+          "html": "<span class=\"idx\"></span>",
+          "text": "06",
+          "rect": {
+            "x": 886.046875,
+            "y": 21,
+            "w": 14,
+            "h": 18
+          }
+        },
+        {
+          "selector": "#nav > a:nth-of-type(7) > span:nth-of-type(2)",
+          "html": "<span></span>",
+          "text": "Commits",
+          "rect": {
+            "x": 908.046875,
+            "y": 22,
+            "w": 52.09375,
+            "h": 16
+          }
+        },
+        {
+          "selector": "span:nth-of-type(1) > span > span:nth-of-type(2)",
+          "html": "<span></span>",
+          "text": "1",
+          "rect": {
+            "x": 1021.484375,
+            "y": 22.787500381469727,
+            "w": 7.1875,
+            "h": 14.390623092651367
+          }
+        },
+        {
+          "selector": "span:nth-of-type(2) > span > span:nth-of-type(6)",
+          "html": "<span></span>",
+          "text": "5",
+          "rect": {
+            "x": 1028.671875,
+            "y": 22.75,
+            "w": 7.1875,
+            "h": 14.390625
+          }
+        },
+        {
+          "selector": "span:nth-of-type(4) > span > span:nth-of-type(3)",
+          "html": "<span></span>",
+          "text": "2",
+          "rect": {
+            "x": 1044.859375,
+            "y": 22.778125762939453,
+            "w": 7.1875,
+            "h": 14.390625
+          }
+        },
+        {
+          "selector": "span:nth-of-type(5) > span > span:nth-of-type(9)",
+          "html": "<span></span>",
+          "text": "8",
+          "rect": {
+            "x": 1052.046875,
+            "y": 22.721878051757812,
+            "w": 7.1875,
+            "h": 14.390625
+          }
+        },
+        {
+          "selector": "#clock > span:nth-of-type(6)",
+          "html": "<span style=\"margin-left: 8px; opacity: 0.6;\"></span>",
+          "text": "IST",
+          "rect": {
+            "x": 1067.234375,
+            "y": 21,
+            "w": 23.40625,
+            "h": 18
+          },
+          "value": "2.22:1, #ada89f on #faf8f3, 12 px"
+        },
+        {
+          "selector": "div:nth-of-type(3) > div > div:nth-of-type(1) > span:nth-of-type(3)",
+          "html": "<span></span>",
+          "text": "COIMBATORE, IN",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "selector": "div:nth-of-type(3) > div > div:nth-of-type(1) > span:nth-of-type(5)",
+          "html": "<span></span>",
+          "text": "B.TECH CSE (AI) · AMRITA ’27",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "selector": "div > div:nth-of-type(3) > div > div:nth-of-type(1) > span:nth-of-type(1)",
+          "html": "<span class=\"k\"></span>",
+          "text": "NOW",
+          "rect": {
+            "x": 761.453125,
+            "y": 622.109375,
+            "w": 90,
+            "h": 18
+          }
+        },
+        {
+          "selector": "div:nth-of-type(3) > div > div:nth-of-type(3) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"k\"></span>",
+          "text": "PAST",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "selector": "div:nth-of-type(3) > div > div:nth-of-type(3) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"k\"></span>",
+          "text": "FOCUS",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "selector": "div:nth-of-type(3) > div > div:nth-of-type(4) > span:nth-of-type(1)",
+          "html": "<span class=\"k\"></span>",
+          "text": "WRITING",
+          "rect": {
+            "x": 761.453125,
+            "y": 781.109375,
+            "w": 90,
+            "h": 18
+          }
+        },
+        {
+          "selector": "div:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+          "html": "<span class=\"unit\"></span>",
+          "text": "wins",
+          "rect": {
+            "x": 79.953125,
+            "y": 1079.609375,
+            "w": 33.8125,
+            "h": 13
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 13 px"
+        },
+        {
+          "selector": "div:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(2)",
+          "html": "<div class=\"l\"></div>",
+          "text": "HACKATHON PODIUMS '24–'25",
+          "rect": {
+            "x": 51.1875,
+            "y": 1109.6875,
+            "w": 293.40625,
+            "h": 16.5
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "div:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2)",
+          "html": "<span class=\"unit\"></span>",
+          "text": "patent",
+          "rect": {
+            "x": 367.90625,
+            "y": 1079.609375,
+            "w": 50.703125,
+            "h": 13
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 13 px"
+        },
+        {
+          "selector": "div:nth-of-type(3) > div > div:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(2)",
+          "html": "<div class=\"l\"></div>",
+          "text": "APPROVED · IOT COMPUTER VISION",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "div:nth-of-type(5) > div:nth-of-type(3) > div:nth-of-type(1) > span:nth-of-type(2)",
+          "html": "<span class=\"unit\"></span>",
+          "text": "papers",
+          "rect": {
+            "x": 672.875,
+            "y": 1079.609375,
+            "w": 50.703125,
+            "h": 13
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 13 px"
+        },
+        {
+          "selector": "div:nth-of-type(5) > div:nth-of-type(3) > div:nth-of-type(2)",
+          "html": "<div class=\"l\"></div>",
+          "text": "IEEE · UNDER REVIEW",
+          "rect": {
+            "x": 640,
+            "y": 1109.6875,
+            "w": 293.40625,
+            "h": 16.5
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "div:nth-of-type(5) > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(2)",
+          "html": "<span class=\"unit\"></span>",
+          "text": "/10",
+          "rect": {
+            "x": 1030.3125,
+            "y": 1079.609375,
+            "w": 25.359375,
+            "h": 13
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 13 px"
+        },
+        {
+          "selector": "div:nth-of-type(5) > div:nth-of-type(4) > div:nth-of-type(2)",
+          "html": "<div class=\"l\"></div>",
+          "text": "CGPA — CSE (AI)",
+          "rect": {
+            "x": 934.40625,
+            "y": 1109.6875,
+            "w": 294.40625,
+            "h": 16.5
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "#currently > div > div:nth-of-type(1) > div",
+          "html": "<div class=\"section-label\"></div>",
+          "text": "§ 00B CURRENTLY",
+          "rect": {
+            "x": 51.1875,
+            "y": 1445.984375,
+            "w": 220,
+            "h": 16.5
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "#work > div > div:nth-of-type(1) > div",
+          "html": "<div class=\"section-label\"></div>",
+          "text": "§ 01 SELECTED WORK",
+          "rect": {
+            "x": 51.1875,
+            "y": 2914.546875,
+            "w": 220,
+            "h": 33
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "#archive > div > div:nth-of-type(1) > div",
+          "html": "<div class=\"section-label\"></div>",
+          "text": "§ 02 ARCHIVE",
+          "rect": {
+            "x": 51.1875,
+            "y": 4000.453125,
+            "w": 220,
+            "h": 16.5
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "#filters > span",
+          "html": "<span class=\"label\"></span>",
+          "text": "FILTER ↳",
+          "rect": {
+            "x": 51.1875,
+            "y": 4140.953125,
+            "w": 61.234375,
+            "h": 16.5
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "button:nth-of-type(2) > span",
+          "html": "<span class=\"count\"></span>",
+          "text": "11",
+          "rect": {
+            "x": 250.796875,
+            "y": 4141.953125,
+            "w": 14.3125,
+            "h": 14
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "button:nth-of-type(3) > span",
+          "html": "<span class=\"count\"></span>",
+          "text": "06",
+          "rect": {
+            "x": 355.171875,
+            "y": 4141.953125,
+            "w": 14.3125,
+            "h": 14
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "button:nth-of-type(4) > span",
+          "html": "<span class=\"count\"></span>",
+          "text": "02",
+          "rect": {
+            "x": 459.546875,
+            "y": 4141.953125,
+            "w": 14.3125,
+            "h": 14
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "button:nth-of-type(5) > span",
+          "html": "<span class=\"count\"></span>",
+          "text": "04",
+          "rect": {
+            "x": 542.46875,
+            "y": 4141.953125,
+            "w": 14.3125,
+            "h": 14
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "button:nth-of-type(6) > span",
+          "html": "<span class=\"count\"></span>",
+          "text": "06",
+          "rect": {
+            "x": 653.984375,
+            "y": 4141.953125,
+            "w": 14.3125,
+            "h": 14
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "button:nth-of-type(7) > span",
+          "html": "<span class=\"count\"></span>",
+          "text": "06",
+          "rect": {
+            "x": 736.90625,
+            "y": 4141.953125,
+            "w": 14.3125,
+            "h": 14
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "button:nth-of-type(8) > span",
+          "html": "<span class=\"count\"></span>",
+          "text": "01",
+          "rect": {
+            "x": 826.96875,
+            "y": 4141.953125,
+            "w": 14.3125,
+            "h": 14
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "#accolades > div > div:nth-of-type(1) > div",
+          "html": "<div class=\"section-label\"></div>",
+          "text": "§ 03 RECOGNITION",
+          "rect": {
+            "x": 51.1875,
+            "y": 6578.453125,
+            "w": 220,
+            "h": 16.5
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "#stack > div > div:nth-of-type(1) > div",
+          "html": "<div class=\"section-label\"></div>",
+          "text": "§ 04 STACK",
+          "rect": {
+            "x": 51.1875,
+            "y": 7840.953125,
+            "w": 220,
+            "h": 16.5
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "#contact > div:nth-of-type(1) > div:nth-of-type(1) > div",
+          "html": "<div class=\"section-label\"></div>",
+          "text": "§ 05 CONTACT",
+          "rect": {
+            "x": 51.1875,
+            "y": 8597.203125,
+            "w": 220,
+            "h": 16.5
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "#copy-text",
+          "html": "<span id=\"copy-text\"></span>",
+          "text": "Copy email",
+          "rect": {
+            "x": 64.1875,
+            "y": 8868.390625,
+            "w": 72,
+            "h": 18
+          }
+        },
+        {
+          "selector": "#contact > div:nth-of-type(1) > div:nth-of-type(4) > span",
+          "html": "<span></span>",
+          "text": "Designed & BUILT BY HAND — KEERTHIVASAN S V",
+          "rect": {
+            "x": 81.1875,
+            "y": 9208.890625,
+            "w": 338.015625,
+            "h": 25.5
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "#commits > div > div:nth-of-type(1) > div",
+          "html": "<div class=\"section-label\"></div>",
+          "text": "§ 06 COMMITS",
+          "rect": {
+            "x": 51.1875,
+            "y": 9769.453125,
+            "w": 220,
+            "h": 16.5
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "#commits > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"lk\"></span>",
+          "text": "Less",
+          "rect": {
+            "x": 1052.1875,
+            "y": 10432.203125,
+            "w": 42.8125,
+            "h": 16.5
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "div:nth-of-type(3) > span:nth-of-type(7)",
+          "html": "<span class=\"lk\"></span>",
+          "text": "More",
+          "rect": {
+            "x": 1186,
+            "y": 10432.203125,
+            "w": 42.8125,
+            "h": 16.5
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "footer > div > span:nth-of-type(1)",
+          "html": "<span></span>",
+          "text": "© 2026 Keerthivasan S V · Built once, maintained quietly.",
+          "rect": {
+            "x": 51.1875,
+            "y": 10559.703125,
+            "w": 413.828125,
+            "h": 16.5
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "footer > div > span:nth-of-type(2)",
+          "html": "<span></span>",
+          "text": "v3 · last updated 2026.05.20",
+          "rect": {
+            "x": 1025.53125,
+            "y": 10559.703125,
+            "w": 203.28125,
+            "h": 16.5
+          },
+          "value": "4.42:1, #7a7367 on #faf8f3, 11 px"
+        },
+        {
+          "selector": "#scroll-hint > span:nth-of-type(1)",
+          "html": "<span></span>",
+          "text": "SCROLL",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "value": "3.63:1, #7a7367 on #e0e4db, 11 px, from pixels"
+        }
+      ],
+      "opinions": [
+        {
+          "by": "persona",
+          "verdict": "confirms",
+          "how": "read the pixels behind the words",
+          "measured": "4.37:1 (and 11 more)"
+        }
+      ]
+    },
+    {
+      "id": "contrast-1fq8g",
+      "rule": "contrast",
+      "title": "Text too close in colour to what is behind it",
+      "weight": "slows",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "accessibility",
+        "persona"
+      ],
+      "measured": "3.12:1, #d9501e on #e2e0dc, 12 px",
+      "limit": "4.5:1",
+      "source": "WCAG 2.2, 1.4.3 https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
+      "fix": "#ae4018 on the same background gives 4.5:1.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "#nav > a:nth-of-type(1) > span:nth-of-type(1)",
+          "html": "<span class=\"idx\"></span>",
+          "text": "00",
+          "rect": {
+            "x": 319.84375,
+            "y": 21,
+            "w": 14,
+            "h": 18
+          }
+        },
+        {
+          "selector": "#currently > div > div:nth-of-type(1) > div > span:nth-of-type(1)",
+          "html": "<span class=\"sn\"></span>",
+          "text": "§ 00B",
+          "rect": {
+            "x": 51.1875,
+            "y": 1445.984375,
+            "w": 39.609375,
+            "h": 16.5
+          },
+          "value": "3.86:1, #d9501e on #faf8f3, 11 px"
+        },
+        {
+          "selector": "#work > div > div:nth-of-type(1) > div > span:nth-of-type(1)",
+          "html": "<span class=\"sn\"></span>",
+          "text": "§ 01",
+          "rect": {
+            "x": 51.1875,
+            "y": 2914.546875,
+            "w": 28.34375,
+            "h": 33
+          },
+          "value": "3.86:1, #d9501e on #faf8f3, 11 px"
+        },
+        {
+          "selector": "#archive > div > div:nth-of-type(1) > div > span:nth-of-type(1)",
+          "html": "<span class=\"sn\"></span>",
+          "text": "§ 02",
+          "rect": {
+            "x": 51.1875,
+            "y": 4000.453125,
+            "w": 31.6875,
+            "h": 16.5
+          },
+          "value": "3.86:1, #d9501e on #faf8f3, 11 px"
+        },
+        {
+          "selector": "#accolades > div > div:nth-of-type(1) > div > span:nth-of-type(1)",
+          "html": "<span class=\"sn\"></span>",
+          "text": "§ 03",
+          "rect": {
+            "x": 51.1875,
+            "y": 6578.453125,
+            "w": 31.6875,
+            "h": 16.5
+          },
+          "value": "3.86:1, #d9501e on #faf8f3, 11 px"
+        },
+        {
+          "selector": "#stack > div > div:nth-of-type(1) > div > span:nth-of-type(1)",
+          "html": "<span class=\"sn\"></span>",
+          "text": "§ 04",
+          "rect": {
+            "x": 51.1875,
+            "y": 7840.953125,
+            "w": 31.6875,
+            "h": 16.5
+          },
+          "value": "3.86:1, #d9501e on #faf8f3, 11 px"
+        },
+        {
+          "selector": "#contact > div:nth-of-type(1) > div:nth-of-type(1) > div > span:nth-of-type(1)",
+          "html": "<span class=\"sn\"></span>",
+          "text": "§ 05",
+          "rect": {
+            "x": 51.1875,
+            "y": 8597.203125,
+            "w": 31.6875,
+            "h": 16.5
+          },
+          "value": "3.86:1, #d9501e on #faf8f3, 11 px"
+        },
+        {
+          "selector": "div:nth-of-type(1) > div:nth-of-type(4) > span > span",
+          "html": "<span class=\"it\"></span>",
+          "text": "Designed",
+          "rect": {
+            "x": 81.1875,
+            "y": 9209.890625,
+            "w": 53.109375,
+            "h": 22
+          },
+          "value": "3.86:1, #d9501e on #faf8f3, 17 px"
+        },
+        {
+          "selector": "#commits > div > div:nth-of-type(1) > div > span:nth-of-type(1)",
+          "html": "<span class=\"sn\"></span>",
+          "text": "§ 06",
+          "rect": {
+            "x": 51.1875,
+            "y": 9769.453125,
+            "w": 31.6875,
+            "h": 16.5
+          },
+          "value": "3.86:1, #d9501e on #faf8f3, 11 px"
+        }
+      ],
+      "opinions": [
+        {
+          "by": "persona",
+          "verdict": "confirms",
+          "how": "read the pixels behind the words",
+          "measured": "3.07:1 (and 1 more)"
+        }
+      ]
+    },
+    {
+      "id": "focus-unseen-0jncy",
+      "rule": "focus-unseen",
+      "title": "Focus that cannot be seen",
+      "weight": "slows",
+      "who": "people who use the keyboard",
+      "by": [
+        "persona"
+      ],
+      "measured": "0 pixels change when Tab lands on it",
+      "limit": "a change you can see",
+      "source": "WCAG 2.2, 2.4.7 https://www.w3.org/WAI/WCAG22/Understanding/focus-visible",
+      "fix": "Add :focus-visible { outline: 3px solid; outline-offset: 2px } and do not remove outlines.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "#side-index > a:nth-of-type(1)",
+          "html": "<a href=\"#index\" data-section=\"index\" data-cursor=\"\" class=\"active\"></a>",
+          "text": "00",
+          "rect": {
+            "x": 24,
+            "y": 300.25,
+            "w": 60.96875,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "#side-index > a:nth-of-type(2)",
+          "html": "<a href=\"#work\" data-section=\"work\" data-cursor=\"\" class=\"\"></a>",
+          "text": "01",
+          "rect": {
+            "x": 24,
+            "y": 330.75,
+            "w": 60.96875,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "#side-index > a:nth-of-type(3)",
+          "html": "<a href=\"#archive\" data-section=\"archive\" data-cursor=\"\" class=\"\"></a>",
+          "text": "02",
+          "rect": {
+            "x": 24,
+            "y": 361.25,
+            "w": 60.96875,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "#side-index > a:nth-of-type(4)",
+          "html": "<a href=\"#accolades\" data-section=\"accolades\" data-cursor=\"\" class=\"\"></a>",
+          "text": "03",
+          "rect": {
+            "x": 24,
+            "y": 391.75,
+            "w": 60.96875,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "#side-index > a:nth-of-type(5)",
+          "html": "<a href=\"#stack\" data-section=\"stack\" data-cursor=\"\" class=\"\"></a>",
+          "text": "04",
+          "rect": {
+            "x": 24,
+            "y": 422.25,
+            "w": 60.96875,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "#side-index > a:nth-of-type(6)",
+          "html": "<a href=\"#contact\" data-section=\"contact\" data-cursor=\"\" class=\"\"></a>",
+          "text": "05",
+          "rect": {
+            "x": 24,
+            "y": 452.75,
+            "w": 60.96875,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "#side-index > a:nth-of-type(7)",
+          "html": "<a href=\"#commits\" data-section=\"commits\" data-cursor=\"\" class=\"\"></a>",
+          "text": "06",
+          "rect": {
+            "x": 24,
+            "y": 483.25,
+            "w": 60.96875,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "#filters > button:nth-of-type(1)",
+          "html": "<button class=\"fchip on\" data-cat=\"All\" data-cursor=\"\"></button>",
+          "text": "All 36",
+          "rect": {
+            "x": 126.421875,
+            "y": 4132.953125,
+            "w": 76.921875,
+            "h": 32.5
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "contrast-121nk",
+      "rule": "contrast",
+      "title": "Text too close in colour to what is behind it",
+      "weight": "slows",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "persona"
+      ],
+      "measured": "2.88:1, #d9501e on #e4d6cb, 153.6 px, from pixels",
+      "limit": "3:1 for large text",
+      "source": "WCAG 2.2, 1.4.3 https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
+      "fix": "#d04d1d on the same background gives 3.1:1.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "#hero-name > span:nth-of-type(1) > span > span",
+          "html": "<span class=\"it\"></span>",
+          "text": "vasan",
+          "rect": {
+            "x": 513.65625,
+            "y": 168,
+            "w": 319.953125,
+            "h": 200
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "motion-12vby",
+      "rule": "motion",
+      "title": "Movement that does not stop",
+      "weight": "slows",
+      "who": "people made ill or distracted by motion",
+      "by": [
+        "persona"
+      ],
+      "measured": "repeats for ever, also when the browser asks for less motion",
+      "limit": "5 seconds, or a way to stop it",
+      "source": "WCAG 2.2, 2.2.2 https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide",
+      "fix": "Turn it off inside @media (prefers-reduced-motion: reduce), and give it a pause button.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "#scroll-hint > span:nth-of-type(2)",
+          "html": "<span class=\"dot\"></span>",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "motion-17pw8",
+      "rule": "motion",
+      "title": "Movement that does not stop",
+      "weight": "slows",
+      "who": "people made ill or distracted by motion",
+      "by": [
+        "persona"
+      ],
+      "measured": "repeats for ever, also when the browser asks for less motion",
+      "limit": "5 seconds, or a way to stop it",
+      "source": "WCAG 2.2, 2.2.2 https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide",
+      "fix": "Turn it off inside @media (prefers-reduced-motion: reduce), and give it a pause button.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "#badge > svg",
+          "html": "<svg viewBox=\"0 0 200 200\"></svg>",
+          "text": "AVAILABLE · SUMMER '26 · GET IN TOUCH ·",
+          "rect": {
+            "x": 0.1622943878173828,
+            "y": 636.1622924804688,
+            "w": 163.6754150390625,
+            "h": 163.6754150390625
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-1yzrg",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "18 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "#contact > div:nth-of-type(1) > div:nth-of-type(2) > span",
+          "html": "<span class=\"line\"></span>",
+          "text": "keerthivasansv2006@outlook.com",
+          "rect": {
+            "x": 51.1875,
+            "y": 8805.390625,
+            "w": 1177.625,
+            "h": 38
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "text-tiny-1iuks",
+      "rule": "text-tiny",
+      "title": "Very small text",
+      "weight": "look",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "11 px",
+      "limit": "12 px",
+      "source": "Our own limit, not a standard: 12 px",
+      "fix": "Set this text to 12 px or more.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "#loader > div:nth-of-type(3)",
+          "html": "<div class=\"lbl\"></div>",
+          "text": "KEERTHIVASAN S V PORTFOLIO · 2026 LIGHTING THE FUSE…",
+          "rect": {
+            "x": 1078.328125,
+            "y": -101.5,
+            "w": 150.484375,
+            "h": 61.5
+          }
+        },
+        {
+          "selector": "#topbar > div > a > span:nth-of-type(1)",
+          "html": "<span class=\"mono-mark\"></span>",
+          "text": "K",
+          "rect": {
+            "x": 51.1875,
+            "y": 17,
+            "w": 26,
+            "h": 26
+          }
+        },
+        {
+          "selector": "div:nth-of-type(5) > div:nth-of-type(1) > div:nth-of-type(2)",
+          "html": "<div class=\"l\"></div>",
+          "text": "HACKATHON PODIUMS '24–'25",
+          "rect": {
+            "x": 51.1875,
+            "y": 1109.6875,
+            "w": 293.40625,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "div:nth-of-type(3) > div > div:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(2)",
+          "html": "<div class=\"l\"></div>",
+          "text": "APPROVED · IOT COMPUTER VISION",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "selector": "div:nth-of-type(5) > div:nth-of-type(3) > div:nth-of-type(2)",
+          "html": "<div class=\"l\"></div>",
+          "text": "IEEE · UNDER REVIEW",
+          "rect": {
+            "x": 640,
+            "y": 1109.6875,
+            "w": 293.40625,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "div:nth-of-type(5) > div:nth-of-type(4) > div:nth-of-type(2)",
+          "html": "<div class=\"l\"></div>",
+          "text": "CGPA — CSE (AI)",
+          "rect": {
+            "x": 934.40625,
+            "y": 1109.6875,
+            "w": 294.40625,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "#currently > div > div:nth-of-type(1) > div",
+          "html": "<div class=\"section-label\"></div>",
+          "text": "§ 00B CURRENTLY",
+          "rect": {
+            "x": 51.1875,
+            "y": 1445.984375,
+            "w": 220,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "#currently > div > div:nth-of-type(1) > div > span:nth-of-type(1)",
+          "html": "<span class=\"sn\"></span>",
+          "text": "§ 00B",
+          "rect": {
+            "x": 51.1875,
+            "y": 1445.984375,
+            "w": 39.609375,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "#work > div > div:nth-of-type(1) > div",
+          "html": "<div class=\"section-label\"></div>",
+          "text": "§ 01 SELECTED WORK",
+          "rect": {
+            "x": 51.1875,
+            "y": 2914.546875,
+            "w": 220,
+            "h": 33
+          }
+        },
+        {
+          "selector": "#work > div > div:nth-of-type(1) > div > span:nth-of-type(1)",
+          "html": "<span class=\"sn\"></span>",
+          "text": "§ 01",
+          "rect": {
+            "x": 51.1875,
+            "y": 2914.546875,
+            "w": 28.34375,
+            "h": 33
+          }
+        },
+        {
+          "selector": "#archive > div > div:nth-of-type(1) > div",
+          "html": "<div class=\"section-label\"></div>",
+          "text": "§ 02 ARCHIVE",
+          "rect": {
+            "x": 51.1875,
+            "y": 4000.453125,
+            "w": 220,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "#archive > div > div:nth-of-type(1) > div > span:nth-of-type(1)",
+          "html": "<span class=\"sn\"></span>",
+          "text": "§ 02",
+          "rect": {
+            "x": 51.1875,
+            "y": 4000.453125,
+            "w": 31.6875,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "#filters > span",
+          "html": "<span class=\"label\"></span>",
+          "text": "FILTER ↳",
+          "rect": {
+            "x": 51.1875,
+            "y": 4140.953125,
+            "w": 61.234375,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "#filters > button:nth-of-type(1)",
+          "html": "<button class=\"fchip on\" data-cat=\"All\" data-cursor=\"\"></button>",
+          "text": "All 36",
+          "rect": {
+            "x": 126.421875,
+            "y": 4132.953125,
+            "w": 76.921875,
+            "h": 32.5
+          }
+        },
+        {
+          "selector": "#filters > button:nth-of-type(1) > span",
+          "html": "<span class=\"count\"></span>",
+          "text": "36",
+          "rect": {
+            "x": 175.03125,
+            "y": 4141.953125,
+            "w": 14.3125,
+            "h": 14
+          }
+        },
+        {
+          "selector": "#filters > button:nth-of-type(2)",
+          "html": "<button class=\"fchip\" data-cat=\"AI\" data-cursor=\"\"></button>",
+          "text": "AI 11",
+          "rect": {
+            "x": 209.34375,
+            "y": 4132.953125,
+            "w": 69.765625,
+            "h": 32.5
+          }
+        },
+        {
+          "selector": "button:nth-of-type(2) > span",
+          "html": "<span class=\"count\"></span>",
+          "text": "11",
+          "rect": {
+            "x": 250.796875,
+            "y": 4141.953125,
+            "w": 14.3125,
+            "h": 14
+          }
+        },
+        {
+          "selector": "#filters > button:nth-of-type(3)",
+          "html": "<button class=\"fchip\" data-cat=\"Agents\" data-cursor=\"\"></button>",
+          "text": "Agents 06",
+          "rect": {
+            "x": 285.109375,
+            "y": 4132.953125,
+            "w": 98.375,
+            "h": 32.5
+          }
+        },
+        {
+          "selector": "button:nth-of-type(3) > span",
+          "html": "<span class=\"count\"></span>",
+          "text": "06",
+          "rect": {
+            "x": 355.171875,
+            "y": 4141.953125,
+            "w": 14.3125,
+            "h": 14
+          }
+        },
+        {
+          "selector": "#filters > button:nth-of-type(4)",
+          "html": "<button class=\"fchip\" data-cat=\"Health\" data-cursor=\"\"></button>",
+          "text": "Health 02",
+          "rect": {
+            "x": 389.484375,
+            "y": 4132.953125,
+            "w": 98.375,
+            "h": 32.5
+          }
+        },
+        {
+          "selector": "button:nth-of-type(4) > span",
+          "html": "<span class=\"count\"></span>",
+          "text": "02",
+          "rect": {
+            "x": 459.546875,
+            "y": 4141.953125,
+            "w": 14.3125,
+            "h": 14
+          }
+        },
+        {
+          "selector": "#filters > button:nth-of-type(5)",
+          "html": "<button class=\"fchip\" data-cat=\"IoT\" data-cursor=\"\"></button>",
+          "text": "IoT 04",
+          "rect": {
+            "x": 493.859375,
+            "y": 4132.953125,
+            "w": 76.921875,
+            "h": 32.5
+          }
+        },
+        {
+          "selector": "button:nth-of-type(5) > span",
+          "html": "<span class=\"count\"></span>",
+          "text": "04",
+          "rect": {
+            "x": 542.46875,
+            "y": 4141.953125,
+            "w": 14.3125,
+            "h": 14
+          }
+        },
+        {
+          "selector": "#filters > button:nth-of-type(6)",
+          "html": "<button class=\"fchip\" data-cat=\"Systems\" data-cursor=\"\"></button>",
+          "text": "Systems 06",
+          "rect": {
+            "x": 576.78125,
+            "y": 4132.953125,
+            "w": 105.515625,
+            "h": 32.5
+          }
+        },
+        {
+          "selector": "button:nth-of-type(6) > span",
+          "html": "<span class=\"count\"></span>",
+          "text": "06",
+          "rect": {
+            "x": 653.984375,
+            "y": 4141.953125,
+            "w": 14.3125,
+            "h": 14
+          }
+        },
+        {
+          "selector": "#filters > button:nth-of-type(7)",
+          "html": "<button class=\"fchip\" data-cat=\"Web\" data-cursor=\"\"></button>",
+          "text": "Web 06",
+          "rect": {
+            "x": 688.296875,
+            "y": 4132.953125,
+            "w": 76.921875,
+            "h": 32.5
+          }
+        },
+        {
+          "selector": "button:nth-of-type(7) > span",
+          "html": "<span class=\"count\"></span>",
+          "text": "06",
+          "rect": {
+            "x": 736.90625,
+            "y": 4141.953125,
+            "w": 14.3125,
+            "h": 14
+          }
+        },
+        {
+          "selector": "#filters > button:nth-of-type(8)",
+          "html": "<button class=\"fchip\" data-cat=\"Web3\" data-cursor=\"\"></button>",
+          "text": "Web3 01",
+          "rect": {
+            "x": 771.21875,
+            "y": 4132.953125,
+            "w": 84.0625,
+            "h": 32.5
+          }
+        },
+        {
+          "selector": "button:nth-of-type(8) > span",
+          "html": "<span class=\"count\"></span>",
+          "text": "01",
+          "rect": {
+            "x": 826.96875,
+            "y": 4141.953125,
+            "w": 14.3125,
+            "h": 14
+          }
+        },
+        {
+          "selector": "#accolades > div > div:nth-of-type(1) > div",
+          "html": "<div class=\"section-label\"></div>",
+          "text": "§ 03 RECOGNITION",
+          "rect": {
+            "x": 51.1875,
+            "y": 6578.453125,
+            "w": 220,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "#accolades > div > div:nth-of-type(1) > div > span:nth-of-type(1)",
+          "html": "<span class=\"sn\"></span>",
+          "text": "§ 03",
+          "rect": {
+            "x": 51.1875,
+            "y": 6578.453125,
+            "w": 31.6875,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "#stack > div > div:nth-of-type(1) > div",
+          "html": "<div class=\"section-label\"></div>",
+          "text": "§ 04 STACK",
+          "rect": {
+            "x": 51.1875,
+            "y": 7840.953125,
+            "w": 220,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "#stack > div > div:nth-of-type(1) > div > span:nth-of-type(1)",
+          "html": "<span class=\"sn\"></span>",
+          "text": "§ 04",
+          "rect": {
+            "x": 51.1875,
+            "y": 7840.953125,
+            "w": 31.6875,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "#contact > div:nth-of-type(1) > div:nth-of-type(1) > div",
+          "html": "<div class=\"section-label\"></div>",
+          "text": "§ 05 CONTACT",
+          "rect": {
+            "x": 51.1875,
+            "y": 8597.203125,
+            "w": 220,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "#contact > div:nth-of-type(1) > div:nth-of-type(1) > div > span:nth-of-type(1)",
+          "html": "<span class=\"sn\"></span>",
+          "text": "§ 05",
+          "rect": {
+            "x": 51.1875,
+            "y": 8597.203125,
+            "w": 31.6875,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "#contact > div:nth-of-type(1) > div:nth-of-type(4) > span",
+          "html": "<span></span>",
+          "text": "Designed & BUILT BY HAND — KEERTHIVASAN S V",
+          "rect": {
+            "x": 81.1875,
+            "y": 9208.890625,
+            "w": 338.015625,
+            "h": 25.5
+          }
+        },
+        {
+          "selector": "#commits > div > div:nth-of-type(1) > div",
+          "html": "<div class=\"section-label\"></div>",
+          "text": "§ 06 COMMITS",
+          "rect": {
+            "x": 51.1875,
+            "y": 9769.453125,
+            "w": 220,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "#commits > div > div:nth-of-type(1) > div > span:nth-of-type(1)",
+          "html": "<span class=\"sn\"></span>",
+          "text": "§ 06",
+          "rect": {
+            "x": 51.1875,
+            "y": 9769.453125,
+            "w": 31.6875,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "#commits > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"lk\"></span>",
+          "text": "Less",
+          "rect": {
+            "x": 1052.1875,
+            "y": 10432.203125,
+            "w": 42.8125,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "div:nth-of-type(3) > span:nth-of-type(7)",
+          "html": "<span class=\"lk\"></span>",
+          "text": "More",
+          "rect": {
+            "x": 1186,
+            "y": 10432.203125,
+            "w": 42.8125,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "footer > div > span:nth-of-type(1)",
+          "html": "<span></span>",
+          "text": "© 2026 Keerthivasan S V · Built once, maintained quietly.",
+          "rect": {
+            "x": 51.1875,
+            "y": 10559.703125,
+            "w": 413.828125,
+            "h": 16.5
+          }
+        },
+        {
+          "selector": "footer > div > a",
+          "html": "<a href=\"./home.html\" class=\"term-link\" data-cursor=\"\"></a>",
+          "text": "TERMINAL VERSION ↗",
+          "rect": {
+            "x": 664.234375,
+            "y": 10552.703125,
+            "w": 162.09375,
+            "h": 30.5
+          }
+        },
+        {
+          "selector": "footer > div > span:nth-of-type(2)",
+          "html": "<span></span>",
+          "text": "v3 · last updated 2026.05.20",
+          "rect": {
+            "x": 1025.53125,
+            "y": 10559.703125,
+            "w": 203.28125,
+            "h": 16.5
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "new-window-1j5eu",
+      "rule": "new-window",
+      "title": "A link opens a new window without saying so",
+      "weight": "look",
+      "who": "people who listen to the page, anyone who uses Back",
+      "by": [
+        "flow"
+      ],
+      "measured": "target=\"_blank\", and the words do not say so",
+      "limit": "said before it happens",
+      "source": "WCAG 2.2, 3.2.5 (AAA) https://www.w3.org/WAI/WCAG22/Understanding/change-on-request",
+      "fix": "Add “(opens in a new tab)” to the link, or drop target=\"_blank\".",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div:nth-of-type(3) > div > div:nth-of-type(4) > a:nth-of-type(1)",
+          "html": "<a href=\"./Resume_Keerthi.pdf\" target=\"_blank\" rel=\"noopener\" class=\"btn btn-primary\" data-cursor=\"\" data-magnetic=\"\"></a>",
+          "text": "Resume ↗",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "selector": "div:nth-of-type(3) > div > div:nth-of-type(4) > a:nth-of-type(3)",
+          "html": "<a href=\"https://github.com/Keerthivasan-Venkitajalam\" target=\"_blank\" rel=\"noopener\" class=\"btn btn-ghost\" data-cursor=\"\" data-magnetic=\"\"></a>",
+          "text": "GitHub ↗",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "heading-skip-0jbyw",
+      "rule": "heading-skip",
+      "title": "A heading level is skipped",
+      "weight": "look",
+      "who": "people who listen to the page",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "level 4 straight after level 2",
+      "limit": "level 3",
+      "source": "WCAG 2.2, 1.3.1 https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+      "fix": "Make this an <h3> and set its size in CSS.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div:nth-of-type(1) > h4",
+          "html": "<h4></h4>",
+          "text": "FIND ME",
+          "rect": {
+            "x": 51.1875,
+            "y": 9000.390625,
+            "w": 276.40625,
+            "h": 16.5
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "main-missing-1yxhk",
+      "rule": "main-missing",
+      "title": "No main landmark",
+      "weight": "look",
+      "who": "people who listen to the page",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "no <main>",
+      "limit": "one",
+      "source": "WCAG 2.2, 1.3.1 https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+      "fix": "Put the content of the page in <main>, so people can jump to it.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "html > body",
+          "html": "<body data-theme=\"paper\" data-density=\"default\" style=\"\"></body>",
+          "text": "00 · INDEX → 100. KEERTHIVASAN S V PORTFOLIO · 2026 LIGHTING THE FUSE… K Keerthivasan S V…",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 10607.203125
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "type-near-1d3jb",
+      "rule": "type-near",
+      "title": "A text size used once or twice, next to one used everywhere",
+      "weight": "look",
+      "who": "everyone",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "14 px here, 13 px in 10 other places",
+      "limit": "one size for one job",
+      "source": "Our own limit, not a standard",
+      "fix": "Use 13 px here too.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "svg > text:nth-of-type(2)",
+          "html": "<text class=\"m-spark s2\" x=\"66\" y=\"122\" fill=\"var(--accent)\" font-family=\"Instrument Serif\" font-style=\"italic\" font-size=\"14\" opacity=\"0.7\" data-svg-origin=\"68.00906872749329 117.31217288970947\" transform=\"matrix(1.244…",
+          "text": "·",
+          "rect": {
+            "x": 1068.42822265625,
+            "y": 340.0487060546875,
+            "w": 3,
+            "h": 14
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "type-count-0fqv8",
+      "rule": "type-count",
+      "title": "Many different text sizes",
+      "weight": "look",
+      "who": "everyone",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "14 sizes: 12 px (64), 51.2 px (62), 11 px (43), 13 px (10), 153.6 px (5), 35.8 px (4), 46.1 px (4), 76.8 px (4), 230.4 px (2), 22 px (2), 115.2 px (2), 14 px (1), 18 px (1), 17 px (1)",
+      "limit": "8 sizes",
+      "source": "Our own limit, not a standard",
+      "fix": "Start with the sizes used least: 14 px, 18 px, 17 px.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "div:nth-of-type(1) > div:nth-of-type(4) > span > span",
+          "html": "<span class=\"it\"></span>",
+          "text": "Designed",
+          "rect": {
+            "x": 81.1875,
+            "y": 9209.890625,
+            "w": 53.109375,
+            "h": 22
+          }
+        }
+      ],
+      "opinions": []
+    }
+  ],
+  "objected": [],
+  "unjudged": [
+    {
+      "by": "aesthetic",
+      "what": "Whether it looks good",
+      "why": "That is taste. This reviewer reports counts and outliers."
+    },
+    {
+      "by": "flow",
+      "what": "Where a click leads",
+      "why": "Safe buttons were pressed for dialogs and messages only. Links are not followed and no form is filled in."
+    },
+    {
+      "by": "flow",
+      "what": "Links to other pages",
+      "why": "They are not opened. Only links inside this page are followed."
+    },
+    {
+      "by": "accessibility",
+      "what": "Whether descriptions and labels are true",
+      "why": "It can tell that alt text exists and is not a file name. To ask whether it fits, run it with --model."
+    }
+  ],
+  "looked": {
+    "aesthetic": [
+      "text sizes and families, colours closer than the eye can tell, gaps and edges between neighbours, line length and line height"
+    ],
+    "flow": [
+      "the main action (no filled button in the first view), 89 controls, links on this page, form labels and types"
+    ],
+    "accessibility": [
+      "contrast of 103 pieces of text",
+      "names, headings, landmarks, language, tables, lists, and the focus style of 24 controls"
+    ],
+    "persona": [
+      "colour as the only difference, and words that point by colour or place",
+      "400% zoom (320 × 256 px)",
+      "wider letter, word and line spacing",
+      "size and distance of targets on a 375 px phone",
+      "what still moves after asking for less motion",
+      "the pixels behind 75 pieces of text",
+      "9 safe buttons pressed, 0 of them opening a dialog, and 0 mouse menus tried with the keyboard",
+      "89 real presses of Tab, all the way round"
+    ]
+  }
+}

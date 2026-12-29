@@ -6,7 +6,19 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!**/node_modules", "!**/dist", "!**/coverage", "!**/*.json", "!**/*.md", "!site/fonts", "!site/examples", "!dist-site", "!bench/pages"]
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/dist",
+      "!**/coverage",
+      "!**/*.json",
+      "!**/*.md",
+      "!site/fonts",
+      "!site/examples",
+      "!dist-site",
+      "!bench/pages",
+      "!promo"
+    ]
   },
   "formatter": {
     "enabled": true,

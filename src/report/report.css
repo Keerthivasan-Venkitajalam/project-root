@@ -6,7 +6,7 @@
 /* The title block, as in the corner of a drawing. */
 .block {
   display: grid;
-  grid-template-columns: 1fr auto auto auto;
+  grid-template-columns: minmax(280px, 2fr) minmax(200px, 1fr) auto auto;
   margin-bottom: 32px;
   border: 2px solid var(--line);
   background: var(--sheet);
