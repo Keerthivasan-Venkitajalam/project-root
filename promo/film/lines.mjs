@@ -9,7 +9,7 @@ export const SCENES = [
   { id: 'access', bars: 9, says: 'Accessibility switches the picture off. What is left is what a screen reader gets. Three cards. This one says: Agents. This one says: Sandbox. And this one is a link without a name. It has words. You can see them. They are switched off for everyone who can’t.' },
   { id: 'persona', bars: 12, says: 'Persona is somebody else every time. Somebody without a mouse: a hundred and six stops, and no dead end. Somebody who needs wider letters: and the last line is gone. Somebody in bright sunlight, and a small blue word that misses the limit by four hundredths.' },
   { id: 'compare', bars: 8, says: 'Then they compare notes. Accessibility says: in eight places, nobody can see where the keyboard is. Persona says: I was just there. Look. There is a ring around every one. So eight remarks come off the list.' },
-  { id: 'pages', bars: 5, says: 'We went on to eight more pages. Seventy three times, one reviewer talked another one out of it.' },
+  { id: 'pages', bars: 5, says: 'Then eight more pages. Over all nine, seventy three times, one reviewer talked another one out of it.' },
   { id: 'list', bars: 6, says: 'What is left is nine notes. One stops somebody. Three slow somebody down. Five are worth a look. On a page like this, nine is a compliment.' },
   { id: 'end', bars: 5, says: 'Is it beautiful? You can see that for yourself. Critwall looks at the rest.' },
 ];

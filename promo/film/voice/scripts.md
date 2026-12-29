@@ -19,7 +19,7 @@ Persona is somebody else every time. Somebody without a mouse: a hundred and six
 
 Then they compare notes. Accessibility says: in eight places, nobody can see where the keyboard is. Persona says: I was just there. Look. There is a ring around every one. So eight remarks come off the list.
 
-We went on to eight more pages. Seventy three times, one reviewer talked another one out of it.
+Then eight more pages. Over all nine, seventy three times, one reviewer talked another one out of it.
 
 What is left is nine notes. One stops somebody. Three slow somebody down. Five are worth a look. On a page like this, nine is a compliment.
 
