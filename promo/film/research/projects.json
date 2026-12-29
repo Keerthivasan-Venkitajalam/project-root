@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "page": "https://www.keerthivasan.site/projects",
   "title": "Projects · Keerthivasan S V (Keerthivasan Venkitajalam) | Production AI, Hackathon Wins, Patents",
-  "when": "2026-12-29T10:01:21.263Z",
+  "when": "2026-12-29T12:37:58.849Z",
   "how": "browser",
-  "took": 28919,
+  "took": 62133,
   "findings": [
     {
       "id": "focus-unseen-0jncy",
@@ -608,7 +608,7 @@
           "text": "",
           "rect": {
             "x": 0,
-            "y": 28.867733001708984,
+            "y": 24.447465896606445,
             "w": 1280,
             "h": 2
           }
@@ -1945,35 +1945,6 @@
             "y": 564.28125,
             "w": 344,
             "h": 727.59375
-          }
-        }
-      ],
-      "opinions": []
-    },
-    {
-      "id": "cut-when-spaced-00i9z",
-      "rule": "cut-when-spaced",
-      "title": "Text is cut off with wider letter and line spacing",
-      "weight": "slows",
-      "who": "people with dyslexia",
-      "by": [
-        "persona"
-      ],
-      "measured": "152 px of the text is past the right edge",
-      "limit": "all of it in view",
-      "source": "WCAG 2.2, 1.4.12 https://www.w3.org/WAI/WCAG22/Understanding/text-spacing",
-      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
-      "effort": "medium",
-      "places": [
-        {
-          "selector": "article:nth-of-type(26) > span:nth-of-type(1)",
-          "html": "<span class=\"award-ribbon\"></span>",
-          "text": "emoji_events Google Solutions Challenge · Regional Bootcamp",
-          "rect": {
-            "x": 481,
-            "y": 6760.734375,
-            "w": 252,
-            "h": 24.5
           }
         }
       ],
@@ -4482,6 +4453,2946 @@
             "h": 26.5
           },
           "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(19) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2025",
+          "rect": {
+            "x": 359.078125,
+            "y": 5191.34375,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(19) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge iot\" title=\"Category: Robotics &amp; IoT\"></span>",
+          "text": "memory ROBOTICS & IOT",
+          "rect": {
+            "x": 276.796875,
+            "y": 5319.34375,
+            "w": 130.203125,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(19) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Python",
+          "rect": {
+            "x": 141,
+            "y": 5555.9375,
+            "w": 74.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(19) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "OpenCV",
+          "rect": {
+            "x": 229.828125,
+            "y": 5555.9375,
+            "w": 74.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(19) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Kinematics",
+          "rect": {
+            "x": 141,
+            "y": 5594.4375,
+            "w": 101.21875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(19) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Force Control",
+          "rect": {
+            "x": 141,
+            "y": 5632.9375,
+            "w": 121.03125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(19) > div > div:nth-of-type(2) > span:nth-of-type(5)",
+          "html": "<span class=\"tag tag-more\" title=\"Gazebo, PyBullet, RoboDK\"></span>",
+          "text": "+3",
+          "rect": {
+            "x": 276.03125,
+            "y": 5632.9375,
+            "w": 48.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(19) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Sub-mm accuracy",
+          "rect": {
+            "x": 137,
+            "y": 5701.4375,
+            "w": 131.65625,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(19) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Adaptive force",
+          "rect": {
+            "x": 137,
+            "y": 5733.9375,
+            "w": 124.953125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(19) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Validated in sim",
+          "rect": {
+            "x": 137,
+            "y": 5766.4375,
+            "w": 138.375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(20) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2025",
+          "rect": {
+            "x": 751.078125,
+            "y": 5191.34375,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(20) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge web\" title=\"Category: Web\"></span>",
+          "text": "language WEB",
+          "rect": {
+            "x": 743.59375,
+            "y": 5319.34375,
+            "w": 55.40625,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(20) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "HTML",
+          "rect": {
+            "x": 533,
+            "y": 5529.9375,
+            "w": 61.625,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(20) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "CSS",
+          "rect": {
+            "x": 608.625,
+            "y": 5529.9375,
+            "w": 55.03125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(20) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "JavaScript",
+          "rect": {
+            "x": 533,
+            "y": 5568.4375,
+            "w": 101.21875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(20) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Responsive Design",
+          "rect": {
+            "x": 533,
+            "y": 5606.9375,
+            "w": 147.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(20) > div > div:nth-of-type(2) > span:nth-of-type(5)",
+          "html": "<span class=\"tag tag-more\" title=\"Terminal UI\"></span>",
+          "text": "+1",
+          "rect": {
+            "x": 694.421875,
+            "y": 5606.9375,
+            "w": 48.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(20) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Vanilla JS",
+          "rect": {
+            "x": 529,
+            "y": 5675.4375,
+            "w": 98.109375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(20) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Mobile-first",
+          "rect": {
+            "x": 633.109375,
+            "y": 5675.4375,
+            "w": 111.53125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(20) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Custom animations",
+          "rect": {
+            "x": 529,
+            "y": 5707.9375,
+            "w": 145.078125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(21) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2025",
+          "rect": {
+            "x": 1143.078125,
+            "y": 5191.34375,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(21) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge web\" title=\"Category: Web\"></span>",
+          "text": "language WEB",
+          "rect": {
+            "x": 1135.59375,
+            "y": 5319.34375,
+            "w": 55.40625,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(21) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Next.js",
+          "rect": {
+            "x": 925,
+            "y": 5529.9375,
+            "w": 81.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(21) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "React",
+          "rect": {
+            "x": 1020.421875,
+            "y": 5529.9375,
+            "w": 68.21875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(21) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Tailwind CSS",
+          "rect": {
+            "x": 925,
+            "y": 5568.4375,
+            "w": 114.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(21) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "GSAP",
+          "rect": {
+            "x": 1053.421875,
+            "y": 5568.4375,
+            "w": 61.625,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(21) > div > div:nth-of-type(2) > span:nth-of-type(5)",
+          "html": "<span class=\"tag tag-more\" title=\"Vercel\"></span>",
+          "text": "+1",
+          "rect": {
+            "x": 925,
+            "y": 5606.9375,
+            "w": 48.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(21) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "10-person team",
+          "rect": {
+            "x": 921,
+            "y": 5675.4375,
+            "w": 124.953125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(21) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Live in production",
+          "rect": {
+            "x": 921,
+            "y": 5707.9375,
+            "w": 151.78125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(21) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "CI/CD on Vercel",
+          "rect": {
+            "x": 921,
+            "y": 5740.4375,
+            "w": 131.65625,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(22) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2025",
+          "rect": {
+            "x": 359.078125,
+            "y": 5966.9375,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(22) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge web\" title=\"Category: Web\"></span>",
+          "text": "language WEB",
+          "rect": {
+            "x": 351.59375,
+            "y": 6094.9375,
+            "w": 55.40625,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(22) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Next.js",
+          "rect": {
+            "x": 141,
+            "y": 6285.234375,
+            "w": 81.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(22) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "React",
+          "rect": {
+            "x": 236.421875,
+            "y": 6285.234375,
+            "w": 68.21875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(22) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Tailwind CSS",
+          "rect": {
+            "x": 141,
+            "y": 6323.734375,
+            "w": 114.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(22) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Node.js",
+          "rect": {
+            "x": 269.421875,
+            "y": 6323.734375,
+            "w": 81.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(22) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "6-person team",
+          "rect": {
+            "x": 137,
+            "y": 6392.234375,
+            "w": 118.234375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(22) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Component library",
+          "rect": {
+            "x": 137,
+            "y": 6424.734375,
+            "w": 145.078125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(22) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Live site",
+          "rect": {
+            "x": 137,
+            "y": 6457.234375,
+            "w": 91.390625,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(23) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2025",
+          "rect": {
+            "x": 751.078125,
+            "y": 5966.9375,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(23) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge web\" title=\"Category: Web\"></span>",
+          "text": "language WEB",
+          "rect": {
+            "x": 743.59375,
+            "y": 6094.9375,
+            "w": 55.40625,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(23) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Next.js",
+          "rect": {
+            "x": 533,
+            "y": 6305.53125,
+            "w": 81.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(23) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "React",
+          "rect": {
+            "x": 628.421875,
+            "y": 6305.53125,
+            "w": 68.21875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(23) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Tailwind CSS",
+          "rect": {
+            "x": 533,
+            "y": 6344.03125,
+            "w": 114.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(23) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "GSAP",
+          "rect": {
+            "x": 661.421875,
+            "y": 6344.03125,
+            "w": 61.625,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(23) > div > div:nth-of-type(2) > span:nth-of-type(5)",
+          "html": "<span class=\"tag tag-more\" title=\"ShadCN\"></span>",
+          "text": "+1",
+          "rect": {
+            "x": 533,
+            "y": 6382.53125,
+            "w": 48.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(23) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "+25% aesthetic",
+          "rect": {
+            "x": 529,
+            "y": 6451.03125,
+            "w": 124.953125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(23) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "+30% UX score",
+          "rect": {
+            "x": 529,
+            "y": 6483.53125,
+            "w": 118.234375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(23) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Live for 1,500+ attendees",
+          "rect": {
+            "x": 529,
+            "y": 6516.03125,
+            "w": 198.75,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(24) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2025",
+          "rect": {
+            "x": 1143.078125,
+            "y": 5966.9375,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(24) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge health\" title=\"Category: HealthTech\"></span>",
+          "text": "favorite HEALTHTECH",
+          "rect": {
+            "x": 1088,
+            "y": 6094.9375,
+            "w": 103,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(24) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Python",
+          "rect": {
+            "x": 925,
+            "y": 6311.234375,
+            "w": 74.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(24) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Bioinformatics",
+          "rect": {
+            "x": 925,
+            "y": 6349.734375,
+            "w": 127.625,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(24) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Genomics",
+          "rect": {
+            "x": 925,
+            "y": 6388.234375,
+            "w": 88.03125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(24) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "MSA",
+          "rect": {
+            "x": 1027.03125,
+            "y": 6388.234375,
+            "w": 55.03125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(24) > div > div:nth-of-type(2) > span:nth-of-type(5)",
+          "html": "<span class=\"tag tag-more\" title=\"Phylogenetics\"></span>",
+          "text": "+1",
+          "rect": {
+            "x": 925,
+            "y": 6426.734375,
+            "w": 48.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(24) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "From-scratch MSA",
+          "rect": {
+            "x": 921,
+            "y": 6495.234375,
+            "w": 138.375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(24) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "U.S. datasets",
+          "rect": {
+            "x": 921,
+            "y": 6527.734375,
+            "w": 118.234375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(24) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Phylogenetic trees",
+          "rect": {
+            "x": 921,
+            "y": 6560.234375,
+            "w": 151.78125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(25) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2025",
+          "rect": {
+            "x": 359.078125,
+            "y": 6760.734375,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(25) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge iot\" title=\"Category: Robotics &amp; IoT\"></span>",
+          "text": "memory ROBOTICS & IOT",
+          "rect": {
+            "x": 276.796875,
+            "y": 6888.734375,
+            "w": 130.203125,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(25) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "PCB Design",
+          "rect": {
+            "x": 141,
+            "y": 7151.328125,
+            "w": 101.21875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(25) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "ESP32",
+          "rect": {
+            "x": 256.21875,
+            "y": 7151.328125,
+            "w": 68.21875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(25) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "DRV8825",
+          "rect": {
+            "x": 141,
+            "y": 7189.828125,
+            "w": 81.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(25) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "PCA9685",
+          "rect": {
+            "x": 236.421875,
+            "y": 7189.828125,
+            "w": 81.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(25) > div > div:nth-of-type(2) > span:nth-of-type(5)",
+          "html": "<span class=\"tag tag-more\" title=\"Motor Control, Power Electronics, Embedded Systems\"></span>",
+          "text": "+3",
+          "rect": {
+            "x": 141,
+            "y": 7228.328125,
+            "w": 48.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(25) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "ESP32 WROOM-32",
+          "rect": {
+            "x": 137,
+            "y": 7296.828125,
+            "w": 124.953125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(25) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "DRV8825 + PCA9685",
+          "rect": {
+            "x": 137,
+            "y": 7329.328125,
+            "w": 145.078125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(25) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Custom PCB",
+          "rect": {
+            "x": 137,
+            "y": 7361.828125,
+            "w": 98.109375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(26) > span:nth-of-type(1) > span",
+          "html": "<span></span>",
+          "text": "Google Solutions Challenge · Regional Bootcamp",
+          "rect": {
+            "x": 510,
+            "y": 6764.734375,
+            "w": 308.671875,
+            "h": 16.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(26) > span:nth-of-type(2)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2024",
+          "rect": {
+            "x": 751.078125,
+            "y": 6760.734375,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(26) > span:nth-of-type(3)",
+          "html": "<span class=\"category-badge ai\" title=\"Category: Agentic AI\"></span>",
+          "text": "smart_toy AGENTIC AI",
+          "rect": {
+            "x": 696,
+            "y": 6888.734375,
+            "w": 103,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(26) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Python",
+          "rect": {
+            "x": 533,
+            "y": 7151.328125,
+            "w": 74.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(26) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "AI",
+          "rect": {
+            "x": 621.828125,
+            "y": 7151.328125,
+            "w": 48.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(26) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Aerospace",
+          "rect": {
+            "x": 533,
+            "y": 7189.828125,
+            "w": 94.625,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(26) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Trajectory Optimization",
+          "rect": {
+            "x": 533,
+            "y": 7228.328125,
+            "w": 187.03125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(26) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Trajectory optimization",
+          "rect": {
+            "x": 529,
+            "y": 7296.828125,
+            "w": 185.34375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(26) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Fuel-efficiency model",
+          "rect": {
+            "x": 529,
+            "y": 7329.328125,
+            "w": 171.921875,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(26) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "GDSC shortlist",
+          "rect": {
+            "x": 529,
+            "y": 7361.828125,
+            "w": 124.953125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(27) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2024",
+          "rect": {
+            "x": 1143.078125,
+            "y": 6760.734375,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(27) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge health\" title=\"Category: HealthTech\"></span>",
+          "text": "favorite HEALTHTECH",
+          "rect": {
+            "x": 1088,
+            "y": 6888.734375,
+            "w": 103,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(27) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Python",
+          "rect": {
+            "x": 925,
+            "y": 7105.03125,
+            "w": 74.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(27) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "TensorFlow",
+          "rect": {
+            "x": 1013.828125,
+            "y": 7105.03125,
+            "w": 101.21875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(27) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "CNN",
+          "rect": {
+            "x": 925,
+            "y": 7143.53125,
+            "w": 55.03125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(27) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Docker",
+          "rect": {
+            "x": 994.03125,
+            "y": 7143.53125,
+            "w": 74.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(27) > div > div:nth-of-type(2) > span:nth-of-type(5)",
+          "html": "<span class=\"tag tag-more\" title=\"Computer Vision\"></span>",
+          "text": "+1",
+          "rect": {
+            "x": 1082.859375,
+            "y": 7143.53125,
+            "w": 48.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(27) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "92% accuracy",
+          "rect": {
+            "x": 921,
+            "y": 7212.03125,
+            "w": 111.53125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(27) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "25K images",
+          "rect": {
+            "x": 1038.53125,
+            "y": 7212.03125,
+            "w": 98.109375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(27) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Docker-packaged",
+          "rect": {
+            "x": 921,
+            "y": 7244.53125,
+            "w": 131.65625,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(28) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2024",
+          "rect": {
+            "x": 359.078125,
+            "y": 7562.328125,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(28) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge health\" title=\"Category: HealthTech\"></span>",
+          "text": "favorite HEALTHTECH",
+          "rect": {
+            "x": 304,
+            "y": 7690.328125,
+            "w": 103,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(28) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Mobile",
+          "rect": {
+            "x": 141,
+            "y": 7900.921875,
+            "w": 74.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(28) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "AI",
+          "rect": {
+            "x": 229.828125,
+            "y": 7900.921875,
+            "w": 48.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(28) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Healthcare",
+          "rect": {
+            "x": 141,
+            "y": 7939.421875,
+            "w": 101.21875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(28) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Personalisation",
+          "rect": {
+            "x": 141,
+            "y": 7977.921875,
+            "w": 134.21875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(28) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Top 125 / ThingQbator",
+          "rect": {
+            "x": 137,
+            "y": 8046.421875,
+            "w": 171.921875,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(28) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Personalised",
+          "rect": {
+            "x": 137,
+            "y": 8078.921875,
+            "w": 111.53125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(28) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Privacy-first",
+          "rect": {
+            "x": 137,
+            "y": 8111.421875,
+            "w": 118.234375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(29) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2024",
+          "rect": {
+            "x": 751.078125,
+            "y": 7562.328125,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(29) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge health\" title=\"Category: HealthTech\"></span>",
+          "text": "favorite HEALTHTECH",
+          "rect": {
+            "x": 696,
+            "y": 7690.328125,
+            "w": 103,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(29) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Mobile",
+          "rect": {
+            "x": 533,
+            "y": 7880.625,
+            "w": 74.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(29) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Real-time Tracking",
+          "rect": {
+            "x": 533,
+            "y": 7919.125,
+            "w": 154.03125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(29) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Healthcare",
+          "rect": {
+            "x": 533,
+            "y": 7957.625,
+            "w": 101.21875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(29) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Database Design",
+          "rect": {
+            "x": 533,
+            "y": 7996.125,
+            "w": 134.21875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(29) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Real-time dispatch",
+          "rect": {
+            "x": 529,
+            "y": 8064.625,
+            "w": 151.78125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(29) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "ThingQbator selection",
+          "rect": {
+            "x": 529,
+            "y": 8097.125,
+            "w": 171.921875,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(29) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Low-latency",
+          "rect": {
+            "x": 529,
+            "y": 8129.625,
+            "w": 104.8125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(30) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2024",
+          "rect": {
+            "x": 1143.078125,
+            "y": 7562.328125,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(30) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge health\" title=\"Category: HealthTech\"></span>",
+          "text": "favorite HEALTHTECH",
+          "rect": {
+            "x": 1088,
+            "y": 7690.328125,
+            "w": 103,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(30) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "IoT",
+          "rect": {
+            "x": 925,
+            "y": 7900.921875,
+            "w": 55.03125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(30) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Python",
+          "rect": {
+            "x": 994.03125,
+            "y": 7900.921875,
+            "w": 74.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(30) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "React",
+          "rect": {
+            "x": 925,
+            "y": 7939.421875,
+            "w": 68.21875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(30) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "TailwindCSS",
+          "rect": {
+            "x": 1007.21875,
+            "y": 7939.421875,
+            "w": 107.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(30) > div > div:nth-of-type(2) > span:nth-of-type(5)",
+          "html": "<span class=\"tag tag-more\" title=\"Node.js, Healthcare, Sensor Integration\"></span>",
+          "text": "+3",
+          "rect": {
+            "x": 925,
+            "y": 7977.921875,
+            "w": 48.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(30) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Real-time vitals",
+          "rect": {
+            "x": 921,
+            "y": 8046.421875,
+            "w": 138.375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(30) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "EvoLUMIN finalist",
+          "rect": {
+            "x": 921,
+            "y": 8078.921875,
+            "w": 145.078125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(30) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "React + Node",
+          "rect": {
+            "x": 921,
+            "y": 8111.421875,
+            "w": 111.53125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(31) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2024",
+          "rect": {
+            "x": 359.078125,
+            "y": 8330.125,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(31) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge web\" title=\"Category: Web\"></span>",
+          "text": "language WEB",
+          "rect": {
+            "x": 351.59375,
+            "y": 8458.125,
+            "w": 55.40625,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(31) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "React",
+          "rect": {
+            "x": 141,
+            "y": 8668.71875,
+            "w": 68.21875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(31) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "TailwindCSS",
+          "rect": {
+            "x": 223.21875,
+            "y": 8668.71875,
+            "w": 107.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(31) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Node.js",
+          "rect": {
+            "x": 141,
+            "y": 8707.21875,
+            "w": 81.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(31) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "MongoDB",
+          "rect": {
+            "x": 236.421875,
+            "y": 8707.21875,
+            "w": 81.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(31) > div > div:nth-of-type(2) > span:nth-of-type(5)",
+          "html": "<span class=\"tag tag-more\" title=\"Git, Heroku\"></span>",
+          "text": "+2",
+          "rect": {
+            "x": 141,
+            "y": 8745.71875,
+            "w": 48.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(31) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Full-stack",
+          "rect": {
+            "x": 137,
+            "y": 8814.21875,
+            "w": 98.109375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(31) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Responsive",
+          "rect": {
+            "x": 241.109375,
+            "y": 8814.21875,
+            "w": 98.109375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(31) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Heroku deploy",
+          "rect": {
+            "x": 137,
+            "y": 8846.71875,
+            "w": 118.234375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(32) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2024",
+          "rect": {
+            "x": 751.078125,
+            "y": 8330.125,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(32) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge code\" title=\"Category: Systems\"></span>",
+          "text": "terminal SYSTEMS",
+          "rect": {
+            "x": 716.390625,
+            "y": 8458.125,
+            "w": 82.609375,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(32) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "C",
+          "rect": {
+            "x": 533,
+            "y": 8700.421875,
+            "w": 41.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(32) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "File Systems",
+          "rect": {
+            "x": 588.828125,
+            "y": 8700.421875,
+            "w": 114.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(32) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "FAT",
+          "rect": {
+            "x": 533,
+            "y": 8738.921875,
+            "w": 55.03125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(32) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Operating Systems",
+          "rect": {
+            "x": 533,
+            "y": 8777.421875,
+            "w": 147.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(32) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Block allocation",
+          "rect": {
+            "x": 529,
+            "y": 8845.921875,
+            "w": 138.375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(32) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "FAT indexing",
+          "rect": {
+            "x": 529,
+            "y": 8878.421875,
+            "w": 111.53125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(32) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "OS coursework",
+          "rect": {
+            "x": 529,
+            "y": 8910.921875,
+            "w": 118.234375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(33) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2024",
+          "rect": {
+            "x": 1143.078125,
+            "y": 8330.125,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(33) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge ai\" title=\"Category: Agentic AI\"></span>",
+          "text": "smart_toy AGENTIC AI",
+          "rect": {
+            "x": 1088,
+            "y": 8458.125,
+            "w": 103,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(33) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Python",
+          "rect": {
+            "x": 925,
+            "y": 8798.71875,
+            "w": 74.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(33) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Scikit-Learn",
+          "rect": {
+            "x": 1013.828125,
+            "y": 8798.71875,
+            "w": 114.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(33) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "IoT",
+          "rect": {
+            "x": 925,
+            "y": 8837.21875,
+            "w": 55.03125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(33) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Anomaly Detection",
+          "rect": {
+            "x": 925,
+            "y": 8875.71875,
+            "w": 147.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(33) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Predictive maintenance",
+          "rect": {
+            "x": 921,
+            "y": 8944.21875,
+            "w": 178.625,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(33) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Anomaly detection",
+          "rect": {
+            "x": 921,
+            "y": 8976.71875,
+            "w": 145.078125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(33) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Scikit-Learn",
+          "rect": {
+            "x": 921,
+            "y": 9009.21875,
+            "w": 111.53125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(34) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2024",
+          "rect": {
+            "x": 359.078125,
+            "y": 9209.71875,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(34) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge code\" title=\"Category: Systems\"></span>",
+          "text": "terminal SYSTEMS",
+          "rect": {
+            "x": 324.390625,
+            "y": 9337.71875,
+            "w": 82.609375,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(34) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "C",
+          "rect": {
+            "x": 141,
+            "y": 9574.3125,
+            "w": 41.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(34) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Algorithms",
+          "rect": {
+            "x": 196.828125,
+            "y": 9574.3125,
+            "w": 101.21875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(34) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Graph Theory",
+          "rect": {
+            "x": 141,
+            "y": 9612.8125,
+            "w": 114.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(34) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Operating Systems",
+          "rect": {
+            "x": 141,
+            "y": 9651.3125,
+            "w": 147.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(34) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "4 algorithms",
+          "rect": {
+            "x": 137,
+            "y": 9719.8125,
+            "w": 111.53125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(34) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Cycle detection",
+          "rect": {
+            "x": 137,
+            "y": 9752.3125,
+            "w": 131.65625,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(34) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "RAG analysis",
+          "rect": {
+            "x": 137,
+            "y": 9784.8125,
+            "w": 111.53125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(35) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2024",
+          "rect": {
+            "x": 751.078125,
+            "y": 9209.71875,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(35) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge ai\" title=\"Category: Agentic AI\"></span>",
+          "text": "smart_toy AGENTIC AI",
+          "rect": {
+            "x": 696,
+            "y": 9337.71875,
+            "w": 103,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(35) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Python",
+          "rect": {
+            "x": 533,
+            "y": 9574.3125,
+            "w": 74.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(35) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Remote Sensing",
+          "rect": {
+            "x": 533,
+            "y": 9612.8125,
+            "w": 127.625,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(35) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Machine Learning",
+          "rect": {
+            "x": 533,
+            "y": 9651.3125,
+            "w": 140.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(35) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Image Processing",
+          "rect": {
+            "x": 533,
+            "y": 9689.8125,
+            "w": 140.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(35) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Satellite imagery",
+          "rect": {
+            "x": 529,
+            "y": 9758.3125,
+            "w": 145.078125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(35) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Disaster prediction",
+          "rect": {
+            "x": 529,
+            "y": 9790.8125,
+            "w": 158.5,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(35) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "ML pipeline",
+          "rect": {
+            "x": 529,
+            "y": 9823.3125,
+            "w": 104.8125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(36) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2024",
+          "rect": {
+            "x": 1143.078125,
+            "y": 9209.71875,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(36) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge health\" title=\"Category: HealthTech\"></span>",
+          "text": "favorite HEALTHTECH",
+          "rect": {
+            "x": 1088,
+            "y": 9337.71875,
+            "w": 103,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(36) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Python",
+          "rect": {
+            "x": 925,
+            "y": 9626.3125,
+            "w": 74.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(36) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "AI",
+          "rect": {
+            "x": 1013.828125,
+            "y": 9626.3125,
+            "w": 48.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(36) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Genomics",
+          "rect": {
+            "x": 925,
+            "y": 9664.8125,
+            "w": 88.03125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(36) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Bioinformatics",
+          "rect": {
+            "x": 925,
+            "y": 9703.3125,
+            "w": 127.625,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(36) > div > div:nth-of-type(2) > span:nth-of-type(5)",
+          "html": "<span class=\"tag tag-more\" title=\"Clinical Data\"></span>",
+          "text": "+1",
+          "rect": {
+            "x": 1066.625,
+            "y": 9703.3125,
+            "w": 48.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(36) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Genomic + clinical",
+          "rect": {
+            "x": 921,
+            "y": 9771.8125,
+            "w": 151.78125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(36) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Personalized",
+          "rect": {
+            "x": 921,
+            "y": 9804.3125,
+            "w": 111.53125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(36) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "AI-driven",
+          "rect": {
+            "x": 1038.53125,
+            "y": 9804.3125,
+            "w": 91.390625,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(37) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2024",
+          "rect": {
+            "x": 359.078125,
+            "y": 10023.8125,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(37) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge ai\" title=\"Category: Agentic AI\"></span>",
+          "text": "smart_toy AGENTIC AI",
+          "rect": {
+            "x": 304,
+            "y": 10151.8125,
+            "w": 103,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(37) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Python",
+          "rect": {
+            "x": 141,
+            "y": 10394.109375,
+            "w": 74.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(37) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Machine Learning",
+          "rect": {
+            "x": 141,
+            "y": 10432.609375,
+            "w": 140.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(37) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Optimization",
+          "rect": {
+            "x": 141,
+            "y": 10471.109375,
+            "w": 114.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(37) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Parallel Computing",
+          "rect": {
+            "x": 141,
+            "y": 10509.609375,
+            "w": 154.03125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(37) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "ILS + ML",
+          "rect": {
+            "x": 137,
+            "y": 10578.109375,
+            "w": 84.6875,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(37) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Sequential + parallel",
+          "rect": {
+            "x": 137,
+            "y": 10610.609375,
+            "w": 171.921875,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(37) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "TSP variants",
+          "rect": {
+            "x": 137,
+            "y": 10643.109375,
+            "w": 111.53125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(38) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2024",
+          "rect": {
+            "x": 751.078125,
+            "y": 10023.8125,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(38) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge ai\" title=\"Category: Agentic AI\"></span>",
+          "text": "smart_toy AGENTIC AI",
+          "rect": {
+            "x": 696,
+            "y": 10151.8125,
+            "w": 103,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(38) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Python",
+          "rect": {
+            "x": 533,
+            "y": 10388.40625,
+            "w": 74.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(38) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Neural Networks",
+          "rect": {
+            "x": 533,
+            "y": 10426.90625,
+            "w": 134.21875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(38) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Graph Theory",
+          "rect": {
+            "x": 533,
+            "y": 10465.40625,
+            "w": 114.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(38) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "GNN",
+          "rect": {
+            "x": 661.421875,
+            "y": 10465.40625,
+            "w": 55.03125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(38) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Graph convolutions",
+          "rect": {
+            "x": 529,
+            "y": 10533.90625,
+            "w": 151.78125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(38) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Message passing",
+          "rect": {
+            "x": 529,
+            "y": 10566.40625,
+            "w": 131.65625,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(38) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Node classification",
+          "rect": {
+            "x": 529,
+            "y": 10598.90625,
+            "w": 158.5,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(39) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2024",
+          "rect": {
+            "x": 1143.078125,
+            "y": 10023.8125,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(39) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge web\" title=\"Category: Web\"></span>",
+          "text": "language WEB",
+          "rect": {
+            "x": 1135.59375,
+            "y": 10151.8125,
+            "w": 55.40625,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(39) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "HTML",
+          "rect": {
+            "x": 925,
+            "y": 10388.40625,
+            "w": 61.625,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(39) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "CSS",
+          "rect": {
+            "x": 1000.625,
+            "y": 10388.40625,
+            "w": 55.03125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(39) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "JavaScript",
+          "rect": {
+            "x": 925,
+            "y": 10426.90625,
+            "w": 101.21875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(39) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "UI Design",
+          "rect": {
+            "x": 1040.21875,
+            "y": 10426.90625,
+            "w": 94.625,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(39) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "UI study",
+          "rect": {
+            "x": 921,
+            "y": 10495.40625,
+            "w": 84.6875,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(39) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Financial dashboard",
+          "rect": {
+            "x": 921,
+            "y": 10527.90625,
+            "w": 158.5,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(39) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Info hierarchy",
+          "rect": {
+            "x": 921,
+            "y": 10560.40625,
+            "w": 124.953125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(40) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2024",
+          "rect": {
+            "x": 359.078125,
+            "y": 10843.609375,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(40) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge code\" title=\"Category: Systems\"></span>",
+          "text": "terminal SYSTEMS",
+          "rect": {
+            "x": 324.390625,
+            "y": 10971.609375,
+            "w": 82.609375,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(40) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Java",
+          "rect": {
+            "x": 141,
+            "y": 11161.90625,
+            "w": 61.625,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(40) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Audio Processing",
+          "rect": {
+            "x": 141,
+            "y": 11200.40625,
+            "w": 140.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(40) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Java Sound API",
+          "rect": {
+            "x": 141,
+            "y": 11238.90625,
+            "w": 127.625,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(40) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Play / pause / select",
+          "rect": {
+            "x": 137,
+            "y": 11307.40625,
+            "w": 171.921875,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(40) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Java Sound",
+          "rect": {
+            "x": 137,
+            "y": 11339.90625,
+            "w": 98.109375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(40) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "From scratch",
+          "rect": {
+            "x": 241.109375,
+            "y": 11339.90625,
+            "w": 111.53125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(41) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2024",
+          "rect": {
+            "x": 751.078125,
+            "y": 10843.609375,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(41) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge code\" title=\"Category: Systems\"></span>",
+          "text": "terminal SYSTEMS",
+          "rect": {
+            "x": 716.390625,
+            "y": 10971.609375,
+            "w": 82.609375,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(41) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "MIPS",
+          "rect": {
+            "x": 533,
+            "y": 11187.90625,
+            "w": 61.625,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(41) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Assembly",
+          "rect": {
+            "x": 608.625,
+            "y": 11187.90625,
+            "w": 88.03125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(41) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Image Processing",
+          "rect": {
+            "x": 533,
+            "y": 11226.40625,
+            "w": 140.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(41) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Low-level Computing",
+          "rect": {
+            "x": 533,
+            "y": 11264.90625,
+            "w": 160.625,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(41) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "MIPS assembly",
+          "rect": {
+            "x": 529,
+            "y": 11333.40625,
+            "w": 118.234375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(41) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Pixel-level ops",
+          "rect": {
+            "x": 529,
+            "y": 11365.90625,
+            "w": 131.65625,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(41) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Coursework deep-dive",
+          "rect": {
+            "x": 529,
+            "y": 11398.40625,
+            "w": 165.203125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(42) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2024",
+          "rect": {
+            "x": 1143.078125,
+            "y": 10843.609375,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(42) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge ai\" title=\"Category: Agentic AI\"></span>",
+          "text": "smart_toy AGENTIC AI",
+          "rect": {
+            "x": 1088,
+            "y": 10971.609375,
+            "w": 103,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(42) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Python",
+          "rect": {
+            "x": 925,
+            "y": 11208.203125,
+            "w": 74.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(42) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "PCA",
+          "rect": {
+            "x": 1013.828125,
+            "y": 11208.203125,
+            "w": 55.03125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(42) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "SVD",
+          "rect": {
+            "x": 1082.859375,
+            "y": 11208.203125,
+            "w": 55.03125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(42) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Linear Algebra",
+          "rect": {
+            "x": 925,
+            "y": 11246.703125,
+            "w": 127.625,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(42) > div > div:nth-of-type(2) > span:nth-of-type(5)",
+          "html": "<span class=\"tag tag-more\" title=\"Computer Vision\"></span>",
+          "text": "+1",
+          "rect": {
+            "x": 1066.625,
+            "y": 11246.703125,
+            "w": 48.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(42) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Eigenfaces",
+          "rect": {
+            "x": 921,
+            "y": 11315.203125,
+            "w": 98.109375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(42) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "PCA + SVD",
+          "rect": {
+            "x": 1025.109375,
+            "y": 11315.203125,
+            "w": 91.390625,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(42) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Linear algebra foundations",
+          "rect": {
+            "x": 921,
+            "y": 11347.703125,
+            "w": 205.46875,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(43) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2024",
+          "rect": {
+            "x": 359.078125,
+            "y": 11598.90625,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(43) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge iot\" title=\"Category: Robotics &amp; IoT\"></span>",
+          "text": "memory ROBOTICS & IOT",
+          "rect": {
+            "x": 276.796875,
+            "y": 11726.90625,
+            "w": 130.203125,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(43) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Digital Logic",
+          "rect": {
+            "x": 141,
+            "y": 11963.5,
+            "w": 121.03125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(43) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Hardware",
+          "rect": {
+            "x": 141,
+            "y": 12002,
+            "w": 88.03125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(43) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "SR Flip-flop",
+          "rect": {
+            "x": 141,
+            "y": 12040.5,
+            "w": 114.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(43) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "CPU Design",
+          "rect": {
+            "x": 141,
+            "y": 12079,
+            "w": 101.21875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(43) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "SR flip-flop based",
+          "rect": {
+            "x": 137,
+            "y": 12147.5,
+            "w": 151.78125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(43) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Serial adder",
+          "rect": {
+            "x": 137,
+            "y": 12180,
+            "w": 111.53125,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(43) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "CPU-from-scratch series",
+          "rect": {
+            "x": 137,
+            "y": 12212.5,
+            "w": 185.34375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(44) > span:nth-of-type(1)",
+          "html": "<span class=\"year\"></span>",
+          "text": "2024",
+          "rect": {
+            "x": 751.078125,
+            "y": 11598.90625,
+            "w": 47.921875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(44) > span:nth-of-type(2)",
+          "html": "<span class=\"category-badge code\" title=\"Category: Systems\"></span>",
+          "text": "terminal SYSTEMS",
+          "rect": {
+            "x": 716.390625,
+            "y": 11726.90625,
+            "w": 82.609375,
+            "h": 23
+          },
+          "value": "10 px"
+        },
+        {
+          "selector": "article:nth-of-type(44) > div > div:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "C",
+          "rect": {
+            "x": 533,
+            "y": 11963.5,
+            "w": 41.828125,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(44) > div > div:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Algorithms",
+          "rect": {
+            "x": 588.828125,
+            "y": 11963.5,
+            "w": 101.21875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(44) > div > div:nth-of-type(2) > span:nth-of-type(3)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Linear Algebra",
+          "rect": {
+            "x": 533,
+            "y": 12002,
+            "w": 127.625,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(44) > div > div:nth-of-type(2) > span:nth-of-type(4)",
+          "html": "<span class=\"tag\"></span>",
+          "text": "Header Files",
+          "rect": {
+            "x": 533,
+            "y": 12040.5,
+            "w": 114.421875,
+            "h": 24.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(44) > div > div:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "Reusable header",
+          "rect": {
+            "x": 529,
+            "y": 12109,
+            "w": 131.65625,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(44) > div > div:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "All major ops",
+          "rect": {
+            "x": 529,
+            "y": 12141.5,
+            "w": 118.234375,
+            "h": 26.5
+          },
+          "value": "11 px"
+        },
+        {
+          "selector": "article:nth-of-type(44) > div > div:nth-of-type(3) > span:nth-of-type(3)",
+          "html": "<span class=\"metric-pill\"></span>",
+          "text": "From-scratch impl",
+          "rect": {
+            "x": 529,
+            "y": 12174,
+            "w": 145.078125,
+            "h": 26.5
+          },
+          "value": "11 px"
         }
       ],
       "opinions": []
@@ -4495,7 +7406,7 @@
       "by": [
         "aesthetic"
       ],
-      "measured": "background #111111 (1×) and #161616 (18×), difference 1.3",
+      "measured": "background #111111 (1×) and #161616 (44×), difference 1.3",
       "limit": "a difference of 2 or more",
       "source": "Our own limit, not a standard: CIEDE2000 below 2",
       "fix": "Use #161616 in both places.",
@@ -4522,7 +7433,7 @@
             "w": 1260,
             "h": 96.90625
           },
-          "value": "background #000000 (1×) and #0a0a0a (25×), difference 1.6"
+          "value": "background #000000 (1×) and #0a0a0a (52×), difference 1.6"
         }
       ],
       "opinions": []
@@ -4536,7 +7447,7 @@
       "by": [
         "aesthetic"
       ],
-      "measured": "14.8 px here, 14 px in 25 other places",
+      "measured": "14.8 px here, 14 px in 51 other places",
       "limit": "one size for one job",
       "source": "Our own limit, not a standard",
       "fix": "Use 14 px here too.",
@@ -4563,7 +7474,7 @@
             "w": 1200,
             "h": 19.5
           },
-          "value": "13 px here, 12 px in 31 other places"
+          "value": "13 px here, 12 px in 58 other places"
         }
       ],
       "opinions": []
@@ -4606,10 +7517,10 @@
       "by": [
         "aesthetic"
       ],
-      "measured": "4 families: JetBrains Mono (185), Fira Code (55), Material Icons (37), Inter (19)",
+      "measured": "4 families: JetBrains Mono (429), Fira Code (82), Material Icons (64), Inter (45)",
       "limit": "3 families",
       "source": "Our own limit, not a standard",
-      "fix": "Inter is used in 19 places. Use one of the others there.",
+      "fix": "Inter is used in 45 places. Use one of the others there.",
       "effort": "medium",
       "places": [
         {
@@ -4635,7 +7546,7 @@
       "by": [
         "aesthetic"
       ],
-      "measured": "12 sizes: 11 px (168), 12 px (31), 14 px (25), 10 px (23), 20 px (18), 11.2 px (10), 16 px (9), 12.5 px (8), 14.8 px (1), 13 px (1), 60 px (1), 18 px (1)",
+      "measured": "12 sizes: 11 px (387), 12 px (58), 14 px (51), 10 px (49), 20 px (44), 11.2 px (10), 16 px (9), 12.5 px (8), 14.8 px (1), 13 px (1), 60 px (1), 18 px (1)",
       "limit": "8 sizes",
       "source": "Our own limit, not a standard",
       "fix": "Start with the sizes used least: 13 px, 60 px, 18 px.",
@@ -4712,7 +7623,7 @@
     },
     {
       "by": "accessibility",
-      "what": "The contrast of 123 pieces of text",
+      "what": "The contrast of 350 pieces of text",
       "why": "Its own colour comes from a picture, a gradient or a filter, something lies over it, or there were more than 150 to look at one by one."
     },
     {
@@ -4734,7 +7645,7 @@
       "the main action (no filled button in the first view), 88 controls, links on this page, form labels and types"
     ],
     "accessibility": [
-      "contrast of 340 pieces of text, 273 of them from pixels",
+      "contrast of 613 pieces of text, 500 of them from pixels",
       "names, headings, landmarks, language, tables, lists, and the focus style of 15 controls"
     ],
     "persona": [

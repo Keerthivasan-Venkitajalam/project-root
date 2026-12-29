@@ -1,0 +1,99 @@
+{
+ "height": 3220,
+ "tiles": [
+  {
+   "file": "feats-0.jpg",
+   "y": 0,
+   "h": 1440
+  },
+  {
+   "file": "feats-1.jpg",
+   "y": 1440,
+   "h": 1440
+  },
+  {
+   "file": "feats-2.jpg",
+   "y": 2880,
+   "h": 340
+  }
+ ],
+ "links": [
+  {
+   "x": 73,
+   "y": 992.78125,
+   "w": 134.890625,
+   "h": 39,
+   "to": "https://www.linkedin.com/posts/keerthivasansv_ai-web3-degov-activity-7321022891019350016-tjmZ"
+  },
+  {
+   "x": 470.328125,
+   "y": 997.09375,
+   "w": 134.890625,
+   "h": 39,
+   "to": "https://www.linkedin.com/posts/asai-coimbatore_aiinnovation-hackathon2025-studentsuccess-activity-7286267504002220032-lh_u"
+  },
+  {
+   "x": 867.65625,
+   "y": 953.71875,
+   "w": 134.890625,
+   "h": 39,
+   "to": "https://github.com/Keerthivasan-Venkitajalam/competitor-intel"
+  },
+  {
+   "x": 73,
+   "y": 1611.21875,
+   "w": 134.890625,
+   "h": 39,
+   "to": "https://www.linkedin.com/posts/keerthivasansv_after-a-brief-post-semester-slowdown-i-wanted-activity-7326260865928704001-PsfZ"
+  },
+  {
+   "x": 470.328125,
+   "y": 1654.59375,
+   "w": 134.890625,
+   "h": 39,
+   "to": "https://github.com/Keerthivasan-Venkitajalam/Kavalan-Lite"
+  },
+  {
+   "x": 867.65625,
+   "y": 1611.21875,
+   "w": 134.890625,
+   "h": 39,
+   "to": "https://www.linkedin.com/posts/keerthivasansv_our-team-thudakkam-consisted-of-rahul-b-activity-7298405790464233474-ivlG"
+  },
+  {
+   "x": 73,
+   "y": 2286.09375,
+   "w": 134.890625,
+   "h": 39,
+   "to": "https://www.linkedin.com/in/keerthivasansv/"
+  },
+  {
+   "x": 470.328125,
+   "y": 2333.78125,
+   "w": 134.890625,
+   "h": 39,
+   "to": "https://github.com/libp2p/unified-testing"
+  },
+  {
+   "x": 867.65625,
+   "y": 2255.59375,
+   "w": 134.890625,
+   "h": 39,
+   "to": "https://pypi.org/project/siof/"
+  },
+  {
+   "x": 73,
+   "y": 2969.59375,
+   "w": 134.890625,
+   "h": 39,
+   "to": "https://www.linkedin.com/posts/keerthivasansv_certificate-of-excellence-activity-7318210509441249281-ocAl"
+  },
+  {
+   "x": 470.328125,
+   "y": 2926.21875,
+   "w": 134.890625,
+   "h": 39,
+   "to": "https://www.linkedin.com/in/keerthivasansv/"
+  }
+ ]
+}

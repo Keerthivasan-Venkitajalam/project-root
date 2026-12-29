@@ -1,0 +1,67 @@
+{
+ "height": 5277,
+ "tiles": [
+  {
+   "file": "about-0.jpg",
+   "y": 0,
+   "h": 1440
+  },
+  {
+   "file": "about-1.jpg",
+   "y": 1440,
+   "h": 1440
+  },
+  {
+   "file": "about-2.jpg",
+   "y": 2880,
+   "h": 1440
+  },
+  {
+   "file": "about-3.jpg",
+   "y": 4320,
+   "h": 957
+  }
+ ],
+ "links": [
+  {
+   "x": 274.203125,
+   "y": 64.71875,
+   "w": 203.1875,
+   "h": 30.71875,
+   "text": "KVaS@portfolio:~$ cd about",
+   "name": "About page"
+  },
+  {
+   "x": 490.390625,
+   "y": 65.21875,
+   "w": 225.65625,
+   "h": 29.71875,
+   "text": "KVaS@portfolio:~$ cd projects",
+   "name": "Projects page"
+  },
+  {
+   "x": 729.046875,
+   "y": 65.21875,
+   "w": 203.1875,
+   "h": 29.71875,
+   "text": "KVaS@portfolio:~$ cd feats",
+   "name": "Achievements page"
+  },
+  {
+   "x": 945.234375,
+   "y": 65.21875,
+   "w": 210.6875,
+   "h": 29.71875,
+   "text": "KVaS@portfolio:~$ cd resume",
+   "name": "Resume page"
+  },
+  {
+   "x": 1168.921875,
+   "y": 65.21875,
+   "w": 173.234375,
+   "h": 29.71875,
+   "text": "KVaS@portfolio:~$ bash",
+   "name": "Terminal page"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "input": {
+  "x": 469.21875,
+  "y": 578,
+  "w": 482.40625,
+  "h": 31,
+  "on": "input.terminal-input",
+  "text": "Terminal input",
+  "inCard": false
+ },
+ "scroll": 0,
+ "presses": [
+  "input.terminal-input",
+  "input.terminal-input",
+  "input.terminal-input",
+  "input.terminal-input",
+  "input.terminal-input",
+  "input.terminal-input",
+  "input.terminal-input",
+  "input.terminal-input",
+  "input.terminal-input",
+  "input.terminal-input",
+  "input.terminal-input",
+  "input.terminal-input"
+ ]
+}

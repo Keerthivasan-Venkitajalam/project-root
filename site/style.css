@@ -478,7 +478,7 @@ footer p:first-child {
 
 .film video {
   display: block;
-  width: min(100%, 720px);
+  width: min(100%, 1120px);
   height: auto;
   margin: 0 auto 48px;
   border: 2px solid var(--line);

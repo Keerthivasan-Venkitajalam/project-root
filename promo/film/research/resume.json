@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "page": "https://www.keerthivasan.site/resume",
   "title": "Resume · Keerthivasan S V (Keerthivasan Venkitajalam) | AI Engineer at Amrita, Patent Holder",
-  "when": "2026-12-29T10:02:41.017Z",
+  "when": "2026-12-29T12:38:58.843Z",
   "how": "browser",
-  "took": 3354,
+  "took": 9176,
   "findings": [
     {
       "id": "label-in-name-086v6",
@@ -202,7 +202,7 @@
           "text": "",
           "rect": {
             "x": 0,
-            "y": 46.66239929199219,
+            "y": 580.0250854492188,
             "w": 1280,
             "h": 2
           }
@@ -370,6 +370,28 @@
             "w": 6.734375,
             "h": 15
           }
+        },
+        {
+          "selector": "li:nth-of-type(5) > a > span:nth-of-type(1)",
+          "html": "<span class=\"terminal-prompt\" aria-hidden=\"true\"></span>",
+          "text": "KVaS@portfolio:~$",
+          "rect": {
+            "x": 1164.859375,
+            "y": 74.40625,
+            "w": 114.28125,
+            "h": 16.796875
+          }
+        },
+        {
+          "selector": "li:nth-of-type(5) > a > span:nth-of-type(1) > span",
+          "html": "<span class=\"term-path\"></span>",
+          "text": "~",
+          "rect": {
+            "x": 1265.671875,
+            "y": 74.40625,
+            "w": 6.734375,
+            "h": 15
+          }
         }
       ],
       "opinions": []
@@ -383,16 +405,16 @@
       "by": [
         "aesthetic"
       ],
-      "measured": "12 px here, 12.5 px in 8 other places",
+      "measured": "12 px here, 11.2 px in 10 other places",
       "limit": "one size for one job",
       "source": "Our own limit, not a standard",
-      "fix": "Use 12.5 px here too.",
+      "fix": "Use 11.2 px here too.",
       "effort": "small",
       "places": [
         {
           "selector": "#ist-time",
           "html": "<span id=\"ist-time\"></span>",
-          "text": "29 Dec 2026, 03:32:36 pm IST (GMT+5:30)",
+          "text": "29 Dec 2026, 06:08:49 pm IST (GMT+5:30)",
           "rect": {
             "x": 969.6875,
             "y": 4,
@@ -410,7 +432,7 @@
             "w": 64.921875,
             "h": 27.25
           },
-          "value": "11.5 px here, 12.5 px in 8 other places"
+          "value": "11.5 px here, 11.2 px in 10 other places"
         },
         {
           "selector": "div:nth-of-type(2) > a:nth-of-type(2)",
@@ -422,7 +444,7 @@
             "w": 91,
             "h": 27.25
           },
-          "value": "11.5 px here, 12.5 px in 8 other places"
+          "value": "11.5 px here, 11.2 px in 10 other places"
         }
       ],
       "opinions": []
@@ -505,7 +527,7 @@
       "the main action (no filled button in the first view), 10 controls, links on this page, form labels and types"
     ],
     "accessibility": [
-      "contrast of 15 pieces of text",
+      "contrast of 16 pieces of text",
       "names, headings, landmarks, language, tables, lists, and the focus style of 8 controls"
     ],
     "persona": [

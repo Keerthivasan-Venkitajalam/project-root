@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "page": "https://www.keerthivasan.site/about",
   "title": "About Keerthivasan S V (Keerthivasan Venkitajalam) · AI Engineer & Builder | Amrita CSE (AI)",
-  "when": "2026-12-29T10:00:20.231Z",
+  "when": "2026-12-29T12:36:35.688Z",
   "how": "browser",
-  "took": 5310,
+  "took": 13448,
   "findings": [
     {
       "id": "contrast-0t3az",
@@ -379,6 +379,35 @@
       "opinions": []
     },
     {
+      "id": "motion-0apxq",
+      "rule": "motion",
+      "title": "Movement that does not stop",
+      "weight": "slows",
+      "who": "people made ill or distracted by motion",
+      "by": [
+        "persona"
+      ],
+      "measured": "repeats for ever, also when the browser asks for less motion",
+      "limit": "5 seconds, or a way to stop it",
+      "source": "WCAG 2.2, 2.2.2 https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide",
+      "fix": "Turn it off inside @media (prefers-reduced-motion: reduce), and give it a pause button.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "a > div > span:nth-of-type(3)",
+          "html": "<span class=\"terminal-cursor\" aria-hidden=\"true\"></span>",
+          "text": "",
+          "rect": {
+            "x": 246.203125,
+            "y": 79.84375,
+            "w": 8,
+            "h": 12.46875
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
       "id": "motion-0nnvc",
       "rule": "motion",
       "title": "Movement that does not stop",
@@ -399,7 +428,7 @@
           "text": "",
           "rect": {
             "x": 0,
-            "y": 26.662134170532227,
+            "y": 28.85733413696289,
             "w": 1280,
             "h": 2
           }
@@ -797,6 +826,28 @@
           "text": "~",
           "rect": {
             "x": 1046.578125,
+            "y": 80.078125,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "selector": "li:nth-of-type(5) > a > span:nth-of-type(1)",
+          "html": "<span class=\"terminal-prompt\" aria-hidden=\"true\"></span>",
+          "text": "KVaS@portfolio:~$",
+          "rect": {
+            "x": 1251.5390625,
+            "y": 80.078125,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "selector": "li:nth-of-type(5) > a > span:nth-of-type(1) > span",
+          "html": "<span class=\"term-path\"></span>",
+          "text": "~",
+          "rect": {
+            "x": 1251.5390625,
             "y": 80.078125,
             "w": 0,
             "h": 0
@@ -1573,7 +1624,7 @@
       "by": [
         "aesthetic"
       ],
-      "measured": "4 families: JetBrains Mono (94), Fira Code (83), Inter (19), Material Icons (4)",
+      "measured": "4 families: JetBrains Mono (94), Fira Code (86), Inter (19), Material Icons (4)",
       "limit": "3 families",
       "source": "Our own limit, not a standard",
       "fix": "Material Icons is used in 4 places. Use one of the others there.",
@@ -1602,7 +1653,7 @@
       "by": [
         "aesthetic"
       ],
-      "measured": "14 sizes: 12 px (55), 11 px (51), 14 px (30), 16 px (18), 11.2 px (10), 13 px (10), 12.5 px (5), 18 px (5), 36 px (5), 26 px (4), 10 px (4), 14.8 px (1), 60 px (1), 24 px (1)",
+      "measured": "14 sizes: 12 px (55), 11 px (51), 14 px (30), 16 px (18), 11.2 px (12), 13 px (10), 12.5 px (6), 18 px (5), 36 px (5), 26 px (4), 10 px (4), 14.8 px (1), 60 px (1), 24 px (1)",
       "limit": "8 sizes",
       "source": "Our own limit, not a standard",
       "fix": "Start with the sizes used least: 14.8 px, 60 px, 24 px.",
@@ -1654,7 +1705,7 @@
       "the main action (no filled button in the first view), 12 controls, links on this page, form labels and types"
     ],
     "accessibility": [
-      "contrast of 195 pieces of text, 10 of them from pixels",
+      "contrast of 194 pieces of text, 10 of them from pixels",
       "names, headings, landmarks, language, tables, lists, and the focus style of 11 controls"
     ],
     "persona": [

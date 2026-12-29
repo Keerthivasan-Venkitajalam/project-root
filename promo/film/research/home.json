@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "page": "https://www.keerthivasan.site/home",
   "title": "Keerthivasan S V (Keerthivasan Venkitajalam) · Home | AI Engineer, Builder, Writer",
-  "when": "2026-12-29T09:59:43.089Z",
+  "when": "2026-12-29T12:36:03.659Z",
   "how": "browser",
-  "took": 5848,
+  "took": 16003,
   "findings": [
     {
       "id": "label-in-name-086v6",
@@ -182,7 +182,7 @@
       "opinions": []
     },
     {
-      "id": "motion-00gdu",
+      "id": "motion-0apxq",
       "rule": "motion",
       "title": "Movement that does not stop",
       "weight": "slows",
@@ -197,14 +197,14 @@
       "effort": "small",
       "places": [
         {
-          "selector": "#typing-title > span",
-          "html": "<span class=\"typing-cursor\"></span>",
+          "selector": "a > div > span:nth-of-type(3)",
+          "html": "<span class=\"terminal-cursor\" aria-hidden=\"true\"></span>",
           "text": "",
           "rect": {
-            "x": 0,
-            "y": 0,
-            "w": 0,
-            "h": 0
+            "x": 254.375,
+            "y": 74.578125,
+            "w": 8,
+            "h": 12.46875
           }
         }
       ],
@@ -231,7 +231,7 @@
           "text": "",
           "rect": {
             "x": 0,
-            "y": 31.098400115966797,
+            "y": 33.382667541503906,
             "w": 1280,
             "h": 2
           }
@@ -560,7 +560,7 @@
         {
           "selector": "#ist-time",
           "html": "<span id=\"ist-time\"></span>",
-          "text": "29 Dec 2026, 03:29:36 pm IST (GMT+5:30)",
+          "text": "29 Dec 2026, 06:05:47 pm IST (GMT+5:30)",
           "rect": {
             "x": 969.6875,
             "y": 4,

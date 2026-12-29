@@ -1,0 +1,268 @@
+{
+ "height": 10683,
+ "tiles": [
+  {
+   "file": "index-0.jpg",
+   "y": 0,
+   "h": 10683
+  }
+ ],
+ "cards": [
+  {
+   "x": 51.1875,
+   "y": 3047.046875,
+   "w": 1177.625,
+   "h": 152.28125,
+   "text": "W/01 2025 LEAD ENG · HACKATHON TO PROD AI Voice-Agent Platfo",
+   "name": null
+  },
+  {
+   "x": 51.1875,
+   "y": 3199.328125,
+   "w": 1177.625,
+   "h": 152.28125,
+   "text": "W/02 2025 CO-FOUNDER · HACK WEB3CONF WINNER GramPulse Anonym",
+   "name": null
+  },
+  {
+   "x": 51.1875,
+   "y": 3351.609375,
+   "w": 1177.625,
+   "h": 152.28125,
+   "text": "W/03 2025 SOLO · C++ SYSTEMS STUDY Low-Latency Order Book Re",
+   "name": null
+  },
+  {
+   "x": 51.1875,
+   "y": 3503.890625,
+   "w": 1177.625,
+   "h": 152.28125,
+   "text": "W/04 2026 BUILD, DEPLOY, AUDIT, SETTLE Locus Forge Prompt to",
+   "name": null
+  },
+  {
+   "x": 51.1875,
+   "y": 3656.171875,
+   "w": 1177.625,
+   "h": 152.28125,
+   "text": "W/05 2025 ENG · NAVICON INFRAPROJECTS IoT Pipe-Inventory Vis",
+   "name": null
+  }
+ ],
+ "stops": [
+  {
+   "x": 51.1875,
+   "y": 4677.351955413818,
+   "w": 242.65625,
+   "h": 26,
+   "on": "a.brand",
+   "text": "K Keerthivasan S V",
+   "inCard": false,
+   "side": "before"
+  },
+  {
+   "x": 309.84375,
+   "y": 4675.941953659058,
+   "w": 79.203125,
+   "h": 30.000001907348633,
+   "on": "a",
+   "text": "00Index",
+   "inCard": false,
+   "side": "before"
+  },
+  {
+   "x": 393.046875,
+   "y": 4676.384434700012,
+   "w": 71.765625,
+   "h": 30,
+   "on": "a",
+   "text": "01Work",
+   "inCard": false,
+   "side": "before"
+  },
+  {
+   "x": 468.8125,
+   "y": 4676.699869155884,
+   "w": 94.09375,
+   "h": 29.999998092651367,
+   "on": "a.active",
+   "text": "02Archive",
+   "inCard": false,
+   "side": "before"
+  },
+  {
+   "x": 566.90625,
+   "y": 4676.89559841156,
+   "w": 123.84375,
+   "h": 30,
+   "on": "a",
+   "text": "03Recognition",
+   "inCard": false,
+   "side": "before"
+  },
+  {
+   "x": 694.75,
+   "y": 4676.9886112213135,
+   "w": 79.203125,
+   "h": 30.000001907348633,
+   "on": "a",
+   "text": "04Stack",
+   "inCard": false,
+   "side": "before"
+  },
+  {
+   "x": 777.953125,
+   "y": 4677,
+   "w": 94.09375,
+   "h": 30,
+   "on": "a",
+   "text": "05Contact",
+   "inCard": false,
+   "side": "before"
+  },
+  {
+   "x": 876.046875,
+   "y": 4677,
+   "w": 94.09375,
+   "h": 30,
+   "on": "a",
+   "text": "06Commits",
+   "inCard": false,
+   "side": "before"
+  },
+  {
+   "x": 1100.640625,
+   "y": 4675,
+   "w": 128.171875,
+   "h": 34,
+   "on": "a.pill",
+   "text": "Get in touch ↗",
+   "inCard": false,
+   "side": "before"
+  },
+  {
+   "x": 24,
+   "y": 4922.25,
+   "w": 60.96875,
+   "h": 16.5,
+   "on": "a",
+   "text": "00",
+   "inCard": false,
+   "side": "before"
+  },
+  {
+   "x": 24,
+   "y": 4952.75,
+   "w": 60.96875,
+   "h": 16.5,
+   "on": "a",
+   "text": "01",
+   "inCard": false,
+   "side": "before"
+  },
+  {
+   "x": 24,
+   "y": 4983.25,
+   "w": 60.96875,
+   "h": 16.5,
+   "on": "a.active",
+   "text": "02",
+   "inCard": false,
+   "side": "before"
+  },
+  {
+   "x": 24,
+   "y": 5013.75,
+   "w": 60.96875,
+   "h": 16.5,
+   "on": "a",
+   "text": "03",
+   "inCard": false,
+   "side": "before"
+  },
+  {
+   "x": 24,
+   "y": 5044.25,
+   "w": 60.96875,
+   "h": 16.5,
+   "on": "a",
+   "text": "04",
+   "inCard": false,
+   "side": "before"
+  },
+  {
+   "x": 24,
+   "y": 5074.75,
+   "w": 60.96875,
+   "h": 16.5,
+   "on": "a",
+   "text": "05",
+   "inCard": false,
+   "side": "before"
+  },
+  {
+   "x": 24,
+   "y": 5105.25,
+   "w": 60.96875,
+   "h": 16.5,
+   "on": "a",
+   "text": "06",
+   "inCard": false,
+   "side": "before"
+  },
+  {
+   "x": 867.453125,
+   "y": 782.109375,
+   "w": 227.84375,
+   "h": 18,
+   "on": "a",
+   "text": "Notes on agent infra reliability",
+   "inCard": false,
+   "side": "before"
+  },
+  {
+   "x": 51.1875,
+   "y": 858.109375,
+   "w": 114.15625,
+   "h": 51.5,
+   "on": "a.btn",
+   "text": "Resume ↗",
+   "inCard": false,
+   "side": "before"
+  },
+  {
+   "x": 177.34375,
+   "y": 858.109375,
+   "w": 106.09375,
+   "h": 51.5,
+   "on": "a.btn",
+   "text": "Email ↗",
+   "inCard": false,
+   "side": "before"
+  },
+  {
+   "x": 295.4375,
+   "y": 858.109375,
+   "w": 114.15625,
+   "h": 51.5,
+   "on": "a.btn",
+   "text": "GitHub ↗",
+   "inCard": false,
+   "side": "before"
+  },
+  {
+   "x": 126.421875,
+   "y": 4132.953125,
+   "w": 76.921875,
+   "h": 32.5,
+   "on": "button.fchip",
+   "text": "All 36",
+   "inCard": false,
+   "side": "after"
+  }
+ ],
+ "opened": {
+  "y": 3152,
+  "expanded": "true"
+ }
+}

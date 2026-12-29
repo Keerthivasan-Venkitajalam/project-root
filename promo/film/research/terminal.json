@@ -3,39 +3,10 @@
   "version": "1.0.0",
   "page": "https://www.keerthivasan.site/terminal",
   "title": "Terminal · Keerthivasan S V (Keerthivasan Venkitajalam) | Interactive ksh Shell",
-  "when": "2026-12-29T10:03:16.944Z",
+  "when": "2026-12-29T12:39:25.034Z",
   "how": "browser",
-  "took": 4122,
+  "took": 6185,
   "findings": [
-    {
-      "id": "contrast-1r4kh",
-      "rule": "contrast",
-      "title": "Text too close in colour to what is behind it",
-      "weight": "stops",
-      "who": "people with low vision, anyone in sunlight",
-      "by": [
-        "accessibility"
-      ],
-      "measured": "1.93:1, #474747 on #171717, 16 px, from pixels",
-      "limit": "4.5:1",
-      "source": "WCAG 2.2, 1.4.3 https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
-      "fix": "#828282 on the same background gives 4.66:1.",
-      "effort": "small",
-      "places": [
-        {
-          "selector": "footer > div > div > span",
-          "html": "<span></span>",
-          "text": "© 2026 • Keerthivasan (Keerthivasan S V) Venkitajalam •",
-          "rect": {
-            "x": 362.1875,
-            "y": 863,
-            "w": 555.625,
-            "h": 24
-          }
-        }
-      ],
-      "opinions": []
-    },
     {
       "id": "keyboard-trap-0m131",
       "rule": "keyboard-trap",
@@ -60,35 +31,6 @@
             "y": 658,
             "w": 977.15625,
             "h": 31
-          }
-        }
-      ],
-      "opinions": []
-    },
-    {
-      "id": "contrast-1v0nz",
-      "rule": "contrast",
-      "title": "Text too close in colour to what is behind it",
-      "weight": "slows",
-      "who": "people with low vision, anyone in sunlight",
-      "by": [
-        "accessibility"
-      ],
-      "measured": "3.69:1, #1b832c on #171717, 16 px, from pixels",
-      "limit": "4.5:1",
-      "source": "WCAG 2.2, 1.4.3 https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
-      "fix": "#369246 on the same background gives 4.57:1.",
-      "effort": "small",
-      "places": [
-        {
-          "selector": "span > a:nth-of-type(1)",
-          "html": "<a href=\"index.html\"></a>",
-          "text": "Keerthivasan (Keerthivasan S V) Venkitajalam",
-          "rect": {
-            "x": 448.59375,
-            "y": 863,
-            "w": 422.40625,
-            "h": 24
           }
         }
       ],
@@ -318,7 +260,7 @@
           "text": "",
           "rect": {
             "x": 0,
-            "y": 26.675466537475586,
+            "y": 26.690933227539062,
             "w": 1280,
             "h": 2
           }
@@ -504,6 +446,39 @@
             "w": 0,
             "h": 0
           }
+        },
+        {
+          "selector": "li:nth-of-type(4) > a > span:nth-of-type(1) > span",
+          "html": "<span class=\"term-path\"></span>",
+          "text": "~",
+          "rect": {
+            "x": 1062.265625,
+            "y": 82.3125,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "selector": "li:nth-of-type(5) > a > span:nth-of-type(1)",
+          "html": "<span class=\"terminal-prompt\" aria-hidden=\"true\"></span>",
+          "text": "KVaS@portfolio:~$",
+          "rect": {
+            "x": 1259.2265625,
+            "y": 82.3125,
+            "w": 0,
+            "h": 0
+          }
+        },
+        {
+          "selector": "li:nth-of-type(5) > a > span:nth-of-type(1) > span",
+          "html": "<span class=\"term-path\"></span>",
+          "text": "~",
+          "rect": {
+            "x": 1259.2265625,
+            "y": 82.3125,
+            "w": 0,
+            "h": 0
+          }
         }
       ],
       "opinions": []
@@ -517,16 +492,16 @@
       "by": [
         "aesthetic"
       ],
-      "measured": "12 px here, 12.5 px in 7 other places",
+      "measured": "12 px here, 11.2 px in 10 other places",
       "limit": "one size for one job",
       "source": "Our own limit, not a standard",
-      "fix": "Use 12.5 px here too.",
+      "fix": "Use 11.2 px here too.",
       "effort": "small",
       "places": [
         {
           "selector": "#ist-time",
           "html": "<span id=\"ist-time\"></span>",
-          "text": "29 Dec 2026, 03:33:12 pm IST (GMT+5:30)",
+          "text": "29 Dec 2026, 06:09:18 pm IST (GMT+5:30)",
           "rect": {
             "x": 969.6875,
             "y": 4,
@@ -544,7 +519,7 @@
             "w": 1078,
             "h": 74.6875
           },
-          "value": "13 px here, 12.5 px in 7 other places"
+          "value": "13 px here, 12.5 px in 8 other places"
         }
       ],
       "opinions": []
@@ -647,7 +622,7 @@
       "the main action (no filled button in the first view), 10 controls, links on this page, form labels and types"
     ],
     "accessibility": [
-      "contrast of 24 pieces of text, 2 of them from pixels",
+      "contrast of 25 pieces of text, 2 of them from pixels",
       "names, headings, landmarks, language, tables, lists, and the focus style of 8 controls"
     ],
     "persona": [
