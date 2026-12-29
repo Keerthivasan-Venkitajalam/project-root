@@ -655,8 +655,9 @@ export async function open(canvas: HTMLCanvasElement, calm: MediaQueryList): Pro
     const r = movie.getBoundingClientRect();
     return !movie.paused && r.bottom > innerHeight * 0.3 && r.top < innerHeight * 0.7;
   };
+  let tired = false;
   const loop = (now: number) => {
-    if (calm.matches || renderer.getContext().isContextLost()) {
+    if (tired || calm.matches || renderer.getContext().isContextLost()) {
       canvas.hidden = true;
       document.documentElement.classList.remove('live');
       return;
@@ -665,13 +666,14 @@ export async function open(canvas: HTMLCanvasElement, calm: MediaQueryList): Pro
       const dt = now - last;
       frame(now);
       // Too much for this graphics card: fewer pixels. If that does not help, the pictures take over.
-      slow = dt > 34 && dt < 500 ? slow + 1 : Math.max(0, slow - 1);
+      // A frame that takes a fifth of a second counts for many. A long pause is only a tab that was away.
+      slow = dt > 34 && dt < 3000 ? slow + (dt > 200 ? 12 : 1) : Math.max(0, slow - 1);
       if (slow > 45) {
         slow = 0;
         if (sharp > 0.8) {
           sharp = Math.max(0.75, sharp * 0.72);
           measure();
-        }
+        } else tired = true;
       }
     } else last = now;
     requestAnimationFrame(loop);

@@ -8,7 +8,11 @@ async function studio(): Promise<void> {
   if (!canvas || calm.matches) return;
   const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
   if (!gl) return;
+  // Without a graphics card some browsers imitate one, and say so only here. That would stop the whole page.
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  const card = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
   gl.getExtension('WEBGL_lose_context')?.loseContext();
+  if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(card)) return;
   try {
     const { open } = await import('./studio.ts');
     await open(canvas, calm);
