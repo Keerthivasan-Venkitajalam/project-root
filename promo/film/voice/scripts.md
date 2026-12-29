@@ -1,8 +1,6 @@
 # The words, for a voice
 
-The film works without a voice. To add one, record this, with a short pause between the paragraphs, one paragraph for each scene.
-
-Voice: calm, close, precise. Someone who likes the page and looks at it properly anyway.
+Read by the ElevenLabs voice “Adam - Deep English Story Voice” on 29 December 2026, twice. `take-1.mp3` is in the film: it is calmer and leaves room between the thoughts. `take-2.mp3` is as good, but quicker. Both were checked word for word with a speech model.
 
 ```
 This is a very good website. Look at it as long as you like. You will not find much.

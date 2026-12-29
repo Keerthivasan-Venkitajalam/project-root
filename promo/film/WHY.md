@@ -44,6 +44,10 @@ critwall's reviews are in [research/](research). [verify.mjs](verify.mjs) measur
 
 The studio and the instruments are written in code and lit by a small renderer: each picture is the average of about a hundred, with the light, the lens and the moment slightly moved. The sound has no samples. Fonts: Routed Gothic, Atkinson Hyperlegible Next and Mono, licences in [fonts/](fonts).
 
+## The voice
+
+The recording is 1:55, the film 2:52. Every phrase waits for its picture: "the last line is gone" when it is gone, "it has words, you can see them" while the card is lit. The gaps belong to the music, which steps back while somebody speaks. A speech model listened to the finished film and understood the whole script through the music.
+
 ## What went wrong on the way
 
 - The first sheet of links showed boxes nobody can see. They belonged to closed menus. The count on screen fell from 137 to 97.

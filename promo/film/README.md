@@ -1,6 +1,6 @@
 # The film
 
-`critwall.mp4` (and `critwall-small.mp4`, under 10 MB): the front page of vercel.com, hanging in a dark studio, taken apart into its layers and looked at by four reviewers. Music and captions, no voice yet. Why it looks the way it does, and what every claim rests on, is in [WHY.md](WHY.md).
+`critwall.mp4` (and `critwall-small.mp4`, under 10 MB): the front page of vercel.com, hanging in a dark studio, taken apart into its layers and looked at by four reviewers. With a voice, music and captions. Why it looks the way it does, and what every claim rests on, is in [WHY.md](WHY.md).
 
 An independent review. Not connected with Vercel. Everything was measured on 29 December 2026, and the page may have changed since.
 
@@ -8,7 +8,7 @@ An independent review. Not connected with Vercel. Everything was measured on 29 
 cd promo/film
 npm install
 node make.mjs            # pictures, sound, finished files. Needs ffmpeg and Microsoft Edge
-node make.mjs sound join # only the sound and the finished files
+node make.mjs sound voice join # everything but the pictures
 node still.mjs build/look 24 60.5   # single pictures, at these seconds
 ```
 
@@ -25,7 +25,8 @@ node still.mjs build/look 24 60.5   # single pictures, at these seconds
 | `sound.mjs` | The music and every noise. No samples |
 | `render.mjs`, `still.mjs`, `sheet.sh`, `make.mjs` | All pictures, single pictures, contact sheets, the finished files |
 | `workshop/` | Test pictures on the way, a sheet of the finished film |
-| `voice/` | The words, for a voice |
+| `voice.mjs` | Puts every phrase of the recording where its picture is, and writes the captions |
+| `voice/` | The words, both recordings (`take-1.mp3` is in the film), when each word is heard, and `listen.py`, which found that out |
 | `doll-house/`, `first-cut/` | The two films before this one, complete |
 
 The films in the best quality and their sound alone are on the branch `film-masters`. How to put them together stands there.
