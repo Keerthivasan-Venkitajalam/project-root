@@ -1,179 +1,88 @@
-// Who stands where, moment by moment. place(T) puts everything where second T of the film wants it.
+// Where everything is at every moment: the camera, the light, the sheets and the instruments.
 import * as THREE from 'three';
-import { glass, person, pointer, slip } from './people.mjs';
-import { at, box, CELL, D, HALLDOOR, mat, paint, plate, ROOMS, tube } from './house.mjs';
-import { LENGTH, SCENES } from './lines.mjs';
+import { K, STOPS, TALL, TINT, X, Y, facts, rings } from './lab.mjs';
+import { S, SCENES } from './lines.mjs';
+import { RINGTIME, pressAt } from './times.mjs';
+export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k, ramp = (t, a, b) => clamp((t - a) / (b - a)), ease = (k) => k * k * k * (k * (k * 6 - 15) + 10), E = (t, a, b) => ease(ramp(t, a, b)), out = (k) => 1 - (1 - k) ** 3;
+export const inout = (t, a, b, c, d) => E(t, a, b) * (1 - E(t, c, d)), bell = (t, a, b) => Math.sin(Math.PI * ramp(t, a, b));
 
-const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k;
-const ramp = (t, a, b) => clamp((t - a) / (b - a)), ease = (k) => k * k * (3 - 2 * k), out = (k) => 1 - (1 - k) ** 3;
-const over = (k) => { const c = 1.7; return k <= 0 ? 0 : k >= 1 ? 1 : 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; };
-const mix3 = (a, b, k) => a.map((v, i) => mix(v, b[i], k));
-const bell = (t, a, b) => Math.sin(Math.PI * ramp(t, a, b));
-/** A way through points: [[second, x, y, z, turn], …], walked in little hops. */
-function walk(t, way, step = 0.36, high = 0.075) {
-  let i = 0; while (i < way.length - 2 && t >= way[i + 1][0]) i++;
-  const a = way[i], b = way[Math.min(i + 1, way.length - 1)], k = ramp(t, a[0], b[0] || a[0] + 1), moves = Math.hypot(b[1] - a[1], b[3] - a[3]) > 0.02;
-  const n = Math.max(1, Math.round((b[0] - a[0]) / step)), f = (k * n) % 1, hop = moves && k > 0 && k < 1 ? 4 * f * (1 - f) * high : 0;
-  const slow = moves ? (Math.floor(k * n) + ease(f)) / n : ease(k), kk = k >= 1 ? 1 : slow;
-  return [mix(a[1], b[1], kk), mix(a[2], b[2], kk) + hop, mix(a[3], b[3], kk), mix(a[4], b[4], ease(clamp(k * 3)))];
-}
-const CREAM = '#fff3da', WHO = ['aesthetic', 'flow', 'access', 'persona'];
-
-const lookOut = new THREE.PerspectiveCamera();
-/** Where a point of the picture (0 to 1 across, 0 to 1 down) is in the house, on the plane z. `tall` is the height of the picture there. */
-function spot(view, sx, sy, z) {
-  lookOut.fov = view.fov; lookOut.aspect = 16 / 9; lookOut.position.set(...view.eye); lookOut.lookAt(...view.look); lookOut.updateProjectionMatrix(); lookOut.updateMatrixWorld();
-  const hit = (a, b) => { const d = new THREE.Vector3(a * 2 - 1, 1 - b * 2, 0.5).unproject(lookOut).sub(lookOut.position); return d.multiplyScalar((z - lookOut.position.z) / d.z).add(lookOut.position); };
-  const p = hit(sx, sy); return { x: p.x, y: p.y, tall: hit(sx, 0).y - hit(sx, 1).y };
-}
-/** Words that hang in the dark beside a room. Place and size are parts of the picture. */
-function sign(lines, view, { x: sx, y: sy, z = 0.32, size = 0.1, from = 0, font = 'Draft', ink = CREAM }) {
-  const px = 160, c = document.createElement('canvas').getContext('2d'); c.font = `${px}px ${font}`; const p = spot(view, sx, sy, z), high = size * p.tall;
-  return lines.map((text, i) => {
-    const w = Math.ceil(c.measureText(text).width) + 40, h = Math.ceil(px * 1.5), s = high / px;
-    const map = paint(w, h, (k) => { k.font = `${px}px ${font}`; k.fillStyle = '#fff'; k.textBaseline = 'middle'; k.fillText(text, 20, h / 2); });
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(w * s, h * s), new THREE.MeshBasicMaterial({ map, transparent: true, color: ink, depthWrite: false }));
-    m.userData.noShadow = true; m.renderOrder = 5;
-    return { m, put(t, end) { const a = from + i * 0.55, k = out(ramp(t, a, a + 0.5)), gone = ramp(t, end - 0.35, end - 0.05); m.visible = k > 0 && gone < 1; m.material.opacity = k * (1 - gone); m.position.set(p.x + (w * s) / 2 - 20 * s, p.y - i * high * 1.2 - (1 - k) * 0.12, z); } };
-  });
-}
-export default function ({ scene, built, cast }) {
-  const { moving: m } = built, people = WHO.map((w) => cast(person(w))), things = [];
-  const own = (o) => { scene.add(cast(o)); things.push(o); return o; };
-  people.forEach(own);
-  const mouse = own(pointer()), lens = own(glass()), words = {}, Y = Object.fromEntries(Object.entries(ROOMS).map(([k, r]) => [k, r.y]));
-  const say = (id, list) => { (words[id] ??= []).push(...list); for (const w of list) own(w.m); };
-    // Where the camera looks from. Rooms are visited in one long move, one lamp at a time.
-  const V = (x, y, wide, dx = 0, dy = 0.25) => { const far = wide / (2 * Math.tan((15 * Math.PI) / 180) * (16 / 9)); return { eye: [x + dx, y + dy, far - 0.6], look: [x, y, -0.6], fov: 30, lens: 0.022, focus: far + 0.8 }; };
-  const views = {
-    hall: [V(-1.6, 2.28, 9.4, 0.6), V(-1.6, 2.28, 8.8, -0.2)], home: [V(-3.4, 6.25, 7.9, 0.8), V(-3.35, 6.2, 7.3, 0.2)], about: [V(-1.45, 3.75, 7.5, -0.7), V(-1.45, 3.75, 7.0, 0.1)],
-    projects: [V(1.75, 3.75, 7.5, -0.8), V(1.75, 3.75, 7.0, -0.1)], feats: [V(1.45, 3.75, 7.5, 0.9), V(1.45, 3.75, 7.0, 0.2)], resume: [V(3.4, 6.25, 7.9, -0.8), V(3.35, 6.2, 7.3, -0.2)], terminal: [V(1.45, 1.4, 7.5, 0.8), V(1.45, 1.35, 7.0, 0.2)], limit: [V(-1.45, 3.75, 7.5, -0.5), V(-1.45, 3.75, 6.8, 0)],
-    dusk: [{ eye: [-7, 2.2, 27], look: [-2.6, 4.0, -1], fov: 30, lens: 0.16, focus: 27 }, { eye: [-4.5, 2.6, 25], look: [-2.9, 3.9, -1], fov: 30, lens: 0.16, focus: 25.5 }],
-    notes: [{ eye: [0.6, 4.2, 23.5], look: [0, 3.75, -1], fov: 30, lens: 0.08, focus: 23.5 }, { eye: [-6.2, 4.0, 26.5], look: [-5.0, 3.95, -1], fov: 30, lens: 0.08, focus: 27 }],
-    end: [{ eye: [-6.2, 4.0, 26.5], look: [-5.0, 3.95, -1], fov: 30, lens: 0.1, focus: 27 }, { eye: [-5.2, 2.9, 25.5], look: [-3.9, 3.85, -1], fov: 30, lens: 0.12, focus: 26 }],
+// ---- the camera. x, y: the point of the page it looks at. w: how many pixels of page fit across the picture. ox: how far to the right that point sits.
+const BASE = { x: 640, y: 1000, w: 2000, yaw: 0, pitch: 0, ox: 0, oy: 0, z: 0, lens: 0.012 }, A = (d) => (d * Math.PI) / 180;
+const cards = Object.fromEntries(facts.names.filter((n) => n.role === 'link' && n.h > 200).map((n) => [n.y < 3600 ? (n.x < 600 ? 'backends' : 'agents') : 'sandbox', n]));
+const boardX = 640 + 2.3 / K;
+export const pressed = (t) => { let n = 0; while (n < STOPS.length && t >= pressAt(n + 1)) n++; return n; };
+const stopY = (t) => { const i = clamp(pressed(t) - 1, 0, STOPS.length - 1); return STOPS[i].y + STOPS[i].h / 2; }, follow = (t) => { let s = 0; for (let i = -12; i <= 12; i++) s += stopY(clamp(t + i * 0.06, 0, 9.8)); return clamp(s / 25, 330, 5300); };
+const KEYS = (spots) => {
+  const k = []; const add = (id, list) => list.forEach(([t, o]) => k.push([S[id] + t, { ...BASE, ...o }]));
+  add('page', [[0, { y: 330, w: 1250, yaw: -4 }], [3.6, { y: 350, w: 1500, yaw: 4 }], [8.2, { y: 2500, w: 4600, yaw: 24, pitch: 2, ox: 0.06, lens: 0.03 }], [12.2, { y: 3330, w: 12600, yaw: 30, pitch: 3, ox: 0.13, lens: 0.04 }]]);
+  add('layers', [[2.6, { x: 640, y: 700, w: 3300, yaw: -48, pitch: 7, z: 0.75, ox: 0.17, lens: 0.02 }], [10.4, { x: 640, y: 1050, w: 3600, yaw: -36, pitch: 5, z: 0.75, ox: 0.17, lens: 0.02 }]]);
+  add('aesthetic', [[1.6, { y: 420, w: 2300, yaw: 14, pitch: 3, ox: 0.17 }], [6.4, { y: 2150, w: 2500, yaw: -10, pitch: 1, ox: 0.17 }], [8.6, { x: 1080, y: 74, w: 660, yaw: -5, ox: 0.17, lens: 0.004 }], [16.6, { x: 1080, y: 78, w: 600, yaw: 3, ox: 0.17, lens: 0.004 }]]);
+  add('flow', [[1.4, { x: 900, y: 700, w: 3300, yaw: -30, pitch: 2, z: 0.3, ox: 0.12, lens: 0.015 }], [5.4, { x: 1450, y: 2880, w: 10600, yaw: -20, pitch: 2, z: 0.4, ox: 0.1, lens: 0.03 }], [7.2, { x: 170, y: 482, w: 900, yaw: -14, ox: 0.1, lens: 0.005 }], [8.2, { x: 200, y: 482, w: 860, yaw: -14, ox: 0.1, lens: 0.005 }], [9.9, { x: boardX, y: spots[0], w: 1250, yaw: -16, z: 0.75, ox: 0.06, lens: 0.005 }], [10.5, { x: boardX, y: spots[0] + 10, w: 1200, yaw: -15, z: 0.75, ox: 0.06, lens: 0.005 }], [12.1, { x: 505, y: 4512, w: 900, yaw: -12, ox: 0.1, lens: 0.005 }], [12.9, { x: 530, y: 4512, w: 860, yaw: -12, ox: 0.1, lens: 0.005 }], [14.4, { x: boardX, y: spots[1], w: 1250, yaw: -14, z: 0.75, ox: 0.17, lens: 0.005 }], [16.9, { x: boardX, y: spots[1] + 14, w: 1150, yaw: -10, z: 0.75, ox: 0.17, lens: 0.005 }]]);
+  add('access', [[1.5, { y: 430, w: 2250, yaw: 12, pitch: 2, ox: 0.17 }], [4.6, { y: 470, w: 2150, yaw: 6, ox: 0.17 }], [7.2, { y: 1900, w: 3900, yaw: -14, ox: 0.17, lens: 0.02 }], [9.4, { y: 3835, w: 2150, yaw: -4, ox: 0.175 }], [13.0, { y: 3835, w: 2080, yaw: 2, ox: 0.175 }], [14.8, { x: 330, y: 3850, w: 1240, yaw: 5, ox: 0.18, lens: 0.006 }], [21.6, { x: 330, y: 3850, w: 1150, yaw: -2, ox: 0.18, lens: 0.006 }]]);
+  add('persona', [[1.0, { y: 330, w: 2150, yaw: -8, ox: 0.17 }], [10.6, { y: 5000, w: 2150, yaw: 6, ox: 0.17 }], [12.4, { x: 952, y: 3682, w: 1120, yaw: 6, ox: 0.205, lens: 0.005 }], [19.2, { x: 952, y: 3686, w: 1040, yaw: -3, ox: 0.205, lens: 0.005 }], [21.4, { x: 462, y: 97, w: 330, yaw: -4, ox: 0.19, lens: 0.002 }], [29.0, { x: 462, y: 97, w: 280, yaw: 4, ox: 0.19, lens: 0.002 }]]);
+  add('compare', [[1.6, { y: 330, w: 2150, yaw: 0, ox: 0.17 }], [3.4, { y: 330, w: 2100, yaw: 3, ox: 0.17 }], [4.5, { x: 1060, y: 60, w: 760, yaw: 4, ox: 0.18, lens: 0.004 }], [6.9, { x: 1130, y: 60, w: 740, yaw: 3, ox: 0.18, lens: 0.004 }], [7.8, { x: 770, y: 98, w: 700, ox: 0.18, lens: 0.004 }], [8.4, { x: 770, y: 98, w: 700, ox: 0.18, lens: 0.004 }], [9.2, { x: 150, y: 482, w: 740, ox: 0.18, lens: 0.004 }], [10.8, { x: 170, y: 482, w: 720, ox: 0.18, lens: 0.004 }], [12.1, { x: 590, y: 4512, w: 900, ox: 0.18, lens: 0.004 }], [14.4, { x: 600, y: 4512, w: 860, ox: 0.18, lens: 0.004 }], [17.0, { y: 2300, w: 5600, yaw: -16, pitch: 2, ox: 0.16, lens: 0.02 }]]);
+  add('pages', [[4.2, { y: 2550, w: 17800, yaw: -5, pitch: 5, lens: 0.05 }], [12.0, { y: 2550, w: 17000, yaw: 5, pitch: 5, lens: 0.05 }]]);
+  add('list', [[2.4, { y: 900, w: 3500, yaw: 38, pitch: 5, z: 0.3, ox: 0.23, lens: 0.02 }], [14.0, { y: 1150, w: 3600, yaw: 26, pitch: 4, z: 0.3, ox: 0.23, lens: 0.02 }]]);
+  add('end', [[3.4, { y: 2650, w: 12000, yaw: 18, pitch: 3, ox: 0.2, lens: 0.04 }], [12.5, { y: 2650, w: 13200, yaw: 8, pitch: 3, ox: 0.2, lens: 0.04 }]]);
+  return k;
+};
+export function makeSet(B) {
+  const { L, plates, heads, near, outlines } = B, keys = KEYS([B.first, B.second].map((w) => (Y(0) - B.spotOf(w).y) / K)), up = new THREE.Vector3(0, 1, 0);
+  /** The view at second T, softly from key to key. While the keyboard walks, the camera follows it. */
+  const view = (T) => { let i = 0; while (i < keys.length - 1 && T >= keys[i + 1][0]) i++; const [ta, a] = keys[i], [tb, b] = keys[Math.min(i + 1, keys.length - 1)], k = tb > ta ? ease(ramp(T, ta, tb)) : 0, v = {}; for (const n in a) v[n] = n === 'w' ? Math.exp(mix(Math.log(a.w), Math.log(b.w), k)) : mix(a[n], b[n], k); const t = T - S.persona; if (t > 1 && t < 10.6) v.y = mix(v.y, follow(t), 1) * E(t, 1, 2.2) + 330 * (1 - E(t, 1, 2.2)); if (t >= 10.6 && t < 12.4) v.y = mix(follow(9.8), 3682, E(t, 10.6, 12.4)); return v; };
+  const FOVX = A(32), c = new THREE.Vector3(), dir = new THREE.Vector3(), right = new THREE.Vector3();
+  const camera = (T) => { const v = view(T), dist = (v.w * K) / 2 / Math.tan(FOVX / 2), y = A(v.yaw + Math.sin(T * 0.5) * 0.6), p = A(v.pitch); c.set(X(v.x), Y(v.y), v.z); dir.set(Math.sin(y) * Math.cos(p), Math.sin(p), Math.cos(y) * Math.cos(p)); right.set(Math.cos(y), 0, -Math.sin(y)); c.addScaledVector(right, -v.ox * v.w * K).addScaledVector(up, v.oy * v.w * K); const eye = c.clone().addScaledVector(dir, dist); eye.y = Math.max(0.12, eye.y); return { eye: eye.toArray(), look: c.toArray(), fovx: FOVX, lens: v.lens, focus: dist, w: v.w }; };
+  const parked = { aesthetic: -260, flow: 5900, access: -520, persona: 6100 }, hush = Object.keys(TINT);
+  return function place(T) {
+    const s = SCENES.findLast((x) => T >= x.start) ?? SCENES[0], id = s.id, t = T - s.start, is = (n) => id === n;
+    // ---- how far the sheets are apart, and what is lit
+    let apart = 0, page = 1, light = 1, up5 = [1, 1, 1, 1];
+    if (is('page')) light = E(t, 0.25, 2.6);
+    if (is('layers')) { up5 = [1.3, 2.55, 3.8, 5.05].map((a) => E(t, a, a + 1.1)); apart = 1 - E(t, 10.9, 12.4); if (t < 1.3) apart = 0.0001; }
+    if (is('list')) apart = 0.42 * E(t, 1.4, 3) * (1 - E(t, 13.6, 14.9));
+    const split = clamp(apart * 6) * (is('layers') ? E(t, 1.2, 1.7) : 1), ways = is('flow') ? inout(t, 0.4, 1.6, 17, 17.5) : 0;
+    if (is('persona')) light = 1 + 1.1 * inout(t, 22.2, 23.6, 25.4, 26.8);
+    // ---- X-ray: a window in which the picture is off
+    const x = is('access') ? { on: E(t, 1.3, 2.4) * (1 - E(t, 21.6, 22.4)), full: E(t, 4.6, 6.6) } : { on: 0, full: 0 }, half = [mix(660, 700, x.full), mix(330, TALL * 0.62, x.full)], xy = mix(mix(-420, 420, E(t, 0.3, 1.6)), TALL / 2, x.full), show = is('access') ? inout(t, 16.2, 16.5, 18.6, 18.9) : 0;
+    const dim = is('flow') ? mix(1, 0.16, ways * (1 - 0.7 * inout(t, 6.4, 7.2, 8.6, 9.4) - 0.7 * inout(t, 11.2, 12.1, 13.1, 13.9))) : is('list') ? mix(1, 0.35, clamp(apart * 2.4)) : is('end') ? mix(1, 0.32, E(t, 2, 5)) : is('pages') ? 0.9 : 1;
+    const lit = light * dim, all = [B.paper, L.whole, L.ground, L.pictures, L.words, L.ways, L.names, ...Object.values(near), B.spaced, ...B.marks];
+    for (const m of all) { const u = m.u; u.light.value = lit * 1.32; u.win.value.set(640, -9000, 10, 10); u.inA.value = u.outA.value = 1; u.rake.value = 0; u.ink.value = 0; u.soft.value = 6; u.op.value = 0; }
+    B.paper.u.op.value = 1; B.paper.position.z = -0.004; B.paper.u.light.value = lit * mix(1.32, 0.022, split);
+    L.whole.u.op.value = 1 - split; L.whole.position.z = 0;
+    const Z = [0.34, 0.74, 1.14, 1.54].map((z, i) => z * apart * up5[i]);
+    L.ground.position.z = 0.002; L.pictures.position.z = 0.004 + Z[0]; L.words.position.z = 0.006 + Z[1]; L.ways.position.z = 0.008 + Z[2]; L.names.position.z = 0.01 + Z[3];
+    for (const [n, k, l] of [['ground', 1, 0.42], ['pictures', 1, 0.85], ['words', 1, 1.1]]) { L[n].u.op.value = split * k; L[n].u.light.value = lit * mix(1.32, l, split) * (is('list') ? 1.5 : 1); }
+    L.words.u.ink.value = split; L.words.u.tint.value.set('#eef4ff').multiplyScalar(1.15);
+    if (split > 0) { L.ways.u.op.value = split * up5[2]; L.ways.u.light.value = 1.3; L.names.u.op.value = split * up5[3]; L.names.u.light.value = 1.15; }
+    const glow = (n) => (is('list') ? 1 : is('layers') ? 1 : 0); for (const [n, i, tint] of [['ground', -1, '#cfe2ff'], ['pictures', 0, TINT.aesthetic], ['words', 1, '#e8f0ff'], ['ways', 2, TINT.flow], ['names', 3, TINT.access]]) plates[n].set(L[n].position.z, split * glow(n) * (i < 0 ? 1 : up5[i]), tint);
+    // Close-ups lie on top, as long as the page is whole.
+    const cam = camera(T), close = clamp((2600 - cam.w) / 700) * (1 - split); for (const n in near) { near[n].u.op.value = close; near[n].position.z = 0.001; }
+    B.spaced.position.z = 0.0016; B.spaced.u.op.value = is('persona') ? inout(t, 13.4, 14.2, 19.4, 20) : 0;
+    B.marks.forEach((m, i) => { const r = rings[i]; m.position.z = 0.0016; m.u.win.value.set(r.x + r.w / 2, r.y + r.h / 2, r.w / 2 + 7, r.h / 2 + 7); m.u.outA.value = 0; m.u.soft.value = 1; m.u.op.value = is('compare') ? E(t, RINGTIME[i], RINGTIME[i] + 0.25) * (1 - E(t, 15.4, 16)) : 0; });
+    if (ways) { L.ways.u.op.value = ways; L.ways.u.light.value = 1.2; L.ways.position.z = 0.004; }
+    if (x.on > 0) { for (const m of [L.whole, B.paper, ...Object.values(near)]) { m.u.win.value.set(640, xy, half[0], half[1]); m.u.inA.value = m === B.paper ? 1 : 1 - x.on * (1 - 0); m.u.outA.value = 1; } B.paper.u.light.value = lit * mix(1.32, 0.018, x.on); if (!x.full) L.whole.u.outA.value = 1; L.names.u.op.value = x.on * (1 - show); L.names.u.win.value.set(640, xy, half[0], half[1]); L.names.u.outA.value = 0; L.names.u.light.value = 1.35; L.names.position.z = 0.012;
+      if (show > 0) { const r = cards.backends; for (const m of [L.whole, near.cards]) { m.u.win.value.set(r.x + r.w / 2, r.y + r.h / 2, r.w / 2, r.h / 2); m.u.inA.value = show; m.u.outA.value = 0; m.u.light.value = 1.2; } } }
+    // ---- the instruments
+    for (const n of hush) heads[n].visible = is('page') ? T > 8 : true;
+    const put = (n, y, z = 0, xx = 640) => heads[n].position.set(X(xx), Y(y), z);
+    for (const n of hush) put(n, parked[n]); heads.access.size(1.7, 0.8); heads.persona.position.z = 0.35; heads.persona.scale.setScalar(1); heads.persona.visible = false; heads.access.position.z = 0.16;
+    if (is('aesthetic')) { const y = t < 6.8 ? mix(-160, 2500, E(t, 0.7, 6.6)) : mix(2500, 312, E(t, 6.6, 8.4)); put('aesthetic', y - 0); const rake = inout(t, 0.9, 1.6, 16.8, 17.4); for (const m of [L.whole, ...Object.values(near)]) { m.u.win.value.set(640, y - 486, 660, 420); m.u.rake.value = rake; m.u.soft.value = 30; } }
+    if (is('flow')) put('flow', mix(5900, 2600, E(t, 0, 5)));
+    if (is('access')) { const f = x.full; put('access', mix(xy, 420, 0), mix(0.16, 0.3, f)); heads.access.size(mix(1.66, 1.9, f), mix(0.83, 9, f)); heads.access.visible = f < 0.98; if (t < 0.3) heads.access.visible = false; }
+    B.threads.u.op.value = ways; B.threads.u.grow.value = E(t, 0.6, 5.4) * 1.0; B.threads.u.focus.value = is('flow') ? E(t, 5.6, 6.8) : 0; B.threads.u.pulse.value = is('flow') ? (t < 11 ? mix(0, 1.1, ramp(t, 7.7, 9.9)) : mix(0.3, 1.1, ramp(t, 12.4, 14.4))) : -1; B.threads.visible = ways > 0; B.board.material.opacity = is('flow') ? E(t, 3, 5) * (1 - E(t, 17, 17.5)) : 0; B.board.visible = B.board.material.opacity > 0;
+    // ---- lines of light
+    const GREEN = '#00a34a', RED = '#e8261a', on = { glow: 1 }; let o = 0; const line = (r, colour, op, how) => { const m = outlines[o++]; m.u.tint.value.set(colour); m.put(r, op, how); }; const n = pressed(t);
+    B.path.visible = is('persona') && t < 11.4; if (B.path.visible) { B.path.u.op.value = 0.8 * (1 - E(t, 10.4, 11.3)); B.path.u.grow.value = Math.max(0, n - 1) / (STOPS.length - 1); }
+    if (is('persona') && t < 11.2 && n > 0) { const r = STOPS[n - 1]; line(r, GREEN, 1 - E(t, 10.4, 11), { wide: 3.4, pad: 5, glow: 1 }); if (n === 11) line(r, GREEN, 0.7 * bell(t, pressAt(11), pressAt(12)), { wide: 2, pad: 14, ...on }); }
+    if (is('persona')) { const k = inout(t, 12.6, 13.4, 19, 19.6); line(B.agents, GREEN, k, { pad: 6, wide: 2.6, ...on }); const b = inout(t, 21.6, 22.3, 29.3, 29.9); line({ x: 424, y: 84, w: 46, h: 24 }, GREEN, b, { pad: 6, wide: 1.1, round: 20, ...on }); }
+    if (is('aesthetic')) { const k = inout(t, 9.4, 10, 16.6, 17.2); line({ x: 992, y: 16, w: 97, h: 32 }, '#bfe0ff', k, { pad: 6, wide: 1.5 }); }
+    if (is('flow')) { line(B.first, TINT.flow, inout(t, 6.6, 7.2, 9, 9.6), { pad: 7, wide: 2.4, round: 30 }); line(B.second, TINT.flow, inout(t, 11.4, 12, 13.8, 14.4), { pad: 7, wide: 2.4, round: 30 }); }
+    if (is('access')) { line(cards.agents, TINT.access, inout(t, 9.6, 9.9, 11, 11.4), { pad: 6, wide: 3 }); line(cards.sandbox, TINT.access, inout(t, 11.3, 11.6, 12.8, 13.2), { pad: 6, wide: 3 }); line(cards.backends, TINT.access, inout(t, 13.1, 13.5, 21.4, 22), { pad: 6, wide: 3 }); }
+    if (is('compare')) rings.forEach((r, i) => { const a = 0.9 + i * 0.16, gone = E(t, RINGTIME[i] - 0.05, RINGTIME[i] + 0.15); line(r, RED, E(t, a, a + 0.25) * (1 - gone), { pad: 7, ...on, wide: 2.6, round: r.h > 38 || r.y > 60 ? 30 : 10 }); });
+    if (is('compare')) RINGTIME.forEach((a, i) => { const k = bell(t, a, a + 0.8); if (k > 0.01 && o < 12) line(rings[i], GREEN, k, { pad: 8 + 10 * ramp(t, a, a + 0.8), ...on, wide: 1.6, round: 40 }); });
+    while (o < outlines.length) outlines[o++].visible = false;
+    // ---- the other pages
+    B.others.forEach((g, i) => { const on = is('pages') ? E(t, 1.6 + i * 0.32, 2.7 + i * 0.32) : is('compare') ? 0 : is('list') ? 1 - E(t, 0, 1.8) : 0; g.visible = on > 0.002; g.m.color.setScalar(on * 1.0); });
+    return { cam, gain: 1, black: is('page') ? 1 - E(t, 0, 0.6) : is('end') ? E(t, 11.6, 12.4) : 0, glow: lit * mix(1, 0.25, split) * (1 - x.on * 0.9), tints: { aesthetic: is('aesthetic') ? 1 : 0.15, flow: ways, access: x.on, persona: is('persona') ? 1 : 0.1 }, page: lit };
   };
-  const words3 = (id, path, title, x, y, from, _, size = 0.1) => {
-    const v = views[id][1]; if (path) say(id, sign([`keerthivasan.site${path}`], v, { x, y: y - 0.085, size: 0.033, from: 0.7, font: 'Mono', ink: '#8fe3b0' }));
-    say(id, sign(title, v, { x, y, size, from }));
-  };
-  words3('dusk', null, ['A website', 'is a house.'], 0.07, 0.24, 1.0, null, 0.105);
-  words3('hall', '/', ['Five doors.', 'No handles.'], 0.075, 0.17, 1.2, null);
-  words3('home', '/home', ['Zoom is', 'locked.'], 0.07, 0.2, 1.0, null);
-  say('about', sign(['Nothing.'], views.about[1], { x: 0.535, y: 0.398, size: 0.085, from: 4.5 }));
-  words3('about', '/about', ['Say “cd about”.'], 0.535, 0.29, 1.3, null, 0.085);
-  words3('projects', '/projects', ['Bigger words.', 'Same cards.'], 0.535, 0.29, 1.2, null, 0.09);
-  words3('feats', '/feats', ['Ten places.', 'One name.'], 0.075, 0.29, 1.2, null);
-  words3('resume', '/resume', ['It never', 'stops.'], 0.62, 0.2, 2.6, null);
-  words3('terminal', '/terminal', ['Tab gets in.', 'Tab never', 'gets out.'], 0.07, 0.29, 1.0, null, 0.09);
-  words3('notes', null, ['Measured.', 'Limit.', 'Fix.'], 0.06, 0.24, 5.0, null, 0.105);
-  words3('limit', null, ['Is it beautiful?'], 0.535, 0.3, 0.7, null, 0.085); say('limit', sign(['No idea.'], views.limit[1], { x: 0.535, y: 0.45, size: 0.085, from: 2.4 })); say('limit', sign(['The armchair is level.'], views.limit[1], { x: 0.535, y: 0.65, size: 0.06, from: 5.0 }));
-  words3('end', null, ['critwall'], 0.05, 0.25, 0.8, null, 0.17); say('end', sign(['github.com/Keerthivasan-Venkitajalam/critwall'], views.end[1], { x: 0.053, y: 0.352, size: 0.024, from: 2.0, font: 'Mono', ink: '#8fe3b0' }));
-
-  // Small notes, one for each room, for the picture with all of them.
-  const small = [['hall', -1.75, 1.05, -2.5], ['terminal', 2.3, 1.95, -2.55], ['about', -4.3, 0.5, -1.5], ['projects', -0.9, 1.75, -2.5], ['feats', 3.0, 1.75, -2.5], ['home', -2.0, 0.95, -2.5], ['resume', 2.05, 1.0, -2.5]].map(([r, x, y, z], i) => { const s = own(slip([[260, '#2b2118', '✕'], [90, '#5a4a12', '▬▬▬▬▬▬▬▬▬▬'], [90, '#5a4a12', '▬▬▬▬▬▬▬']], 0.62, 0.46)); s.position.set(x, Y[r] + y + 0.2, z); s.rotation.z = (i % 2 ? 1 : -1) * 0.07; Object.assign(s.material, { emissive: new THREE.Color('#ffffff'), emissiveMap: s.material.map, emissiveIntensity: 0.55 }); return s; });
-  // The spoken words in the sitting room.
-  const bubble = own(plate('“cd about”', 0.95, 0.3, { size: 100, font: 'Mono', back: '#cfc8b6', ink: '#1b140e', edge: '#cfc8b6' }, 0.03));
-  // Three cards on the workbench. The words grow and the cards do not.
-  const cards = [['Graphs and Neural Networks', 0], ['Agent Scrivener', 1], ['Hack Web3Conf · 1st Prize', 2]].map(([text, i]) => {
-    const cv = Object.assign(document.createElement('canvas'), { width: 900, height: 270 }), map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 16;
-    const g = new THREE.Group(), face = new THREE.Mesh(new THREE.PlaneGeometry(1.24, 0.37), mat('#ffffff', 0.6, { map, emissive: '#ffffff', emissiveMap: map, emissiveIntensity: 0.0 })); g.add(box(1.3, 0.42, 0.05, mat('#e2a93f', 0.5), 0.02), at(face, 0, 0, 0.027)); at(own(g), -0.55 + (i === 1 ? 0.12 : 0), Y.projects + 1.8 - i * 0.43, -2.45);
-    let last = -1; return (k) => { if (k === last) return; last = k; const c = cv.getContext('2d'); c.fillStyle = '#161616'; c.fillRect(0, 0, 900, 270); c.fillStyle = '#f3f3f3'; c.textBaseline = 'middle'; c.font = `600 ${mix(46, 150, k)}px Mono`; c.fillText(text, 40, 140); map.needsUpdate = true; };
-  });
-  const scraps = ['works', 'ener', 'rize'].map((s) => own(plate(s, 0.34, 0.17, { size: 58, font: 'Mono', back: '#161616', ink: '#f3f3f3', edge: '#161616' }, 0.03)));
-  const tags = Array.from({ length: 10 }, (_, i) => { const g = new THREE.Group(); g.add(at(plate('view details', 0.44, 0.15, { size: 42, back: '#fff6df' }, 0.02), 0, -0.13, 0), at(tube(0.004, 0.004, 0.08, mat('#2b2118'), 8), 0, -0.02, 0)); at(own(g), 2.98 + (i % 5) * 0.455 - 0.02, Y.feats + (i < 5 ? 1.25 : 0.69), -D + 0.36); return g; });
-  // A metronome that nobody wound up and nobody can stop.
-  const metro = own(new THREE.Group()), rod = new THREE.Group();
-  { const wood = mat('#8c3b22', 0.4), s = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.2, 0.56, 4), wood); metro.add(at(s, 0, 0.28, 0, 0, Math.PI / 4, 0), at(box(0.32, 0.05, 0.32, mat('#5a2614', 0.5), 0.01), 0, 0.02, 0)); rod.add(at(tube(0.008, 0.008, 0.56, mat('#e8c46a', 0.25), 12), 0, 0.28, 0), at(box(0.085, 0.07, 0.035, mat('#e8c46a', 0.25), 0.01), 0, 0.42, 0)); metro.add(at(rod, 0, 0.1, 0.165, -0.13, 0, 0)); at(metro, 1.42, Y.resume + 0.63, -2.02); metro.scale.setScalar(1.25); cast(metro); }
-
-  const reach = (c) => c.focus ?? Math.hypot(...c.eye.map((v, i) => v - c.look[i]));
-  const camAt = (a, b, k) => ({ eye: mix3(a.eye, b.eye, k), look: mix3(a.look, b.look, k), fov: mix(a.fov, b.fov, k), lens: mix(a.lens, b.lens, k), focus: mix(reach(a), reach(b), k) });
-  const ORDER = ['hall', 'home', 'about', 'projects', 'feats', 'resume', 'terminal'];
-  const all = (v) => Object.fromEntries(Object.keys(ROOMS).map((k) => [k, v]));
-  const heads = (f) => people.forEach((p, i) => { p.userData.head.rotation.set(...(f(i) ?? [0, 0, 0])); });
-  const only = (n, r) => heads((i) => (i === n ? r : null));
-
-  function place(T) {
-    const s = SCENES.findLast((x) => T >= x.start) ?? SCENES[0], end = s.gag ?? s.seconds, t = Math.min(T - s.start, end), id = s.id, k = t / end;
-    // Everything back to where it belongs.
-    for (const [w, list] of Object.entries(words)) for (const x of list) w === id ? x.put(t, id === 'end' ? 1e9 : end) : (x.m.visible = false);
-    for (const p of [...people, mouse, bubble, ...scraps, ...small]) p.visible = false;
-    for (const p of people) { p.scale.setScalar(1.12); p.userData.hand.position.set(0.2, 0.33, 0.1); p.userData.hand.rotation.set(0, 0, 0); }
-    const wide = ['dusk', 'four', 'notes', 'end'].includes(id); for (const f of m.front) f.visible = wide;
-    for (const d of m.hallDoors) { d.rotation.y = 0; d.userData.inside.emissiveIntensity = 0; }
-    m.sign.rotation.x = 0; m.cell.rotation.y = 0; m.frontDoor.rotation.y = 0; for (const c of m.chalk) c.visible = false;
-    for (const g of tags) g.rotation.z = Math.sin(T * 1.6 + g.position.x * 5) * 0.03;
-    at(lens, -1.5, Y.home + 1.42, -D + 0.14); lens.scale.setScalar(1.25); lens.userData.swing.rotation.z = 0; lens.userData.lock.rotation.z = 0;
-    const BEAT = Math.PI * 1.5; rod.rotation.z = Math.sin(T * BEAT) * 0.55; cards.forEach((c) => c(0)); heads(() => null);
-    const put = (i, [x, y, z, r = 0]) => { people[i].visible = true; at(people[i], x, y, z, 0, r, 0); };
-    let open = 0, L = { sky: 0.1, lamps: {}, gain: 1.5, back: '#0f1a26' };
-
-    if (id === 'dusk') {
-      const [a, b] = views.dusk;
-      const lamps = {}; ['resume', 'about', 'hall', 'feats', 'home', 'terminal', 'projects'].forEach((r, i) => { lamps[r] = ramp(t, 0.5 + i * 0.38, 0.62 + i * 0.38); });
-      L = { sky: 0.6, lamps, cam: camAt(a, b, ease(k)), gain: 1.15, black: 1 - ramp(t, 0, 0.9), keyPower: 1.9 };
-      // The visitor everybody has in mind.
-      const w = ease(ramp(t, 4.4, 6.7)); mouse.visible = t > 4.2; mouse.scale.setScalar(1.15 * (1 - 0.12 * bell(t, 6.9, 7.2))); at(mouse, mix(5.5, -0.72, w), mix(2.4, 0.92, w) + Math.sin(w * Math.PI) * 0.7, mix(6, 0.62, w), 0, mix(-0.5, 0, w), 0);
-      m.frontDoor.rotation.y = 1.5 * ease(ramp(t, 7.1, 8.1));
-    }
-    if (id === 'four') {
-      open = ease(ramp(t, 7.6, 10.6)); const c = ease(ramp(t, 6.4, 8.8)), from = { eye: [mix(-1.7, -0.6, ease(ramp(t, 0, 6.6))), 1.35, 11.6], look: [-0.45, 0.72, 3.4], fov: 24, lens: 0.07, focus: 8.2 }, to = { eye: [0.4, 4.0, 25.5], look: [0, 3.75, -1], fov: 30, lens: 0.1, focus: 26 };
-      L = { sky: mix(0.62, 0.3, open), lamps: all(1), cam: camAt(from, to, c), gain: 1.2, keyPower: 1.8 };
-      const X = [-1.95, -0.98, 0.0, 0.98]; people.forEach((_, i) => put(i, walk(t, [[0, X[i] - 5.5, -0.14, 3.5, 0.9], [0.9 + i * 0.35, X[i], -0.14, 3.45, 0.9], [1.6 + i * 0.35, X[i], -0.14, 3.45, 0.06], [7.4, X[i], -0.14, 3.45, 0.06], [8.2, X[i], -0.14, 3.45, Math.PI]], 0.3, 0.1)));
-      // Each one shows what it carries when it is named.
-      [3.0, 4.0, 5.1, 6.0].forEach((a, i) => { people[i].userData.hand.position.y += bell(t, a, a + 1) * 0.17; people[i].position.y += bell(t, a, a + 0.32) * 0.12; });
-    }
-    if (ORDER.includes(id)) {
-      const n = ORDER.indexOf(id), [a, b] = views[id], before = ORDER[n - 1];
-      L.cam = camAt(a, b, k); if (before) L.cam = camAt(views[before][1], L.cam, ease(ramp(t, 0, 0.95)));
-      L.lamps = { [id]: before ? ramp(t, 0.35, 0.55) : ramp(t, 0.1, 0.3), ...(before ? { [before]: 1 - ramp(t, 0.1, 0.3) } : {}) };
-      // The rest of the house is only just there.
-      L.sky = 0.17;
-    }
-    if (id === 'hall') {
-      const way = [[0, -5.2, 0, -1.5, 1.57]]; for (let i = 0; i < 5; i++) { const a = 1.0 + i * 0.86, x = HALLDOOR.x(i) + 0.37; way.push([a, x, 0, -1.6, 1.57], [a + 0.12, x, 0, -1.75, Math.PI], [a + 0.3, x, 0, -2.28, Math.PI], [a + 0.5, x, 0, -1.6, Math.PI]); } way.push([5.9, 0.75, 0, -1.5, -0.7], [20, 0.75, 0, -1.5, -0.7]);
-      put(3, walk(t, way, 0.28)); const w = ease(ramp(t, 5.2, 6.3)), dx = HALLDOOR.x(2) + 0.42, press = bell(t, 6.4, 6.65); mouse.visible = t > 5.1; mouse.scale.setScalar(0.72 * (1 - 0.13 * press)); at(mouse, mix(2.2, dx, w), mix(3.6, 1.02, w), mix(2.4, -2.35 - press * 0.06, w) + ease(ramp(t, 6.75, 7.2)) * 0.6, 0, mix(-0.4, 0, w), 0);
-      const d = m.hallDoors[2]; d.rotation.y = 1.75 * over(ramp(t, 6.6, 7.4)); d.userData.inside.emissiveIntensity = 0.8 * ramp(t, 6.6, 6.9); only(3, [t > 6.1 ? 0.16 : 0, t > 6.6 ? -0.25 : 0, 0.16 * ease(ramp(t, 6.9, 7.3))]);
-    }
-    if (id === 'home') {
-      const y = Y.home, hit = [2.6, 3.4, 4.2]; put(3, walk(t, [[0, -0.35, y, -1.4, -1.3], [1.9, -1.12, y, -1.75, -1.3], [2.3, -1.12, y, -1.75, -2.75], [30, -1.12, y, -1.75, -2.75]])); for (const a of hit) people[3].position.y += bell(t, a, a + 0.42) * 0.36;
-      let sw = 0; for (const a of hit) if (t > a + 0.2) sw += Math.sin((t - a - 0.2) * 13) * Math.exp(-(t - a - 0.2) * 2.6) * 0.3; lens.userData.swing.rotation.z = sw * 0.35; lens.userData.lock.rotation.z = sw * 1.7; const q = ease(ramp(t, 5, 5.5)); if (t > 5) people[3].rotation.y = mix(-2.75, -0.35, q); only(3, [mix(-0.32, 0.22, q), 0, 0]);
-    }
-    if (id === 'about') {
-      const y = Y.about; put(2, walk(t, [[0, -4.6, y, -1.1, 1.4], [1.9, -3.05, y, -1.75, 1.4], [2.4, -3.05, y, -1.75, 2.5], [30, -3.05, y, -1.75, 2.5]])); for (const a of [2.9, 4.2]) people[2].position.y += bell(t, a, a + 0.3) * 0.08;
-      const b = over(ramp(t, 2.9, 3.2)) * (1 - ramp(t, 5.4, 5.6)); bubble.visible = b > 0.01; bubble.scale.setScalar(Math.max(0.01, b * (1 + 0.12 * bell(t, 4.2, 4.5)))); at(bubble, -3.62, y + 1.42, -1.55, 0, 0.12, -0.03);
-      m.sign.rotation.x = Math.PI * over(ramp(t, 5.7, 6.5)); only(2, [t > 5.6 ? -0.18 : 0, 0, t > 4.4 && t < 5.6 ? 0.2 : 0]);
-    }
-    if (id === 'projects') {
-      const y = Y.projects, g = ease(ramp(t, 2.0, 4.0)); cards.forEach((c) => c(g)); put(0, walk(t, [[0, 1.2, y, -0.9, -1.4], [1.8, 0.5, y, -1.35, -1.4], [2.3, 0.5, y, -1.35, -2.6], [30, 0.5, y, -1.35, -2.6]]));
-      people[0].userData.hand.position.y += 0.12 * Math.max(0, Math.sin(ramp(t, 4.6, 6) * Math.PI * 3)); scraps.forEach((p, i) => { const f = t - 3.55 - i * 0.22, fall = y + 1.8 - i * 0.43 - 2.9 * f * f, ground = y + 0.7; p.visible = f > 0; at(p, 0.2 + i * 0.05 + Math.min(f, 0.5) * 0.15, Math.max(ground, fall), -2.36 + Math.min(f, 0.6) * 0.42, fall <= ground ? -Math.PI / 2 : -f * 3, 0, 0.3 - i * 0.3); }); only(0, [-0.25, 0, 0]);
-    }
-    if (id === 'feats') {
-      const y = Y.feats, X = [3.0, 4.4, 3.4, 4.1]; put(1, walk(t, [[0, 2.1, y, -1.0, 1.5], [1.5, X[0], y, -1.7, 1.5], [1.8, X[0], y, -1.7, Math.PI - 0.1], [2.5, X[0], y, -1.7, Math.PI], [3.4, X[1], y, -1.7, Math.PI], [3.9, X[1], y, -1.7, Math.PI], [4.6, X[2], y, -1.7, Math.PI], [5.0, X[2], y, -1.7, Math.PI], [5.4, X[3], y, -1.7, Math.PI], [5.9, X[3], y, -1.7, Math.PI], [6.5, 3.75, y, -1.45, 0.1], [30, 3.75, y, -1.45, 0.1]], 0.25)); only(1, [t < 6.2 ? -0.3 : 0.05, t > 1.9 && t < 6 ? Math.sin(t * 5) * 0.35 : 0, 0.2 * ease(ramp(t, 6.7, 7.1))]);
-    }
-    if (id === 'resume') {
-      const y = Y.resume; [[0.5, -1.35, 2.5], [1.0, -0.95, 2.9], [1.62, -0.95, -2.95], [2.2, -1.35, -2.4]].forEach(([x, z, r], i) => put(i, [x, y, z, r])); // Four heads, one beat.
-      heads((i) => [0.02, -Math.sin((T - 0.08 - i * 0.03) * BEAT) * 0.55 * ramp(t, 1.4, 2.4), -Math.sin((T - 0.08) * BEAT) * 0.12]);
-    }
-    if (id === 'terminal') {
-      const when = []; for (let i = 0, a = 1.7; i < 12; i++) { when.push(a); a += mix(0.72, 0.36, i / 11); } const now = when.findLastIndex((w) => t >= w), bump = now < 0 ? 0 : bell(t, when[now], when[now] + 0.32), door = CELL.x + 0.38;
-      put(3, walk(t, [[0, 2.7, 0, -1.5, 0.8], [1.3, door - 0.1, 0, -1.55, 0.8], [1.6, door - 0.1, 0, -1.55, Math.PI], [7.9, door - 0.1, 0, -1.55, Math.PI], [8.8, door - 1.12, 0, -1.6, 2 * Math.PI + 0.35], [30, door - 1.12, 0, -1.6, 2 * Math.PI + 0.35]])); people[3].position.z -= bump * 0.72; people[3].position.y += bump * 0.09; m.chalk.forEach((c, i) => { c.visible = i <= now; }); only(3, [0.28 * ease(ramp(t, 8.6, 9.1)), 0, 0]);
-      // A last look at where the handle should be.
-      L.cam = camAt(L.cam, { eye: [3.3, 1.15, 2.6], look: [3.72, 1.02, -2.7], fov: 30, lens: 0.05, focus: 5.2 }, ease(ramp(t, 8.8, 10.5))); if (t > 8.8) for (const w of words.terminal) w.put(t, 9.2);
-    }
-    if (id === 'notes') {
-      open = 1; const [a, b] = views.notes;
-      L = { ...L, sky: 0.26, lamps: all(1), cam: camAt(a, b, ease(ramp(t, 1.5, 6))), gain: 1.2 }; small.forEach((p, i) => { const q = ramp(t, 0.9 + i * 0.36, 1.15 + i * 0.36); p.visible = q > 0; p.scale.setScalar(mix(2.4, 1.35, out(q))); });
-      [[-0.6, 0, -1.2, 0], [0.9, 0, -1.2, 0], [4.0, 0, -1.2, 0], [-0.1, Y.projects, -1.0, 0]].forEach((p, i) => put(i, p));
-    }
-    if (id === 'limit') {
-      const [a, b] = views.limit, y = Y.about, q = ease(ramp(t, 3.6, 4.2)); L.cam = camAt(a, b, k); L.lamps = { about: 1 }; L.sky = 0.17; put(0, [-3.0 - q * 0.28, y, -1.35, -1.9]); people[0].userData.hand.position.set(mix(0.2, 0.12, q), 0.33 + q * 0.1, mix(0.1, 0.24, q)); people[0].userData.hand.rotation.set(q * 1.2, 0, 0); only(0, [bell(t, 5.6, 6.1) * 0.3, 1.6 * ease(ramp(t, 0.6, 1.1)) * (1 - ease(ramp(t, 2.9, 3.4))), 0]);
-    }
-    if (id === 'end') {
-      open = 1 - ease(ramp(t, 0.2, 2.6)); const [a, b] = views.end;
-      L = { ...L, sky: mix(0.3, 0.6, 1 - open), lamps: all(1), cam: camAt(a, b, ease(ramp(t, 0, 7))), gain: 1.15, keyPower: 1.9, black: ramp(t, end - 0.7, end - 0.05) }; people.forEach((p, i) => { put(i, [-2.6 + i * 0.8, -0.14, 3.2, 0]); p.position.y += bell(t, 3.6 + i * 0.16, 4.0 + i * 0.16) * 0.18; });
-    }
-    m.front[0].rotation.y = -2.25 * open; m.front[1].rotation.y = 2.25 * open;
-    return L;
-  }
-  return { moving: [...things, ...m.hallDoors, m.cell, m.sign, ...m.chalk, ...m.front], place, LENGTH };
 }

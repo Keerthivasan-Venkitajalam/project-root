@@ -2,49 +2,56 @@
 
 ## What was asked for
 
-A film for critwall with a real website, all seven pages of keerthivasan.site, which belongs to the maker of critwall. The first version ([first-cut/](first-cut)) was one flat minute of paper on a wall. The answer was that it looked like slop next to the other films. That was fair: it explained the tool and showed neither a person nor a place. Then two more wishes: every page gets its turn, and the real pages are to be seen in detail.
+The film before this one ([doll-house/](doll-house)) reviewed a portfolio. It broke in many places, and that was the trouble: a page that breaks everywhere says more about the page than about the reviewers. The wish was a beautiful website that real people run in production, with many layers, and a clear answer to one question: what is each of the four reviewers for?
+
+## Why vercel.com
+
+Six well made sites were reviewed first: Vercel, Linear, Apple, Stripe, Figma and Notion. Vercel's front page had nine notes on 106 controls. Among them was one small, true find for each of the four reviewers, and there was one real disagreement between two of them. That is what the film needed.
 
 ## The idea
 
-You know your own website the way you know your own house. You do not see the door without a handle, because you never use that door. critwall sends in four strangers.
+You only see the front of a page. Behind it are its words, where its links lead, what things are called, and who can use them. Each reviewer looks at another layer, so each one gets another instrument.
 
 | In the film | Why |
 |---|---|
-| A doll's house, cut open | Seven pages, seven rooms, seen at once and one at a time |
-| Four wooden inspectors | The four reviewers. A blue ruler measures what is seen, a lantern finds the way, headphones with closed eyes listen, and the green one carries a Tab key and is somebody else each time |
-| One joke in every room | A fault in a page is abstract. A magnifying glass behind a padlock is not |
-| Then the real page, full size | The joke is only allowed because the real thing follows at once, with the real element marked |
-| Yellow notes: measured, limit, fix | The form of every finding in critwall. No measurement, no remark |
-| A metronome that nobody can stop | The page keeps moving when the visitor has asked for no movement. The music has had the metronome's tempo from the first second. In that room the music goes and the ticking stays |
-| "Is it beautiful? No idea." | critwall does not judge taste, and says so |
-
-## Made, not generated
-
-The house, the people and the furniture are written in code and lit by a small renderer: each picture is the average of up to 120, with the light, the lens and the moment slightly moved each time. That gives soft shadows, depth and motion blur. The sound has no samples. Fonts: Routed Gothic, Atkinson Hyperlegible Next and Mono, those of the website and the report, licences in [fonts/](fonts).
+| The real page, seven metres tall, on steel cables | It is a good page and is treated like one: hung, lit, looked at closely |
+| It comes apart into five sheets | These are the page's own layers, photographed one at a time, not drawn |
+| Aesthetic: a measuring bar with blue light | What do you see? The light pulls two whites apart that no eye can tell apart |
+| Flow: a thread from every visible link | Do you get there? 97 links, 89 places, each on the board |
+| Accessibility: a frame that switches the picture off | What if you can't see it? Only the names stay, set where they stand on the page |
+| Persona: somebody else three times | What if you're someone else? No mouse, wider letters, bright sun |
+| Two of them disagree | That is what a second reviewer is for. Eight remarks are taken back |
+| Four instruments in the music | Glass, a plucked string, a reed, a felt piano. In the disagreement two of them are a semitone apart. At the list all four play at once |
 
 ## What each claim rests on
 
-Reviews in [research/](research), made on 29 December 2026 with `--interact`. Positions, Tab stops and clicks in [pages/real/](pages/real), taken the same day in Microsoft Edge. The site may have changed since.
+critwall's reviews are in [research/](research). [verify.mjs](verify.mjs) measured the same things again without critwall, results in [site/facts.json](site/facts.json).
 
-| Page | The film says | Where it comes from |
-|---|---|---|
-| `/` | 5 cards nobody can Tab to, one click opens them | `pages/real/index.json`: 21 presses of Tab, none in a card, from "GitHub" straight to "All 36". The click is a real one, and so is the picture after it |
-| `/home` | `user-scalable=no` | The page's own viewport tag, shown in full. The springing back is drawn. Some phones ignore this tag, so the note says "no zooming allowed", not "nobody can zoom" |
-| `/about` | Shows "cd about", named "About page" | `pages/real/about.json` and rule `label-in-name`. Tried by measuring the name, not with voice control |
-| `/projects` | 44 places, up to 45 px gone at 400% | `research/projects.json`. The picture at 400% is the real page at 320 pixels wide |
-| `/feats` | 11 links, all "View Details", ten places | `pages/real/feats.json`: 11 links, 10 different addresses |
-| `/resume` | Runs for ever with reduced motion asked for | `pages/real/resume.json`: three endless animations. The pictures were taken with the setting on |
-| `/terminal` | 12 presses of Tab, still here | `pages/real/terminal.json`: the focus after each press, and a picture after each press |
+| The film says | Where it comes from |
+|---|---|
+| Two whites, 1 apart, the eye needs 2 | `#fafafa` and `#ffffff`. The 2 is critwall's own limit, not a standard. The blue view exaggerates the difference so that it can be seen |
+| 97 links, 89 places | [layers/facts.json](layers/facts.json): the links that are visible when the page opens. With closed menus critwall counts 137 links |
+| "Deploy now" goes to `/signup` and to `/new` | The addresses of the two links. It may be on purpose. That is why it is only "worth a look" |
+| Agents and Sandbox can be read out, Backends has no name | Everything inside the Backends card is hidden with `aria-hidden`. It has an `aria-description`, "Vercel Backends". Some screen readers say that, so the film does not claim that nothing is said |
+| 106 presses of Tab, no dead end, "Deploy now" at 11 | Real presses in Microsoft Edge, `stops` in `site/facts.json` |
+| Wider letters: 37 px gone | Letter and line spacing of WCAG 1.4.12. The picture is the real card with that spacing |
+| "New" at 4.46 : 1 | `#0068d6` on `#e2ecfb`, 12 px, limit 4.5 : 1. The sunlight in the picture is drawn |
+| Eight places, eight rings | Accessibility doubted that the focus can be seen. Persona pressed Tab and compared pictures. The rings in the film are photographs of the page: [layers/](layers) `ring-0` to `ring-7` |
+| 73 times over nine pages | Doubts taken off the list by a second measurement, summed over [research/](research) |
+| Nine notes: 1 stops, 3 slow, 5 look | `research/front.json` |
+
+## Made, not generated
+
+The studio and the instruments are written in code and lit by a small renderer: each picture is the average of about a hundred, with the light, the lens and the moment slightly moved. The sound has no samples. Fonts: Routed Gothic, Atkinson Hyperlegible Next and Mono, licences in [fonts/](fonts).
 
 ## What went wrong on the way
 
-- The front page first gave 689 findings, 671 of them the hidden labels of a calendar. They were one cause, and invisible until the mouse is on them. critwall now reports one fault in many places once, and leaves waiting tooltips alone.
-- An earlier cut showed a contrast fault that was not there: critwall had measured in the middle of a fade. critwall now waits for movement to end.
-- The first note for `/projects` said 38 px. The longest is 45.
-- critwall said "10 links" for `/feats` because it counted addresses. There are 11 links. Fixed in critwall too.
+- The first sheet of links showed boxes nobody can see. They belonged to closed menus. The count on screen fell from 137 to 97.
+- The script said of the Backends card: "link. That is all it says." There is a hidden description, so that was too much.
+- The first count of remarks taken back was 66. That was only the focus rings. Seven more were about contrast.
+- The box that is 1 px wider than its neighbours is probably deliberate. It is on the list, because critwall reported it, but the film does not point at it.
 
 ## Left out
 
-- **How many faults critwall finds.** On the planted-fault test it finds more than axe-core but raises false alarms where axe-core raises none. The README gives both together. Half of that pair would not be honest in a film.
-- **The model.** It is experimental and adds little.
-- **The phone number and the mail address.** They are on the pages, and blurred here.
+- **What critwall misses.** On the planted-fault test it misses more than half. The README gives those numbers together with the false alarms.
+- **The other sites.** Counts from different pages are not a ranking.

@@ -12,7 +12,7 @@ The project starts again as critwall (1.0.0, not released yet). The idea is the 
 - One fault in many places is one finding with all its places. A calendar with 671 unlabelled days was 671 findings. Tooltips that wait for the mouse are not reported at all.
 - Links that share their words are counted as links, not as addresses.
 - The website plays its film. Its own content policy had blocked it.
-- A film in [promo/film](promo/film): a website as a house, a room for each of its seven pages, and the real pages with their faults marked. The report no longer lets the reviewer tabs run over the list in a middle sized window.
+- A film in [promo/film](promo/film): the front page of vercel.com, taken apart into its layers, and what each of the four reviewers is there for. The report no longer lets the reviewer tabs run over the list in a middle sized window.
 - One engine that runs inside a real page: 75 checks by four reviewers (aesthetic, UX flow, accessibility, persona). Every finding names the element, the measurement, the limit with its source, and the change to make.
 - `--interact`: presses safe buttons with real keys and rests the mouse on menus, to check that dialogs take, keep and return the keyboard and close on Escape, that mouse menus open from the keyboard too, and that messages stay long enough to read. Off by default.
 - `--model` (experimental): a local model finds words drawn inside pictures and hands over doubts about descriptions, headings, titles and labels, which are never counted. On the W3C test cases the doubts of a 2 GB class model were no better than chance, and a 4B model's fell on 8 of 21 faulty and 5 of 44 correct cases.

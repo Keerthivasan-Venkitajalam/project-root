@@ -1,0 +1,1195 @@
+{
+ "title": "Agentic Infrastructure - Vercel",
+ "when": "2026-12-29T14:20:54.152Z",
+ "height": 5654,
+ "viewport": [
+  "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1\">"
+ ],
+ "cards": [
+  {
+   "ax": [
+    {
+     "role": "link",
+     "name": "",
+     "description": "Vercel Backends"
+    }
+   ],
+   "href": "https://vercel.com/backends",
+   "text": "Backend\nQueue\nDaemon\n\nBackends\n\nRun Python backends, queues, and daemons on Verc",
+   "x": 25,
+   "y": 3538.984375,
+   "w": 605,
+   "h": 580
+  },
+  {
+   "ax": [
+    {
+     "role": "link",
+     "name": "",
+     "description": "Vercel agent stack"
+    }
+   ],
+   "href": "https://vercel.com/agents",
+   "text": "@data-agent How did revenue\ntrend last quarter by region?\nPulled Q3 revenue from",
+   "x": 650,
+   "y": 3538.984375,
+   "w": 605,
+   "h": 280
+  },
+  {
+   "ax": [
+    {
+     "role": "link",
+     "name": "",
+     "description": "Vercel Sandbox"
+    }
+   ],
+   "href": "https://vercel.com/sandbox",
+   "text": "Sandbox\n\nThe safest way to run code you didn't write.",
+   "x": 650,
+   "y": 3838.984375,
+   "w": 605,
+   "h": 280
+  }
+ ],
+ "deploy": [
+  {
+   "href": "https://vercel.com/signup",
+   "x": 24,
+   "y": 462,
+   "w": 123.734375,
+   "h": 40,
+   "shown": true
+  },
+  {
+   "href": "https://vercel.com/new",
+   "x": 441.21875,
+   "y": 4491.984375,
+   "w": 123.734375,
+   "h": 40,
+   "shown": true
+  }
+ ],
+ "badge": {
+  "chain": [
+   [
+    "SPAN",
+    "rgb(0, 104, 214)",
+    "rgba(0, 0, 0, 0)",
+    "12px"
+   ],
+   [
+    "BODY",
+    "rgb(23, 23, 23)",
+    "rgb(250, 250, 250)",
+    "16px"
+   ],
+   [
+    "HTML",
+    "rgb(23, 23, 23)",
+    "rgb(250, 250, 250)",
+    "16px"
+   ]
+  ],
+  "x": 434.421875,
+  "y": 84,
+  "w": 25.375,
+  "h": 24
+ },
+ "edge": [
+  {
+   "cls": "",
+   "x": 24,
+   "y": 3401.984375,
+   "w": 1232
+  },
+  {
+   "cls": "px-px -mx-px",
+   "x": 23,
+   "y": 4395.984375,
+   "w": 1234
+  }
+ ],
+ "whites": {
+  "rgb(250, 250, 250)": 11,
+  "rgb(255, 255, 255)": 20
+ },
+ "stops": [
+  {
+   "on": "A",
+   "text": "Skip to content",
+   "x": 47,
+   "y": 63,
+   "w": 119.78125,
+   "h": 24,
+   "outline": "none 1px rgb(16, 16, 16)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+  },
+  {
+   "on": "A",
+   "text": "Vercel",
+   "x": 16,
+   "y": 15,
+   "w": 37,
+   "h": 34,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "BUTTON",
+   "text": "Products",
+   "x": 65,
+   "y": 16,
+   "w": 94.328125,
+   "h": 32,
+   "outline": "none 1px rgb(16, 16, 16)",
+   "shadow": "none"
+  },
+  {
+   "on": "BUTTON",
+   "text": "Resources",
+   "x": 159.328125,
+   "y": 16,
+   "w": 104.28125,
+   "h": 32,
+   "outline": "none 1px rgb(16, 16, 16)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Enterprise",
+   "x": 263.609375,
+   "y": 16,
+   "w": 89.09375,
+   "h": 32,
+   "outline": "none 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Pricing",
+   "x": 352.703125,
+   "y": 16,
+   "w": 68.421875,
+   "h": 32,
+   "outline": "none 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Get a Demo",
+   "x": 992.3125,
+   "y": 16,
+   "w": 100.59375,
+   "h": 32,
+   "outline": "none 1px rgb(16, 16, 16)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+  },
+  {
+   "on": "A",
+   "text": "Log In",
+   "x": 1104.90625,
+   "y": 16,
+   "w": 63.9375,
+   "h": 32,
+   "outline": "none 1px rgb(16, 16, 16)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+  },
+  {
+   "on": "A",
+   "text": "Sign Up",
+   "x": 1180.84375,
+   "y": 16,
+   "w": 75.15625,
+   "h": 32,
+   "outline": "none 1px rgb(16, 16, 16)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+  },
+  {
+   "on": "A",
+   "text": "Read the report",
+   "x": 710.359375,
+   "y": 80,
+   "w": 145.21875,
+   "h": 32,
+   "outline": "none 1px rgb(16, 16, 16)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+  },
+  {
+   "on": "A",
+   "text": "Deploy now",
+   "x": 24,
+   "y": 462,
+   "w": 123.734375,
+   "h": 40,
+   "outline": "none 1px rgb(16, 16, 16)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+  },
+  {
+   "on": "A",
+   "text": "Talk to sales",
+   "x": 159.734375,
+   "y": 462,
+   "w": 130.015625,
+   "h": 40,
+   "outline": "none 1px rgb(16, 16, 16)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+  },
+  {
+   "on": "A",
+   "text": "Backend\nQueue\nDaemon\n\nBackends\n\nRun Pyth",
+   "x": 25,
+   "y": 3538.984375,
+   "w": 605,
+   "h": 580,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "@data-agent How did revenue\ntrend last q",
+   "x": 650,
+   "y": 3538.984375,
+   "w": 605,
+   "h": 280,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Sandbox\n\nThe safest way to run code you ",
+   "x": 650,
+   "y": 3838.984375,
+   "w": 605,
+   "h": 280,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Deploy now",
+   "x": 441.21875,
+   "y": 4491.984375,
+   "w": 123.734375,
+   "h": 40,
+   "outline": "none 1px rgb(16, 16, 16)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+  },
+  {
+   "on": "BUTTON",
+   "text": "Onboard your agent\nPaste to your agent",
+   "x": 576.953125,
+   "y": 4491.984375,
+   "w": 261.828125,
+   "h": 40,
+   "outline": "none 1px rgb(16, 16, 16)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+  },
+  {
+   "on": "A",
+   "text": "AI SDK",
+   "x": 22,
+   "y": 4893.984375,
+   "w": 50.484375,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "AI Gateway",
+   "x": 22,
+   "y": 4921.984375,
+   "w": 78.625,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Sandbox",
+   "x": 22,
+   "y": 4949.984375,
+   "w": 60.484375,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Workflows",
+   "x": 22,
+   "y": 4977.984375,
+   "w": 71.828125,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Connect",
+   "x": 22,
+   "y": 5005.984375,
+   "w": 57.859375,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Passport",
+   "x": 22,
+   "y": 5033.984375,
+   "w": 60.875,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "eve\nNew",
+   "x": 22,
+   "y": 5061.984375,
+   "w": 72.359375,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Build and deploy",
+   "x": 231.328125,
+   "y": 4893.984375,
+   "w": 110.421875,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Vercel CI\nNew",
+   "x": 231.328125,
+   "y": 4921.984375,
+   "w": 107.28125,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Fluid Compute",
+   "x": 231.328125,
+   "y": 4949.984375,
+   "w": 97.109375,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Content Delivery",
+   "x": 231.328125,
+   "y": 4977.984375,
+   "w": 110.65625,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Vercel Blob",
+   "x": 231.328125,
+   "y": 5005.984375,
+   "w": 77.015625,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Global Config",
+   "x": 231.328125,
+   "y": 5033.984375,
+   "w": 90.375,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Observability",
+   "x": 231.328125,
+   "y": 5061.984375,
+   "w": 88.140625,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Platform Security",
+   "x": 440.65625,
+   "y": 4893.984375,
+   "w": 115.21875,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "WAF",
+   "x": 440.65625,
+   "y": 4921.984375,
+   "w": 33.078125,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Bot Management",
+   "x": 440.65625,
+   "y": 4949.984375,
+   "w": 114.28125,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "BotID",
+   "x": 440.65625,
+   "y": 4977.984375,
+   "w": 39.578125,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Vercel Drop",
+   "x": 649.984375,
+   "y": 4893.984375,
+   "w": 78.453125,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Vercel Agent",
+   "x": 649.984375,
+   "y": 4921.984375,
+   "w": 85.828125,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Vercel Plugin",
+   "x": 649.984375,
+   "y": 4949.984375,
+   "w": 88.125,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Agent Skills",
+   "x": 649.984375,
+   "y": 4977.984375,
+   "w": 80.0625,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Domains",
+   "x": 649.984375,
+   "y": 5005.984375,
+   "w": 60.28125,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "v0",
+   "x": 649.984375,
+   "y": 5033.984375,
+   "w": 20.8125,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "eve\nNew",
+   "x": 859.328125,
+   "y": 4893.984375,
+   "w": 72.359375,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Next.js",
+   "x": 859.328125,
+   "y": 4921.984375,
+   "w": 48.4375,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Nuxt",
+   "x": 859.328125,
+   "y": 4949.984375,
+   "w": 34.90625,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "SvelteKit",
+   "x": 859.328125,
+   "y": 4977.984375,
+   "w": 61,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Nitro",
+   "x": 859.328125,
+   "y": 5005.984375,
+   "w": 35.3125,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Turborepo",
+   "x": 859.328125,
+   "y": 5033.984375,
+   "w": 68.4375,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Tanstack Start",
+   "x": 859.328125,
+   "y": 5061.984375,
+   "w": 97.203125,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "FastAPI",
+   "x": 859.328125,
+   "y": 5089.984375,
+   "w": 53.78125,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "All frameworks",
+   "x": 859.328125,
+   "y": 5117.984375,
+   "w": 99.75,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Vercel SDK",
+   "x": 1068.65625,
+   "y": 4893.984375,
+   "w": 75.4375,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Workflow SDK",
+   "x": 1068.65625,
+   "y": 4921.984375,
+   "w": 96.078125,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Flags SDK",
+   "x": 1068.65625,
+   "y": 4949.984375,
+   "w": 69.96875,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Chat SDK",
+   "x": 1068.65625,
+   "y": 4977.984375,
+   "w": 65.53125,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Queues SDK",
+   "x": 1068.65625,
+   "y": 5005.984375,
+   "w": 83.96875,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Streamdown",
+   "x": 1068.65625,
+   "y": 5033.984375,
+   "w": 85.734375,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "AI Apps",
+   "x": 22,
+   "y": 5213.984375,
+   "w": 55.5625,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Web Apps",
+   "x": 22,
+   "y": 5241.984375,
+   "w": 68.953125,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Marketing Sites",
+   "x": 22,
+   "y": 5269.984375,
+   "w": 104.46875,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Platforms",
+   "x": 22,
+   "y": 5297.984375,
+   "w": 65.796875,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Commerce",
+   "x": 22,
+   "y": 5325.984375,
+   "w": 73.546875,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Platform Engineers",
+   "x": 22,
+   "y": 5353.984375,
+   "w": 125.625,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Design Engineers",
+   "x": 22,
+   "y": 5381.984375,
+   "w": 115.4375,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Docs",
+   "x": 231.328125,
+   "y": 5213.984375,
+   "w": 36.578125,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Blog",
+   "x": 231.328125,
+   "y": 5241.984375,
+   "w": 33.234375,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Changelog",
+   "x": 231.328125,
+   "y": 5269.984375,
+   "w": 73.3125,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Knowledge Base",
+   "x": 231.328125,
+   "y": 5297.984375,
+   "w": 110.765625,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Academy",
+   "x": 231.328125,
+   "y": 5325.984375,
+   "w": 63.65625,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Articles",
+   "x": 231.328125,
+   "y": 5353.984375,
+   "w": 52.453125,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Community",
+   "x": 231.328125,
+   "y": 5381.984375,
+   "w": 77.5,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Is Agentic",
+   "x": 231.328125,
+   "y": 5409.984375,
+   "w": 67.171875,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Customers",
+   "x": 440.65625,
+   "y": 5213.984375,
+   "w": 73.46875,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Marketplace",
+   "x": 440.65625,
+   "y": 5241.984375,
+   "w": 84.234375,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Templates",
+   "x": 440.65625,
+   "y": 5269.984375,
+   "w": 69.59375,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Partner Finder",
+   "x": 440.65625,
+   "y": 5297.984375,
+   "w": 95.765625,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Vercel + AWS",
+   "x": 440.65625,
+   "y": 5325.984375,
+   "w": 88.71875,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "About",
+   "x": 649.984375,
+   "y": 5213.984375,
+   "w": 42.296875,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Careers",
+   "x": 649.984375,
+   "y": 5241.984375,
+   "w": 53.65625,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Press",
+   "x": 649.984375,
+   "y": 5269.984375,
+   "w": 39.84375,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Events",
+   "x": 649.984375,
+   "y": 5297.984375,
+   "w": 47.140625,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Startups",
+   "x": 649.984375,
+   "y": 5325.984375,
+   "w": 59.171875,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Shipped on Vercel",
+   "x": 649.984375,
+   "y": 5353.984375,
+   "w": 120.390625,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Open Source Program",
+   "x": 649.984375,
+   "y": 5381.984375,
+   "w": 145.171875,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Enterprise",
+   "x": 649.984375,
+   "y": 5409.984375,
+   "w": 69.09375,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Pricing",
+   "x": 649.984375,
+   "y": 5437.984375,
+   "w": 48.421875,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Help",
+   "x": 649.984375,
+   "y": 5465.984375,
+   "w": 33.640625,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Privacy Policy",
+   "x": 859.328125,
+   "y": 5213.984375,
+   "w": 92.640625,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Terms of Service",
+   "x": 859.328125,
+   "y": 5241.984375,
+   "w": 110.421875,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Cookie Policy",
+   "x": 859.328125,
+   "y": 5269.984375,
+   "w": 90.0625,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "DPA",
+   "x": 859.328125,
+   "y": 5297.984375,
+   "w": 31.359375,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Acceptable Use Policy",
+   "x": 859.328125,
+   "y": 5325.984375,
+   "w": 146.390625,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Legal (all documents)",
+   "x": 859.328125,
+   "y": 5353.984375,
+   "w": 140.078125,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Trust Center",
+   "x": 859.328125,
+   "y": 5381.984375,
+   "w": 83.125,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Status",
+   "x": 859.328125,
+   "y": 5409.984375,
+   "w": 45.59375,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "BUTTON",
+   "text": "Cookie Preferences",
+   "x": 859.328125,
+   "y": 5437.984375,
+   "w": 128.390625,
+   "h": 24,
+   "outline": "none 1px rgb(16, 16, 16)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+  },
+  {
+   "on": "A",
+   "text": "GitHub",
+   "x": 1068.65625,
+   "y": 5213.984375,
+   "w": 47.796875,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "X",
+   "x": 1068.65625,
+   "y": 5241.984375,
+   "w": 12.484375,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "LinkedIn",
+   "x": 1068.65625,
+   "y": 5269.984375,
+   "w": 58.296875,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "YouTube",
+   "x": 1068.65625,
+   "y": 5297.984375,
+   "w": 56.8125,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "Instagram",
+   "x": 1068.65625,
+   "y": 5325.984375,
+   "w": 68.671875,
+   "h": 24,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "",
+   "x": 24,
+   "y": 5515.984375,
+   "w": 185.328125,
+   "h": 32,
+   "outline": "solid 2px rgb(0, 114, 245)",
+   "shadow": "none"
+  },
+  {
+   "on": "A",
+   "text": "ALL SYSTEMS NORMAL.",
+   "x": 4,
+   "y": 5579.984375,
+   "w": 184.8125,
+   "h": 34,
+   "outline": "none 2px rgb(0, 114, 245)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+  },
+  {
+   "on": "INPUT",
+   "text": "system",
+   "x": 1152,
+   "y": 5584.984375,
+   "w": 0,
+   "h": 0,
+   "outline": "none 1px rgb(16, 16, 16)",
+   "shadow": "none"
+  },
+  {
+   "on": "INPUT",
+   "text": "light",
+   "x": 1176,
+   "y": 5584.984375,
+   "w": 0,
+   "h": 0,
+   "outline": "none 1px rgb(16, 16, 16)",
+   "shadow": "none"
+  },
+  {
+   "on": "INPUT",
+   "text": "dark",
+   "x": 1200,
+   "y": 5584.984375,
+   "w": 0,
+   "h": 0,
+   "outline": "none 1px rgb(16, 16, 16)",
+   "shadow": "none"
+  },
+  {
+   "on": "BUTTON",
+   "text": "View as AI agent",
+   "x": 1232,
+   "y": 5584.984375,
+   "w": 24,
+   "h": 24,
+   "outline": "none 1px rgb(16, 16, 16)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+  }
+ ],
+ "before": {
+  "x": 650,
+  "y": 3538.984375,
+  "w": 605,
+  "h": 280,
+  "inside": 280,
+  "seen": 280
+ },
+ "after": {
+  "x": 650,
+  "y": 3919.984375,
+  "w": 605,
+  "h": 280,
+  "inside": 317,
+  "seen": 280
+ }
+}

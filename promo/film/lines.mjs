@@ -1,32 +1,26 @@
-// What is said, and how long each scene takes. With a recorded voice, `cut` says where in the file a line is
-// and `seconds` follows from it. Nothing else has to change: every scene keeps its own time.
-export const FPS = 30;
+// What is said, and how long each scene takes. The music has 96 beats a minute, so four beats are 2.5 seconds, and every scene is a number of those.
+// With a recorded voice, `cut` says where in the file a line is. Every scene keeps its own time.
+export const FPS = 30, BAR = 2.5;
 export const SCENES = [
-  { id: 'dusk', seconds: 9, says: 'A website is a house. And you always come in the same way. Front door. Mouse in hand.' },
-  { id: 'four', seconds: 12, says: 'Critwall sends in four strangers. One measures. One finds the way. One listens. And one is a different visitor every time.' },
-  { id: 'hall', gag: 7.9, page: 10, says: 'The front page. Five projects, five doors, and not one handle. A mouse gets in. A keyboard gets a wall.' },
-  { id: 'home', gag: 5.7, page: 7.2, says: 'Home. Somebody wants to look closer. The magnifying glass is under lock and key.' },
-  { id: 'about', gag: 7.4, page: 9.2, says: 'About. The sign says: cd about. So you say: cd about. Nothing. It only answers to: About page.' },
-  { id: 'projects', gag: 6.3, page: 10, says: 'Projects. Make the words four times bigger, and the cards stay the size they were. Guess who loses.' },
-  { id: 'feats', gag: 7.2, page: 10, says: 'Accomplishments. Eleven links to ten places, and every one says: view details. Of what? Good question.' },
-  { id: 'resume', gag: 6.0, page: 8, says: 'Résumé. Something moves. It has never stopped. You can ask it to. It will not.' },
-  { id: 'terminal', gag: 10.8, page: 9, says: 'And the terminal. You can Tab your way in. You cannot Tab your way out. Twelve tries. Same room.' },
-  { id: 'notes', seconds: 11, says: 'Seven pages, seven rooms. And no opinions. Every note says what was measured, where the limit is, and what to change.' },
-  { id: 'limit', seconds: 8, says: 'Is it beautiful? It has no idea. It did check the armchair. The armchair is level.' },
-  { id: 'end', seconds: 9, says: 'Critwall. Send in the strangers, before they come on their own.' },
+  { id: 'page', bars: 5, says: 'This is a very good website. Look at it as long as you like. You will not find much.' },
+  { id: 'layers', bars: 5, says: 'But you only see the front of it. Behind that are the words. Where things lead. What things are called. And who can use them.' },
+  { id: 'aesthetic', bars: 7, says: 'So critwall sends four reviewers, and each one gets a different light. Aesthetic looks at what you see. It does not ask if it is pretty. It asks if the page keeps its own rules. Two whites, one step apart. Your eye would need two.' },
+  { id: 'flow', bars: 7, says: 'Flow wants to get somewhere. It pulls on every link and looks where the thread ends. Deploy now goes to sign up. Further down, deploy now goes somewhere else. Same words. Different door.' },
+  { id: 'access', bars: 9, says: 'Accessibility switches the picture off. What is left is what a screen reader gets. Three cards. This one says: Agents. This one says: Sandbox. And this one is a link without a name. It has words. You can see them. They are switched off for everyone who can’t.' },
+  { id: 'persona', bars: 12, says: 'Persona is somebody else every time. Somebody without a mouse: a hundred and six stops, and no dead end. Somebody who needs wider letters: and the last line is gone. Somebody in bright sunlight, and a small blue word that misses the limit by four hundredths.' },
+  { id: 'compare', bars: 8, says: 'Then they compare notes. Accessibility says: in eight places, nobody can see where the keyboard is. Persona says: I was just there. Look. There is a ring around every one. So eight remarks come off the list.' },
+  { id: 'pages', bars: 5, says: 'We went on to eight more pages. Seventy three times, one reviewer talked another one out of it.' },
+  { id: 'list', bars: 6, says: 'What is left is nine notes. One stops somebody. Three slow somebody down. Five are worth a look. On a page like this, nine is a compliment.' },
+  { id: 'end', bars: 5, says: 'Is it beautiful? You can see that for yourself. Critwall looks at the rest.' },
 ];
-/** The note left on each page: what it is called, what was measured, the limit, the fix. All of it from research/ and pages/real/. */
+/** Measured, limit and fix, as critwall gave them for vercel.com on 29 December 2026. See research/front.json. */
 export const NOTES = {
-  hall: ['Works by mouse only', '5 cards nobody can Tab to', 'Tab and Enter, like a mouse', 'make each one a <button>'],
-  home: ['No zooming allowed', 'user-scalable=no', 'zoom to 200% at least', 'delete it from the viewport'],
-  about: ['You call it, it stays shut', '“cd about” is “About page”', 'the name has those words', 'put “cd about” in the name'],
-  projects: ['Cut off at 400% zoom', '44 places, up to 45 px gone', 'all of the text in view', 'let the card grow'],
-  feats: ['Same words, ten places', '11 links, all “View Details”', 'one name for one place', 'say which details'],
-  resume: ['Movement without end', 'runs for ever, asked to or not', '5 seconds, or a way to stop it', 'ask prefers-reduced-motion'],
-  terminal: ['Tab cannot get out', '12 presses of Tab, still here', 'Tab leaves, or you’re told how', 'let Tab through'],
+  aesthetic: ['Two whites', '#fafafa and #ffffff, 1 apart', 'the eye needs 2', 'use one of them'],
+  flow: ['One name, two places', '2 links read “Deploy now”', 'one name for one place', 'say what each one starts'],
+  access: ['A link with no name', 'no name, only a description', 'a name', 'add an aria-label'],
+  spaced: ['Cut off with wider letters', '37 px below the edge', 'all of it in view', 'min-height, not height'],
+  badge: ['A little too pale', '4.46 : 1', '4.5 : 1', '#0066d2 gives 4.6 : 1'],
 };
-/** Pages with something to read get more time to scroll, in seconds. Everything after the scrolling moves by as much. */
-export const LATE = { hall: 2.1, about: 1.8, projects: 0.9 };
 let at = 0;
-for (const s of SCENES) { s.page += LATE[s.id] ?? 0; s.seconds ??= s.gag + s.page; s.start = at; at += s.seconds; }
-export const LENGTH = at;
+for (const s of SCENES) { s.start = at; s.seconds = s.bars * BAR; at += s.seconds; }
+export const LENGTH = at, S = Object.fromEntries(SCENES.map((s) => [s.id, s.start]));

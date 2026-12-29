@@ -1,0 +1,769 @@
+{
+  "tool": "critwall",
+  "version": "1.0.0",
+  "page": "https://vercel.com/blog",
+  "title": "Blog - Vercel",
+  "when": "2026-12-29T14:20:09.752Z",
+  "how": "browser",
+  "took": 8182,
+  "findings": [
+    {
+      "id": "contrast-1es0z",
+      "rule": "contrast",
+      "title": "Text too close in colour to what is behind it",
+      "weight": "slows",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "accessibility",
+        "persona"
+      ],
+      "measured": "3.09:1, #8f8f8f on #fafafa, 14 px",
+      "limit": "4.5:1",
+      "source": "WCAG 2.2, 1.4.3 https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
+      "fix": "#727272 on the same background gives 4.6:1.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "#input-_R_6f6bt5ubsl5tr9abqpfivb_",
+          "html": "<input aria-autocomplete=\"list\" aria-controls=\"index-blog-output\" aria-label=\"Search…\" placeholder=\"Search…\" aria-invalid=\"false\" autocapitalize=\"none\" autocomplete=\"off\" autocorrect=\"off\" class=\"inline-flex webkit-sear…",
+          "text": "Search…",
+          "rect": {
+            "x": 1050,
+            "y": 200,
+            "w": 138,
+            "h": 32
+          }
+        }
+      ],
+      "opinions": [
+        {
+          "by": "persona",
+          "verdict": "confirms",
+          "how": "read the pixels behind the words",
+          "measured": "3.09:1"
+        }
+      ]
+    },
+    {
+      "id": "lang-part-10i7y",
+      "rule": "lang-part",
+      "title": "A passage in another language is not marked",
+      "weight": "slows",
+      "who": "people who listen to the page",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "marked “en”, and 21 of 27 letters are Han or Kana",
+      "limit": "its own lang",
+      "source": "WCAG 2.2, 3.1.2 https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts",
+      "fix": "Add lang=\"zh\" to this <h3>.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "li:nth-of-type(11) > article > a > h3",
+          "html": "<h3 class=\"text-balance text-gray-1000 text-heading-24 [--font-weight-semibold:450] min-h-[96px] line-clamp-3 @lg:@max-xl:pr-6 @max-lg:text-pretty\"></h3>",
+          "text": "Vercel日本法人の代表に花尾和成が就任いたしました",
+          "rect": {
+            "x": 466.65625,
+            "y": 1592,
+            "w": 346.671875,
+            "h": 96
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "zoom-blocked-0oefj",
+      "rule": "zoom-blocked",
+      "title": "The page does not let you zoom",
+      "weight": "slows",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "width=device-width, initial-scale=1, maximum-scale=1, interactive-widget=resize…",
+      "limit": "zoom to 200% at the least",
+      "source": "WCAG 2.2, 1.4.4 https://www.w3.org/WAI/WCAG22/Understanding/resize-text",
+      "fix": "Remove user-scalable and maximum-scale.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "head > meta:nth-of-type(2)",
+          "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, interactive-widget=resizes-content\">",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-0dpm0",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "19 px of the text is below the bottom edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Use min-height in place of height, so the box can grow.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "li:nth-of-type(1) > article > a > div:nth-of-type(2) > p",
+          "html": "<p class=\"max-h-[60px] text-wrap line-clamp-3 text-copy-14 leading-[20px] text-gray-900\"></p>",
+          "text": "How we built Vercel Racing Club, a game where models train drivers and race against each …",
+          "rect": {
+            "x": 48,
+            "y": 592,
+            "w": 346.65625,
+            "h": 60
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-17tp5",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "39 px of the text is below the bottom edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Use min-height in place of height, so the box can grow.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "li:nth-of-type(2) > article > a > div:nth-of-type(2) > p",
+          "html": "<p class=\"max-h-[60px] text-wrap line-clamp-3 text-copy-14 leading-[20px] text-gray-900\"></p>",
+          "text": "How we traced slow build cache mounts to a Linux kernel regression and patched it, making…",
+          "rect": {
+            "x": 466.65625,
+            "y": 592,
+            "w": 346.671875,
+            "h": 60
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-1tzxk",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "19 px of the text is below the bottom edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Use min-height in place of height, so the box can grow.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "li:nth-of-type(3) > article > a > div:nth-of-type(2) > p",
+          "html": "<p class=\"max-h-[60px] text-wrap line-clamp-3 text-copy-14 leading-[20px] text-gray-900\"></p>",
+          "text": "In 2026, the token economy split into two primary races: one for the most capable model, …",
+          "rect": {
+            "x": 885.328125,
+            "y": 592,
+            "w": 346.65625,
+            "h": 60
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-when-spaced-0e565",
+      "rule": "cut-when-spaced",
+      "title": "Text is cut off with wider letter and line spacing",
+      "weight": "slows",
+      "who": "people with dyslexia",
+      "by": [
+        "persona"
+      ],
+      "measured": "22 px of the text is below the bottom edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.12 https://www.w3.org/WAI/WCAG22/Understanding/text-spacing",
+      "fix": "Use min-height in place of height, so the box can grow.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "li:nth-of-type(3) > article > a > div:nth-of-type(2) > p",
+          "html": "<p class=\"max-h-[60px] text-wrap line-clamp-3 text-copy-14 leading-[20px] text-gray-900\"></p>",
+          "text": "In 2026, the token economy split into two primary races: one for the most capable model, …",
+          "rect": {
+            "x": 885.328125,
+            "y": 592,
+            "w": 346.65625,
+            "h": 60
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-when-spaced-1913d",
+      "rule": "cut-when-spaced",
+      "title": "Text is cut off with wider letter and line spacing",
+      "weight": "slows",
+      "who": "people with dyslexia",
+      "by": [
+        "persona"
+      ],
+      "measured": "22 px of the text is below the bottom edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.12 https://www.w3.org/WAI/WCAG22/Understanding/text-spacing",
+      "fix": "Use min-height in place of height, so the box can grow.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "li:nth-of-type(2) > article > a > div:nth-of-type(2) > p",
+          "html": "<p class=\"max-h-[60px] text-wrap line-clamp-3 text-copy-14 leading-[20px] text-gray-900\"></p>",
+          "text": "How we traced slow build cache mounts to a Linux kernel regression and patched it, making…",
+          "rect": {
+            "x": 466.65625,
+            "y": 592,
+            "w": 346.671875,
+            "h": 60
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-when-spaced-1lwuo",
+      "rule": "cut-when-spaced",
+      "title": "Text is cut off with wider letter and line spacing",
+      "weight": "slows",
+      "who": "people with dyslexia",
+      "by": [
+        "persona"
+      ],
+      "measured": "33 px of the text is below the bottom edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.12 https://www.w3.org/WAI/WCAG22/Understanding/text-spacing",
+      "fix": "Use min-height in place of height, so the box can grow.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "li:nth-of-type(2) > article > a > h3",
+          "html": "<h3 class=\"text-balance text-gray-1000 text-heading-24 [--font-weight-semibold:450] min-h-[96px] line-clamp-3 @lg:@max-xl:pr-6 @max-lg:text-pretty\"></h3>",
+          "text": "Building vgpu, a WebGPU library designed by and for agents",
+          "rect": {
+            "x": 466.65625,
+            "y": 872,
+            "w": 346.671875,
+            "h": 96
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-when-spaced-1t3rl",
+      "rule": "cut-when-spaced",
+      "title": "Text is cut off with wider letter and line spacing",
+      "weight": "slows",
+      "who": "people with dyslexia",
+      "by": [
+        "persona"
+      ],
+      "measured": "33 px of the text is below the bottom edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.12 https://www.w3.org/WAI/WCAG22/Understanding/text-spacing",
+      "fix": "Use min-height in place of height, so the box can grow.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "li:nth-of-type(7) > article > a > h3",
+          "html": "<h3 class=\"text-balance text-gray-1000 text-heading-24 [--font-weight-semibold:450] min-h-[96px] line-clamp-3 @lg:@max-xl:pr-6 @max-lg:text-pretty\"></h3>",
+          "text": "Vercel’s response to the NSA guidance on post-quantum cryptography",
+          "rect": {
+            "x": 48,
+            "y": 1352,
+            "w": 346.65625,
+            "h": 96
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "new-window-1j5eu",
+      "rule": "new-window",
+      "title": "A link opens a new window without saying so",
+      "weight": "look",
+      "who": "people who listen to the page, anyone who uses Back",
+      "by": [
+        "flow"
+      ],
+      "measured": "target=\"_blank\", and the words do not say so",
+      "limit": "said before it happens",
+      "source": "WCAG 2.2, 3.2.5 (AAA) https://www.w3.org/WAI/WCAG22/Understanding/change-on-request",
+      "fix": "Add “(opens in a new tab)” to the link, or drop target=\"_blank\".",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div:nth-of-type(4) > ul > li:nth-of-type(4) > a",
+          "html": "<a href=\"https://skills.sh\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-colo…",
+          "text": "Agent Skills",
+          "rect": {
+            "x": 649.984375,
+            "y": 2146,
+            "w": 80.0625,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(4) > ul > li:nth-of-type(6) > a",
+          "html": "<a href=\"https://v0.app\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" style=\"font-family:var(--font-mono);font-feature-settings:tnum\" data-zone=\"null\" class=\"cursor…",
+          "text": "v0",
+          "rect": {
+            "x": 649.984375,
+            "y": 2202,
+            "w": 20.8125,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(5) > ul > li:nth-of-type(1) > a",
+          "html": "<a href=\"https://eve.dev/\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-color…",
+          "text": "eve New",
+          "rect": {
+            "x": 859.328125,
+            "y": 2062,
+            "w": 72.359375,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(6) > ul > li:nth-of-type(6) > a",
+          "html": "<a href=\"https://streamdown.ai\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-…",
+          "text": "Streamdown",
+          "rect": {
+            "x": 1068.65625,
+            "y": 2202,
+            "w": 85.734375,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(8) > ul > li:nth-of-type(7) > a",
+          "html": "<a href=\"https://community.vercel.com\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds…",
+          "text": "Community",
+          "rect": {
+            "x": 231.328125,
+            "y": 2550,
+            "w": 77.5,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(8) > ul > li:nth-of-type(8) > a",
+          "html": "<a href=\"https://is-agentic.com\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus…",
+          "text": "Is Agentic",
+          "rect": {
+            "x": 231.328125,
+            "y": 2578,
+            "w": 67.171875,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(11) > ul > li:nth-of-type(7) > a",
+          "html": "<a href=\"https://security.vercel.com\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-…",
+          "text": "Trust Center",
+          "rect": {
+            "x": 859.328125,
+            "y": 2550,
+            "w": 83.125,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(11) > ul > li:nth-of-type(8) > a",
+          "html": "<a href=\"https://www.vercel-status.com\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--d…",
+          "text": "Status",
+          "rect": {
+            "x": 859.328125,
+            "y": 2578,
+            "w": 45.59375,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(1) > a",
+          "html": "<a href=\"https://github.com/vercel\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-fo…",
+          "text": "GitHub",
+          "rect": {
+            "x": 1068.65625,
+            "y": 2382,
+            "w": 47.796875,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(2) > a",
+          "html": "<a href=\"https://x.com/vercel\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-c…",
+          "text": "X",
+          "rect": {
+            "x": 1068.65625,
+            "y": 2410,
+            "w": 12.484375,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(3) > a",
+          "html": "<a href=\"https://linkedin.com/company/vercel\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[v…",
+          "text": "LinkedIn",
+          "rect": {
+            "x": 1068.65625,
+            "y": 2438,
+            "w": 58.296875,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(4) > a",
+          "html": "<a href=\"https://youtube.com/@VercelHQ\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--d…",
+          "text": "YouTube",
+          "rect": {
+            "x": 1068.65625,
+            "y": 2466,
+            "w": 56.8125,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(5) > a",
+          "html": "<a href=\"https://www.instagram.com/vercel/\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var…",
+          "text": "Instagram",
+          "rect": {
+            "x": 1068.65625,
+            "y": 2494,
+            "w": 68.671875,
+            "h": 24
+          }
+        },
+        {
+          "selector": "footer > div > a",
+          "html": "<a href=\"https://www.vercel-status.com\" rel=\"noopener\" target=\"_blank\" data-no-border=\"false\" data-terminal-core=\"true\" data-testid=\"footer/status\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-…",
+          "text": "ALL SYSTEMS NORMAL.",
+          "rect": {
+            "x": 4,
+            "y": 2748,
+            "w": 184.8125,
+            "h": 34
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "same-words-1qpgx",
+      "rule": "same-words",
+      "title": "The same words lead to different places",
+      "weight": "look",
+      "who": "people who listen to the page, anyone scanning",
+      "by": [
+        "flow"
+      ],
+      "measured": "2 links read “community” and go to 2 addresses",
+      "limit": "one name for one place",
+      "source": "WCAG 2.2, 2.4.4 https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
+      "fix": "Add what each one is about to its words.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "nav > div:nth-of-type(1) > ul > li:nth-of-type(3) > a",
+          "html": "<a tabindex=\"0\" data-zone=\"same\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-color)] outline-offset-4\" href=\"/blog/category/community\"></a>",
+          "text": "Community",
+          "rect": {
+            "x": 184.5,
+            "y": 198,
+            "w": 99.5,
+            "h": 36
+          }
+        },
+        {
+          "selector": "nav > div:nth-of-type(1) > ul > li:nth-of-type(5) > a",
+          "html": "<a tabindex=\"0\" data-zone=\"same\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-color)] outline-offset-4\" href=\"/blog/category/customers\"></a>",
+          "text": "Customers",
+          "rect": {
+            "x": 426.484375,
+            "y": 198,
+            "w": 95.46875,
+            "h": 36
+          },
+          "value": "2 links read “customers” and go to 2 addresses"
+        },
+        {
+          "selector": "nav > div:nth-of-type(1) > ul > li:nth-of-type(6) > a",
+          "html": "<a tabindex=\"0\" data-zone=\"same\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-color)] outline-offset-4\" href=\"/blog/category/v0\"></a>",
+          "text": "v0",
+          "rect": {
+            "x": 529.953125,
+            "y": 198,
+            "w": 42.796875,
+            "h": 36
+          },
+          "value": "2 links read “v0” and go to 2 addresses"
+        },
+        {
+          "selector": "div > div:nth-of-type(1) > ul > li:nth-of-type(7) > a",
+          "html": "<a data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"same\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-color)] outline-offset-4 text-gray-900 transition-colors dur…",
+          "text": "eve New",
+          "rect": {
+            "x": 22,
+            "y": 2230,
+            "w": 72.359375,
+            "h": 24
+          },
+          "value": "2 links read “eve new” and go to 2 addresses"
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "text-tiny-1iuks",
+      "rule": "text-tiny",
+      "title": "Very small text",
+      "weight": "look",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "11 px",
+      "limit": "12 px",
+      "source": "Our own limit, not a standard: 12 px",
+      "fix": "Set this text to 12 px or more.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div:nth-of-type(1) > ul > li:nth-of-type(7) > a > span",
+          "html": "<span class=\"inline-flex shrink-0 items-center justify-center rounded-full whitespace-nowrap py-0.5 font-medium capitalize tabular-nums forced-colors:geist-contrast-edge forced-colors:focus-visible:geist-contrast-focus …",
+          "text": "New",
+          "rect": {
+            "x": 52.5,
+            "y": 2232,
+            "w": 39.859375,
+            "h": 20
+          }
+        },
+        {
+          "selector": "nav > div > div:nth-of-type(2) > ul > li:nth-of-type(2) > a > span",
+          "html": "<span class=\"inline-flex shrink-0 items-center justify-center rounded-full whitespace-nowrap py-0.5 font-medium capitalize tabular-nums forced-colors:geist-contrast-edge forced-colors:focus-visible:geist-contrast-focus …",
+          "text": "New",
+          "rect": {
+            "x": 296.75,
+            "y": 2092,
+            "w": 39.859375,
+            "h": 20
+          }
+        },
+        {
+          "selector": "div:nth-of-type(5) > ul > li:nth-of-type(1) > a > span",
+          "html": "<span class=\"inline-flex shrink-0 items-center justify-center rounded-full whitespace-nowrap py-0.5 font-medium capitalize tabular-nums forced-colors:geist-contrast-edge forced-colors:focus-visible:geist-contrast-focus …",
+          "text": "New",
+          "rect": {
+            "x": 889.828125,
+            "y": 2064,
+            "w": 39.859375,
+            "h": 20
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "colour-near-0qmmr",
+      "rule": "colour-near",
+      "title": "Two colours nobody can tell apart",
+      "weight": "look",
+      "who": "everyone",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "background #ffffff (6×) and #fafafa (7×), difference 1",
+      "limit": "a difference of 2 or more",
+      "source": "Our own limit, not a standard: CIEDE2000 below 2",
+      "fix": "Use #fafafa in both places.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+          "html": "<a role=\"link\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-cdp-track=\"{&quot;event&quot;:&quot;header_get_a_demo_clicked&quot;}\" data-zone=\"same\" class=\"outline-none m-0 p-0 border-0 align-baseline …",
+          "text": "Get a Demo",
+          "rect": {
+            "x": 992.3125,
+            "y": 16,
+            "w": 100.59375,
+            "h": 32
+          }
+        },
+        {
+          "selector": "nav > div:nth-of-type(1) > ul > li:nth-of-type(1) > a",
+          "html": "<a aria-current=\"page\" tabindex=\"0\" data-zone=\"same\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-color)] outline-offset-4\" href=\"/blog\"></a>",
+          "text": "All",
+          "rect": {
+            "x": 24,
+            "y": 198,
+            "w": 42.421875,
+            "h": 36
+          },
+          "value": "background #f2f2f2 (1×) and #fafafa (7×), difference 1.6"
+        }
+      ],
+      "opinions": []
+    }
+  ],
+  "objected": [
+    {
+      "id": "focus-unseen-0jncy",
+      "rule": "focus-unseen",
+      "title": "Focus that cannot be seen",
+      "weight": "slows",
+      "who": "people who use the keyboard",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "nothing in its style changes when it takes focus",
+      "limit": "a change you can see",
+      "source": "WCAG 2.2, 2.4.7 https://www.w3.org/WAI/WCAG22/Understanding/focus-visible",
+      "fix": "Add :focus-visible { outline: 3px solid; outline-offset: 2px } and do not remove outlines.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+          "html": "<a role=\"link\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-cdp-track=\"{&quot;event&quot;:&quot;header_get_a_demo_clicked&quot;}\" data-zone=\"same\" class=\"outline-none m-0 p-0 border-0 align-baseline …",
+          "text": "Get a Demo",
+          "rect": {
+            "x": 992.3125,
+            "y": 16,
+            "w": 100.59375,
+            "h": 32
+          }
+        },
+        {
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+          "html": "<a role=\"link\" href=\"/login\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-cdp-track=\"{&quot;event&quot;:&quot;header_login_clicked&quot;}\" data-zone=\"2d9dc9\" class=\"outline-none m-0 p-0 border-0 alig…",
+          "text": "Log In",
+          "rect": {
+            "x": 1104.90625,
+            "y": 16,
+            "w": 63.9375,
+            "h": 32
+          }
+        },
+        {
+          "selector": "div:nth-of-type(1) > a:nth-of-type(3)",
+          "html": "<a role=\"link\" href=\"/signup\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-cdp-track=\"{&quot;event&quot;:&quot;header_signup_clicked&quot;}\" data-zone=\"2d9dc9\" class=\"outline-none m-0 p-0 border-0 al…",
+          "text": "Sign Up",
+          "rect": {
+            "x": 1180.84375,
+            "y": 16,
+            "w": 75.15625,
+            "h": 32
+          }
+        },
+        {
+          "selector": "nav > div:nth-of-type(2) > a",
+          "html": "<a role=\"link\" href=\"/atom\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" aria-label=\"RSS feed\" data-zone=\"2d9dc9\" class=\"outline-none m-0 border-0 align-baseline no-underline group/trigger relative cursor…",
+          "text": "RSS feed",
+          "rect": {
+            "x": 1224,
+            "y": 200,
+            "w": 32,
+            "h": 32
+          }
+        },
+        {
+          "selector": "section > div:nth-of-type(2) > a",
+          "html": "<a role=\"link\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-zone=\"same\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/trigger relative cursor-pointer select-none transform tr…",
+          "text": "Show more posts",
+          "rect": {
+            "x": 565.171875,
+            "y": 1844,
+            "w": 149.640625,
+            "h": 36
+          }
+        }
+      ],
+      "opinions": [
+        {
+          "by": "persona",
+          "verdict": "objects",
+          "how": "pressed Tab and compared pictures",
+          "measured": "the picture changes (and 4 more)"
+        }
+      ]
+    }
+  ],
+  "unjudged": [
+    {
+      "by": "aesthetic",
+      "what": "Whether it looks good",
+      "why": "That is taste. This reviewer reports counts and outliers."
+    },
+    {
+      "by": "flow",
+      "what": "What happens after a click",
+      "why": "Nothing was clicked or typed, and no form was sent, because that could change something on the site."
+    },
+    {
+      "by": "flow",
+      "what": "Links to other pages",
+      "why": "They are not opened. Only links inside this page are followed."
+    },
+    {
+      "by": "accessibility",
+      "what": "Whether descriptions and labels are true",
+      "why": "It can tell that alt text exists and is not a file name. To ask whether it fits, run it with --model."
+    },
+    {
+      "by": "persona",
+      "what": "What buttons and menus open: dialogs, mouse menus, messages",
+      "why": "Nothing is pressed unless you ask. Run it with --interact."
+    }
+  ],
+  "looked": {
+    "aesthetic": [
+      "text sizes and families, colours closer than the eye can tell, gaps and edges between neighbours, line length and line height"
+    ],
+    "flow": [
+      "the main action (“Sign Up”), 125 controls, links on this page, form labels and types"
+    ],
+    "accessibility": [
+      "contrast of 187 pieces of text",
+      "names, headings, landmarks, language, tables, lists, and the focus style of 119 controls"
+    ],
+    "persona": [
+      "colour as the only difference, and words that point by colour or place",
+      "400% zoom (320 × 256 px)",
+      "wider letter, word and line spacing",
+      "size and distance of targets on a 375 px phone",
+      "what still moves after asking for less motion",
+      "the pixels behind 187 pieces of text",
+      "125 real presses of Tab, all the way round",
+      "“Sign Up” after 9 presses"
+    ]
+  }
+}

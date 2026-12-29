@@ -1,0 +1,1060 @@
+{
+  "tool": "critwall",
+  "version": "1.0.0",
+  "page": "https://vercel.com/ai",
+  "title": "AI apps and agents - Vercel",
+  "when": "2026-12-29T14:20:32.946Z",
+  "how": "browser",
+  "took": 8303,
+  "findings": [
+    {
+      "id": "contrast-0t8ac",
+      "rule": "contrast",
+      "title": "Text too close in colour to what is behind it",
+      "weight": "stops",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "persona"
+      ],
+      "measured": "1.11:1, #f3f3f3 on #ffffff, 12 px, from pixels",
+      "limit": "4.5:1",
+      "source": "WCAG 2.2, 1.4.3 https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
+      "fix": "#757575 on the same background gives 4.6:1.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div:nth-of-type(5) > div > span:nth-of-type(2)",
+          "html": "<span class=\"min-w-0 truncate\"></span>",
+          "text": "app/globals.css",
+          "rect": {
+            "x": 487.65625,
+            "y": 1126,
+            "w": 108,
+            "h": 16
+          }
+        },
+        {
+          "selector": "div:nth-of-type(6) > div > span:nth-of-type(2)",
+          "html": "<span class=\"min-w-0 truncate\"></span>",
+          "text": "app/page.tsx",
+          "rect": {
+            "x": 487.65625,
+            "y": 1148,
+            "w": 86.40625,
+            "h": 16
+          }
+        },
+        {
+          "selector": "div:nth-of-type(4) > div > div > div > div > div > span:nth-of-type(2)",
+          "html": "<span class=\"min-w-0 truncate\"></span>",
+          "text": "pnpm install",
+          "rect": {
+            "x": 487.65625,
+            "y": 1214,
+            "w": 86.40625,
+            "h": 16
+          }
+        },
+        {
+          "selector": "div:nth-of-type(5) > div > div > div > div > div > span:nth-of-type(2)",
+          "html": "<span class=\"min-w-0 truncate\"></span>",
+          "text": "pnpm run dev",
+          "rect": {
+            "x": 487.65625,
+            "y": 1280,
+            "w": 86.40625,
+            "h": 16
+          }
+        },
+        {
+          "selector": "div:nth-of-type(6) > div > div > div > div > div > span:nth-of-type(2)",
+          "html": "<span class=\"min-w-0 truncate\"></span>",
+          "text": "https://remote-sandbox.vercel.run",
+          "rect": {
+            "x": 487.65625,
+            "y": 1346,
+            "w": 237.609375,
+            "h": 16
+          },
+          "value": "1.1:1, #f0f0f0 on #fcfcfc, 12 px, from pixels"
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "contrast-06or3",
+      "rule": "contrast",
+      "title": "Text too close in colour to what is behind it",
+      "weight": "stops",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "persona"
+      ],
+      "measured": "1:1, #ededed on #ededed, 33.6 px, from pixels",
+      "limit": "3:1 for large text",
+      "source": "WCAG 2.2, 1.4.3 https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
+      "fix": "#858585 on the same background gives 3.15:1.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "h2 > span",
+          "html": "<span class=\"relative -top-1 inline-flex items-center rounded-full border-2 @lg:border-4 border-gray-1000 bg-background-200 px-[0.3em] py-[0.03em] align-middle text-[0.6em] font-semibold [--font-weight-semibold:600] upp…",
+          "text": "SDK",
+          "rect": {
+            "x": 186.984375,
+            "y": 5316.4375,
+            "w": 93.09375,
+            "h": 43.59375
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "contrast-0nqmo",
+      "rule": "contrast",
+      "title": "Text too close in colour to what is behind it",
+      "weight": "stops",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "persona"
+      ],
+      "measured": "1.13:1, #191919 on #0a0a0a, 14 px, from pixels",
+      "limit": "4.5:1",
+      "source": "WCAG 2.2, 1.4.3 https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
+      "fix": "#7a7a7a on the same background gives 4.61:1.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "span:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"block whitespace-nowrap min-w-0 motion-safe:animate-command-fade-in [-ms-overflow-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden overflow-x-hidden py-1\"></span>",
+          "text": "npm i ai",
+          "rect": {
+            "x": 847.203125,
+            "y": 5340.109375,
+            "w": 67.203125,
+            "h": 28
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "focus-unseen-0jncy",
+      "rule": "focus-unseen",
+      "title": "Focus that cannot be seen",
+      "weight": "slows",
+      "who": "people who use the keyboard",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "nothing in its style changes when it takes focus",
+      "limit": "a change you can see",
+      "source": "WCAG 2.2, 2.4.7 https://www.w3.org/WAI/WCAG22/Understanding/focus-visible",
+      "fix": "Add :focus-visible { outline: 3px solid; outline-offset: 2px } and do not remove outlines.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "section:nth-of-type(10) > div > div > a:nth-of-type(1)",
+          "html": "<a role=\"link\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-cdp-track=\"{&quot;event&quot;:&quot;pre_footer_cta_clicked&quot;}\" data-zone=\"same\" class=\"outline-none m-0 p-0 border-0 align-baseline no-…",
+          "text": "Get a demo",
+          "rect": {
+            "x": 935.703125,
+            "y": 6255.4375,
+            "w": 110.984375,
+            "h": 36
+          }
+        },
+        {
+          "selector": "section:nth-of-type(10) > div > div > a:nth-of-type(2)",
+          "html": "<a role=\"link\" href=\"https://v0.app\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-cdp-track=\"{&quot;event&quot;:&quot;pre_footer_cta_clicked&quot;}\" data-zone=\"null\" class=\"outline-none m-0 p-0 borde…",
+          "text": "Generate UI with v0.app",
+          "rect": {
+            "x": 1062.6875,
+            "y": 6255.4375,
+            "w": 193.296875,
+            "h": 36
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "same-words-0pf57",
+      "rule": "same-words",
+      "title": "The same words lead to different places",
+      "weight": "slows",
+      "who": "people who listen to the page, anyone scanning",
+      "by": [
+        "flow"
+      ],
+      "measured": "3 links read “learn more” and go to 3 addresses",
+      "limit": "one name for one place",
+      "source": "WCAG 2.2, 2.4.4 https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
+      "fix": "Add what each one is about to its words.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "li:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(2)",
+          "html": "<a class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-color)] outline-offset-4 group inline-flex items-center text-label-14 font-medium hover:text-gray-900\" href=\"/sandbox\"></a>",
+          "text": "Learn more",
+          "rect": {
+            "x": 566.59375,
+            "y": 1535.109375,
+            "w": 93.640625,
+            "h": 36
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "zoom-blocked-0oefj",
+      "rule": "zoom-blocked",
+      "title": "The page does not let you zoom",
+      "weight": "slows",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "width=device-width, initial-scale=1, maximum-scale=1",
+      "limit": "zoom to 200% at the least",
+      "source": "WCAG 2.2, 1.4.4 https://www.w3.org/WAI/WCAG22/Understanding/resize-text",
+      "fix": "Remove user-scalable and maximum-scale.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "head > meta:nth-of-type(2)",
+          "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1\">",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-0mx9x",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "11 px of the text is below the bottom edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Use min-height in place of height, so the box can grow.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "a:nth-of-type(2) > div:nth-of-type(1) > div",
+          "html": "<div aria-hidden=\"true\" class=\"relative overflow-hidden bg-background-200 size-full\"></div>",
+          "text": "Slack Connected Personal Agent APP 2:13 PM Your GitHub PR is ready. I linked it to the Li…",
+          "rect": {
+            "x": 862.328125,
+            "y": 5664.109375,
+            "w": 392.65625,
+            "h": 196.328125
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-0zkjr",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "11 px of the text is below the bottom edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Use min-height in place of height, so the box can grow.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "a:nth-of-type(1) > div:nth-of-type(1) > div",
+          "html": "<div aria-hidden=\"true\" class=\"relative overflow-hidden bg-background-200 size-full\"></div>",
+          "text": "Summarize the Q3 launch doc Pulled 4 pages from your Notion workspace.",
+          "rect": {
+            "x": 443.65625,
+            "y": 5664.109375,
+            "w": 392.671875,
+            "h": 196.328125
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "new-window-1j5eu",
+      "rule": "new-window",
+      "title": "A link opens a new window without saying so",
+      "weight": "look",
+      "who": "people who listen to the page, anyone who uses Back",
+      "by": [
+        "flow"
+      ],
+      "measured": "target=\"_blank\", and the words do not say so",
+      "limit": "said before it happens",
+      "source": "WCAG 2.2, 3.2.5 (AAA) https://www.w3.org/WAI/WCAG22/Understanding/change-on-request",
+      "fix": "Add “(opens in a new tab)” to the link, or drop target=\"_blank\".",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "li:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(2)",
+          "html": "<a href=\"https://eve.dev/docs/getting-started\" rel=\"noopener\" target=\"_blank\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-color)] outline-offset-4 group inline-flex items-center text-label-14 f…",
+          "text": "Read the docs",
+          "rect": {
+            "x": 985.265625,
+            "y": 1479.09375,
+            "w": 113.96875,
+            "h": 36
+          }
+        },
+        {
+          "selector": "section:nth-of-type(8) > div > div > div > div > a",
+          "html": "<a role=\"link\" href=\"https://ai-sdk.dev/\" target=\"_blank\" type=\"submit\" rel=\"noopener\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-zone=\"null\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline grou…",
+          "text": "Read the docs",
+          "rect": {
+            "x": 652,
+            "y": 5334.109375,
+            "w": 143.390625,
+            "h": 40
+          }
+        },
+        {
+          "selector": "section:nth-of-type(9) > div > div > a",
+          "html": "<a role=\"link\" href=\"/templates/ai\" target=\"_blank\" type=\"submit\" rel=\"noopener\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-zone=\"91c5f9\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/tr…",
+          "text": "View all templates",
+          "rect": {
+            "x": 24,
+            "y": 5843.109375,
+            "w": 156.5625,
+            "h": 36
+          }
+        },
+        {
+          "selector": "section:nth-of-type(9) > div > a:nth-of-type(1)",
+          "html": "<a class=\"flex flex-col gap-8 rounded-xs border border-solid border-gray-300 p-8 no-underline outline-none transition-colors hover:border-gray-500 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offs…",
+          "text": "Summarize the Q3 launch doc Pulled 4 pages from your Notion workspace. AI Chat with Notio…",
+          "rect": {
+            "x": 442.65625,
+            "y": 5663.109375,
+            "w": 394.671875,
+            "h": 390.328125
+          }
+        },
+        {
+          "selector": "section:nth-of-type(9) > div > a:nth-of-type(2)",
+          "html": "<a class=\"flex flex-col gap-8 rounded-xs border border-solid border-gray-300 p-8 no-underline outline-none transition-colors hover:border-gray-500 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offs…",
+          "text": "Slack Connected Personal Agent APP 2:13 PM Your GitHub PR is ready. I linked it to the Li…",
+          "rect": {
+            "x": 861.328125,
+            "y": 5663.109375,
+            "w": 394.65625,
+            "h": 390.328125
+          }
+        },
+        {
+          "selector": "div:nth-of-type(4) > ul > li:nth-of-type(4) > a",
+          "html": "<a href=\"https://skills.sh\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-colo…",
+          "text": "Agent Skills",
+          "rect": {
+            "x": 649.984375,
+            "y": 6567.4375,
+            "w": 80.0625,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(4) > ul > li:nth-of-type(6) > a",
+          "html": "<a href=\"https://v0.app\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" style=\"font-family:var(--font-mono);font-feature-settings:tnum\" data-zone=\"null\" class=\"cursor…",
+          "text": "v0",
+          "rect": {
+            "x": 649.984375,
+            "y": 6623.4375,
+            "w": 20.8125,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(5) > ul > li:nth-of-type(1) > a",
+          "html": "<a href=\"https://eve.dev/\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-color…",
+          "text": "eve New",
+          "rect": {
+            "x": 859.328125,
+            "y": 6483.4375,
+            "w": 72.359375,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(6) > ul > li:nth-of-type(6) > a",
+          "html": "<a href=\"https://streamdown.ai\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-…",
+          "text": "Streamdown",
+          "rect": {
+            "x": 1068.65625,
+            "y": 6623.4375,
+            "w": 85.734375,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(8) > ul > li:nth-of-type(7) > a",
+          "html": "<a href=\"https://community.vercel.com\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds…",
+          "text": "Community",
+          "rect": {
+            "x": 231.328125,
+            "y": 6971.4375,
+            "w": 77.5,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(8) > ul > li:nth-of-type(8) > a",
+          "html": "<a href=\"https://is-agentic.com\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus…",
+          "text": "Is Agentic",
+          "rect": {
+            "x": 231.328125,
+            "y": 6999.4375,
+            "w": 67.171875,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(11) > ul > li:nth-of-type(7) > a",
+          "html": "<a href=\"https://security.vercel.com\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-…",
+          "text": "Trust Center",
+          "rect": {
+            "x": 859.328125,
+            "y": 6971.4375,
+            "w": 83.125,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(11) > ul > li:nth-of-type(8) > a",
+          "html": "<a href=\"https://www.vercel-status.com\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--d…",
+          "text": "Status",
+          "rect": {
+            "x": 859.328125,
+            "y": 6999.4375,
+            "w": 45.59375,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(1) > a",
+          "html": "<a href=\"https://github.com/vercel\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-fo…",
+          "text": "GitHub",
+          "rect": {
+            "x": 1068.65625,
+            "y": 6803.4375,
+            "w": 47.796875,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(2) > a",
+          "html": "<a href=\"https://x.com/vercel\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-c…",
+          "text": "X",
+          "rect": {
+            "x": 1068.65625,
+            "y": 6831.4375,
+            "w": 12.484375,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(3) > a",
+          "html": "<a href=\"https://linkedin.com/company/vercel\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[v…",
+          "text": "LinkedIn",
+          "rect": {
+            "x": 1068.65625,
+            "y": 6859.4375,
+            "w": 58.296875,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(4) > a",
+          "html": "<a href=\"https://youtube.com/@VercelHQ\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--d…",
+          "text": "YouTube",
+          "rect": {
+            "x": 1068.65625,
+            "y": 6887.4375,
+            "w": 56.8125,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(5) > a",
+          "html": "<a href=\"https://www.instagram.com/vercel/\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var…",
+          "text": "Instagram",
+          "rect": {
+            "x": 1068.65625,
+            "y": 6915.4375,
+            "w": 68.671875,
+            "h": 24
+          }
+        },
+        {
+          "selector": "footer > div > a",
+          "html": "<a href=\"https://www.vercel-status.com\" rel=\"noopener\" target=\"_blank\" data-no-border=\"false\" data-terminal-core=\"true\" data-testid=\"footer/status\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-…",
+          "text": "All systems normal.",
+          "rect": {
+            "x": 4,
+            "y": 7169.4375,
+            "w": 184.8125,
+            "h": 34
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "colour-near-0qmmr",
+      "rule": "colour-near",
+      "title": "Two colours nobody can tell apart",
+      "weight": "look",
+      "who": "everyone",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "background #fafafa (4×) and #ffffff (13×), difference 1",
+      "limit": "a difference of 2 or more",
+      "source": "Our own limit, not a standard: CIEDE2000 below 2",
+      "fix": "Use #ffffff in both places.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "html",
+          "html": "<html class=\"_3qk7PG_className nb-jMq_className _3qk7PG_variable nb-jMq_variable light-theme\" lang=\"en\" data-user-display=\"logged-out\" style=\"color-scheme: light; background-color: rgb(250, 250, 250);\"></html>",
+          "text": "Skip to content Products Resources Enterprise Pricing Get a Demo Log In Sign Up Build fro…",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 7243.4375
+          }
+        },
+        {
+          "selector": "li:nth-of-type(2) > div:nth-of-type(1) > div > div:nth-of-type(1) > div:nth-of-type(1) > div > div",
+          "html": "<div aria-label=\"User message\" class=\"bg-gray-100 text-gray-1000 px-3 py-2 rounded text-label-12\" role=\"group\"></div>",
+          "text": "Generate a Next.js app to list, search and copy Emojis",
+          "rect": {
+            "x": 483.65625,
+            "y": 898,
+            "w": 336.671875,
+            "h": 32
+          },
+          "value": "background #f2f2f2 (1×) and #fafafa (4×), difference 1.6"
+        },
+        {
+          "selector": "section:nth-of-type(8) > div > div > div > div > a",
+          "html": "<a role=\"link\" href=\"https://ai-sdk.dev/\" target=\"_blank\" type=\"submit\" rel=\"noopener\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-zone=\"null\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline grou…",
+          "text": "Read the docs",
+          "rect": {
+            "x": 652,
+            "y": 5334.109375,
+            "w": 143.390625,
+            "h": 40
+          },
+          "value": "background #ededed (1×) and #f2f2f2 (1×), difference 1"
+        },
+        {
+          "selector": "h2 > span",
+          "html": "<span class=\"relative -top-1 inline-flex items-center rounded-full border-2 @lg:border-4 border-gray-1000 bg-background-200 px-[0.3em] py-[0.03em] align-middle text-[0.6em] font-semibold [--font-weight-semibold:600] upp…",
+          "text": "SDK",
+          "rect": {
+            "x": 186.984375,
+            "y": 5316.4375,
+            "w": 93.09375,
+            "h": 43.59375
+          },
+          "value": "background #000000 (1×) and #0a0a0a (2×), difference 1.6"
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "same-words-1qpgx",
+      "rule": "same-words",
+      "title": "The same words lead to different places",
+      "weight": "look",
+      "who": "people who listen to the page, anyone scanning",
+      "by": [
+        "flow"
+      ],
+      "measured": "2 links read “deploy now” and go to 2 addresses",
+      "limit": "one name for one place",
+      "source": "WCAG 2.2, 2.4.4 https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
+      "fix": "Add what each one is about to its words.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "section:nth-of-type(1) > div:nth-of-type(1) > div > div > div > a:nth-of-type(1)",
+          "html": "<a role=\"link\" href=\"/new\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-zone=\"2d9dc9\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/trigger relative cursor-pointer select-non…",
+          "text": "Deploy now",
+          "rect": {
+            "x": 510.625,
+            "y": 468,
+            "w": 112.765625,
+            "h": 36
+          }
+        },
+        {
+          "selector": "section:nth-of-type(1) > div:nth-of-type(1) > div > div > div > a:nth-of-type(2)",
+          "html": "<a role=\"link\" href=\"/docs\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-zone=\"d180d7\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/trigger relative cursor-pointer select-no…",
+          "text": "Read the docs",
+          "rect": {
+            "x": 639.390625,
+            "y": 468,
+            "w": 129.96875,
+            "h": 36
+          },
+          "value": "4 links read “read the docs” and go to 4 addresses"
+        },
+        {
+          "selector": "li:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(1)",
+          "html": "<a role=\"link\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/trigger relative cursor-pointer select-none transform translate-z-0 flex …",
+          "text": "Start now",
+          "rect": {
+            "x": 24,
+            "y": 1479.09375,
+            "w": 99.9375,
+            "h": 36
+          },
+          "value": "4 links read “start now” and go to 3 addresses"
+        },
+        {
+          "selector": "div:nth-of-type(1) > ul > li:nth-of-type(7) > a",
+          "html": "<a data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"same\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-color)] outline-offset-4 text-gray-900 transition-colors dur…",
+          "text": "eve New",
+          "rect": {
+            "x": 22,
+            "y": 6651.4375,
+            "w": 72.359375,
+            "h": 24
+          },
+          "value": "2 links read “eve new” and go to 2 addresses"
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "text-tiny-1iuks",
+      "rule": "text-tiny",
+      "title": "Very small text",
+      "weight": "look",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "11 px",
+      "limit": "12 px",
+      "source": "Our own limit, not a standard: 12 px",
+      "fix": "Set this text to 12 px or more.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "span:nth-of-type(1) > div > span",
+          "html": "<span class=\"min-w-0 relative inline-flex items-center [gap:inherit]\" data-slot=\"badge-label\"></span>",
+          "text": "APP",
+          "rect": {
+            "x": 1047.84375,
+            "y": 5757.265625,
+            "w": 22.171875,
+            "h": 20
+          }
+        },
+        {
+          "selector": "div:nth-of-type(1) > ul > li:nth-of-type(7) > a > span",
+          "html": "<span class=\"inline-flex shrink-0 items-center justify-center rounded-full whitespace-nowrap py-0.5 font-medium capitalize tabular-nums forced-colors:geist-contrast-edge forced-colors:focus-visible:geist-contrast-focus …",
+          "text": "",
+          "rect": {
+            "x": 52.5,
+            "y": 6653.4375,
+            "w": 39.859375,
+            "h": 20
+          }
+        },
+        {
+          "selector": "nav > div > div:nth-of-type(2) > ul > li:nth-of-type(2) > a > span",
+          "html": "<span class=\"inline-flex shrink-0 items-center justify-center rounded-full whitespace-nowrap py-0.5 font-medium capitalize tabular-nums forced-colors:geist-contrast-edge forced-colors:focus-visible:geist-contrast-focus …",
+          "text": "",
+          "rect": {
+            "x": 296.75,
+            "y": 6513.4375,
+            "w": 39.859375,
+            "h": 20
+          }
+        },
+        {
+          "selector": "div:nth-of-type(5) > ul > li:nth-of-type(1) > a > span",
+          "html": "<span class=\"inline-flex shrink-0 items-center justify-center rounded-full whitespace-nowrap py-0.5 font-medium capitalize tabular-nums forced-colors:geist-contrast-edge forced-colors:focus-visible:geist-contrast-focus …",
+          "text": "",
+          "rect": {
+            "x": 889.828125,
+            "y": 6485.4375,
+            "w": 39.859375,
+            "h": 20
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "link-vague-18163",
+      "rule": "link-vague",
+      "title": "Link words that say nothing on their own",
+      "weight": "look",
+      "who": "people who listen to the page, anyone scanning",
+      "by": [
+        "flow"
+      ],
+      "measured": "the link reads “Learn more”",
+      "limit": "words that name the destination",
+      "source": "WCAG 2.2, 2.4.9 (AAA) https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only",
+      "fix": "Say what is behind the link, for example “Read the 2026 report”.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "section:nth-of-type(4) > div > div > div > a:nth-of-type(1)",
+          "html": "<a role=\"link\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/trigger relative cursor-pointer select-none transform translate-z-0 flex …",
+          "text": "Learn more",
+          "rect": {
+            "x": 24,
+            "y": 2727.109375,
+            "w": 109.640625,
+            "h": 36
+          }
+        },
+        {
+          "selector": "section:nth-of-type(5) > div > div > a",
+          "html": "<a role=\"link\" href=\"/docs/security\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-zone=\"d180d7\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/trigger relative cursor-pointer …",
+          "text": "Learn more",
+          "rect": {
+            "x": 24,
+            "y": 3131.109375,
+            "w": 109.640625,
+            "h": 36
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "heading-skip-1gpw2",
+      "rule": "heading-skip",
+      "title": "A heading level is skipped",
+      "weight": "look",
+      "who": "people who listen to the page",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "level 4 straight after level 2",
+      "limit": "level 3",
+      "source": "WCAG 2.2, 1.3.1 https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+      "fix": "Make this an <h3> and set its size in CSS.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "li:nth-of-type(1) > div > div:nth-of-type(2) > h4",
+          "html": "<h4 class=\"text-gray-900 font-normal\"></h4>",
+          "text": "Features",
+          "rect": {
+            "x": 24,
+            "y": 3383.109375,
+            "w": 378.65625,
+            "h": 20
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "type-count-0fqv8",
+      "rule": "type-count",
+      "title": "Many different text sizes",
+      "weight": "look",
+      "who": "everyone",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "11 sizes: 14 px (163), 18 px (33), 56 px (7), 12 px (7), 32 px (6), 16 px (5), 11 px (4), 13 px (3), 64 px (1), 33.6 px (1), 48 px (1)",
+      "limit": "8 sizes",
+      "source": "Our own limit, not a standard",
+      "fix": "Start with the sizes used least: 64 px, 33.6 px, 48 px.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "section:nth-of-type(10) > div > h2",
+          "html": "<h2 class=\"text-balance text-gray-1000 [--font-weight-semibold:450] text-heading-40 @lg:text-heading-48 col-span-full @lg:col-start-1 @lg:col-end-9\"></h2>",
+          "text": "Continue your AI journey",
+          "rect": {
+            "x": 24,
+            "y": 6245.4375,
+            "w": 813.328125,
+            "h": 56
+          }
+        }
+      ],
+      "opinions": []
+    }
+  ],
+  "objected": [
+    {
+      "id": "focus-unseen-0jncy",
+      "rule": "focus-unseen",
+      "title": "Focus that cannot be seen",
+      "weight": "slows",
+      "who": "people who use the keyboard",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "nothing in its style changes when it takes focus",
+      "limit": "a change you can see",
+      "source": "WCAG 2.2, 2.4.7 https://www.w3.org/WAI/WCAG22/Understanding/focus-visible",
+      "fix": "Add :focus-visible { outline: 3px solid; outline-offset: 2px } and do not remove outlines.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+          "html": "<a role=\"link\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-cdp-track=\"{&quot;event&quot;:&quot;header_get_a_demo_clicked&quot;}\" data-zone=\"same\" class=\"outline-none m-0 p-0 border-0 align-baseline …",
+          "text": "Get a Demo",
+          "rect": {
+            "x": 992.3125,
+            "y": 16,
+            "w": 100.59375,
+            "h": 32
+          }
+        },
+        {
+          "selector": "div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+          "html": "<a role=\"link\" href=\"/login\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-cdp-track=\"{&quot;event&quot;:&quot;header_login_clicked&quot;}\" data-zone=\"2d9dc9\" class=\"outline-none m-0 p-0 border-0 alig…",
+          "text": "Log In",
+          "rect": {
+            "x": 1104.90625,
+            "y": 16,
+            "w": 63.9375,
+            "h": 32
+          }
+        },
+        {
+          "selector": "div:nth-of-type(1) > a:nth-of-type(3)",
+          "html": "<a role=\"link\" href=\"/signup\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-cdp-track=\"{&quot;event&quot;:&quot;header_signup_clicked&quot;}\" data-zone=\"2d9dc9\" class=\"outline-none m-0 p-0 border-0 al…",
+          "text": "Sign Up",
+          "rect": {
+            "x": 1180.84375,
+            "y": 16,
+            "w": 75.15625,
+            "h": 32
+          }
+        },
+        {
+          "selector": "section:nth-of-type(1) > div:nth-of-type(1) > div > div > div > a:nth-of-type(1)",
+          "html": "<a role=\"link\" href=\"/new\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-zone=\"2d9dc9\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/trigger relative cursor-pointer select-non…",
+          "text": "Deploy now",
+          "rect": {
+            "x": 510.625,
+            "y": 468,
+            "w": 112.765625,
+            "h": 36
+          }
+        },
+        {
+          "selector": "section:nth-of-type(1) > div:nth-of-type(1) > div > div > div > a:nth-of-type(2)",
+          "html": "<a role=\"link\" href=\"/docs\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-zone=\"d180d7\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/trigger relative cursor-pointer select-no…",
+          "text": "Read the docs",
+          "rect": {
+            "x": 639.390625,
+            "y": 468,
+            "w": 129.96875,
+            "h": 36
+          }
+        },
+        {
+          "selector": "li:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(1)",
+          "html": "<a role=\"link\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/trigger relative cursor-pointer select-none transform translate-z-0 flex …",
+          "text": "Start now",
+          "rect": {
+            "x": 24,
+            "y": 1479.09375,
+            "w": 99.9375,
+            "h": 36
+          }
+        },
+        {
+          "selector": "li:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(1)",
+          "html": "<a role=\"link\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/trigger relative cursor-pointer select-none transform translate-z-0 flex …",
+          "text": "Start now",
+          "rect": {
+            "x": 442.65625,
+            "y": 1535.109375,
+            "w": 99.9375,
+            "h": 36
+          }
+        },
+        {
+          "selector": "li:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > a:nth-of-type(1)",
+          "html": "<a role=\"link\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/trigger relative cursor-pointer select-none transform translate-z-0 flex …",
+          "text": "Start now",
+          "rect": {
+            "x": 861.328125,
+            "y": 1479.09375,
+            "w": 99.9375,
+            "h": 36
+          }
+        },
+        {
+          "selector": "section:nth-of-type(4) > div > div > div > a:nth-of-type(1)",
+          "html": "<a role=\"link\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/trigger relative cursor-pointer select-none transform translate-z-0 flex …",
+          "text": "Learn more",
+          "rect": {
+            "x": 24,
+            "y": 2727.109375,
+            "w": 109.640625,
+            "h": 36
+          }
+        },
+        {
+          "selector": "section:nth-of-type(5) > div > div > a",
+          "html": "<a role=\"link\" href=\"/docs/security\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-zone=\"d180d7\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/trigger relative cursor-pointer …",
+          "text": "Learn more",
+          "rect": {
+            "x": 24,
+            "y": 3131.109375,
+            "w": 109.640625,
+            "h": 36
+          }
+        },
+        {
+          "selector": "section:nth-of-type(8) > div > div > div > div > a",
+          "html": "<a role=\"link\" href=\"https://ai-sdk.dev/\" target=\"_blank\" type=\"submit\" rel=\"noopener\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-zone=\"null\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline grou…",
+          "text": "Read the docs",
+          "rect": {
+            "x": 652,
+            "y": 5334.109375,
+            "w": 143.390625,
+            "h": 40
+          }
+        },
+        {
+          "selector": "section:nth-of-type(9) > div > div > a",
+          "html": "<a role=\"link\" href=\"/templates/ai\" target=\"_blank\" type=\"submit\" rel=\"noopener\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-zone=\"91c5f9\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/tr…",
+          "text": "View all templates",
+          "rect": {
+            "x": 24,
+            "y": 5843.109375,
+            "w": 156.5625,
+            "h": 36
+          }
+        }
+      ],
+      "opinions": [
+        {
+          "by": "persona",
+          "verdict": "objects",
+          "how": "pressed Tab and compared pictures",
+          "measured": "the picture changes (and 11 more)"
+        }
+      ]
+    },
+    {
+      "id": "contrast-0ebos",
+      "rule": "contrast",
+      "title": "Text too close in colour to what is behind it",
+      "weight": "slows",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "4.36:1, #0070f3 on #fafafa, 12 px",
+      "limit": "4.5:1",
+      "source": "WCAG 2.2, 1.4.3 https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
+      "fix": "#006eee on the same background gives 4.5:1.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "a > div > p",
+          "html": "<p class=\"status-text text-copy-14 geist-ellipsis text-[var(--geist-success)] font-mono font-medium uppercase text-[12px]\"></p>",
+          "text": "",
+          "rect": {
+            "x": 40,
+            "y": 7176.4375,
+            "w": 136.8125,
+            "h": 20
+          }
+        }
+      ],
+      "opinions": [
+        {
+          "by": "persona",
+          "verdict": "objects",
+          "how": "read the pixels behind the words",
+          "measured": "they are far enough apart"
+        }
+      ]
+    }
+  ],
+  "unjudged": [
+    {
+      "by": "aesthetic",
+      "what": "Whether it looks good",
+      "why": "That is taste. This reviewer reports counts and outliers."
+    },
+    {
+      "by": "flow",
+      "what": "What happens after a click",
+      "why": "Nothing was clicked or typed, and no form was sent, because that could change something on the site."
+    },
+    {
+      "by": "flow",
+      "what": "Links to other pages",
+      "why": "They are not opened. Only links inside this page are followed."
+    },
+    {
+      "by": "accessibility",
+      "what": "Whether descriptions and labels are true",
+      "why": "It can tell that alt text exists and is not a file name. To ask whether it fits, run it with --model."
+    },
+    {
+      "by": "persona",
+      "what": "What buttons and menus open: dialogs, mouse menus, messages",
+      "why": "Nothing is pressed unless you ask. Run it with --interact."
+    }
+  ],
+  "looked": {
+    "aesthetic": [
+      "text sizes and families, colours closer than the eye can tell, gaps and edges between neighbours, line length and line height"
+    ],
+    "flow": [
+      "the main action (“Deploy now”), 119 controls, links on this page, form labels and types"
+    ],
+    "accessibility": [
+      "contrast of 225 pieces of text",
+      "names, headings, landmarks, language, tables, lists, and the focus style of 114 controls"
+    ],
+    "persona": [
+      "colour as the only difference, and words that point by colour or place",
+      "400% zoom (320 × 256 px)",
+      "wider letter, word and line spacing",
+      "size and distance of targets on a 375 px phone",
+      "what still moves after asking for less motion",
+      "the pixels behind 227 pieces of text",
+      "120 real presses of Tab, all the way round",
+      "“Deploy now” after 10 presses"
+    ]
+  }
+}

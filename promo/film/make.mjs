@@ -17,7 +17,7 @@ if (does('join')) {
   const rate = `${Math.floor((9.3 * 8 * 1000) / LENGTH) - 96}k`, small = ['-vf', 'scale=1280:-2:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-b:v', rate, '-pix_fmt', 'yuv420p', '-passlogfile', 'build/pass'];
   ff('-i', 'critwall.mp4', ...small, '-pass', 1, '-an', '-f', 'null', '-');
   ff('-i', 'critwall.mp4', ...small, '-pass', 2, '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', 'critwall-small.mp4');
-  ff('-ss', SCENES.find((s) => s.id === 'notes').start + 8.6, '-i', 'build/film.mp4', '-frames:v', 1, '-q:v', 2, 'poster.jpg');
+  ff('-ss', SCENES.find((s) => s.id === 'layers').start + 8, '-i', 'build/film.mp4', '-frames:v', 1, '-q:v', 2, 'poster.jpg');
   const clock = (t) => new Date(t * 1000).toISOString().slice(11, 23);
   let vtt = 'WEBVTT\n\nNOTE The words of voice/scripts.md. They are read here until somebody speaks them.\n';
   for (const s of SCENES) { const parts = s.says.match(/[^.?!]+[.?!]+/g).map((x) => x.trim()), lines = []; for (const p of parts) { if (lines.length && (lines.at(-1) + p).length < 74) lines[lines.length - 1] += ` ${p}`; else lines.push(p); }

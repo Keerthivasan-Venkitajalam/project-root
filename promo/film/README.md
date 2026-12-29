@@ -1,6 +1,8 @@
 # The film
 
-`critwall.mp4` (and `critwall-small.mp4`, under 10 MB): a website as a house, seven pages as seven rooms, and the real pages in between. Sound and captions, no voice yet. Why it looks the way it does, and what every claim rests on, is in [WHY.md](WHY.md).
+`critwall.mp4` (and `critwall-small.mp4`, under 10 MB): the front page of vercel.com, hanging in a dark studio, taken apart into its layers and looked at by four reviewers. Music and captions, no voice yet. Why it looks the way it does, and what every claim rests on, is in [WHY.md](WHY.md).
+
+An independent review. Not connected with Vercel. Everything was measured on 29 December 2026, and the page may have changed since.
 
 ```bash
 cd promo/film
@@ -12,16 +14,18 @@ node still.mjs build/look 24 60.5   # single pictures, at these seconds
 
 | File | What it is |
 |---|---|
-| `lines.mjs` | The scenes, how long they take, what is said, and what stands on each note |
-| `house.mjs`, `people.mjs` | The house and its furniture, the four inspectors. All of it made in code |
-| `set.mjs` | Where everything is at every moment: camera, people, things, words |
-| `stage.mjs`, `stage.html` | The light and the lens. Every picture is the average of many |
-| `overlay.mjs` | The real pages: off the wall, scrolled, marked, noted, back on the wall |
-| `pages.mjs`, `pages/real/` | Photographs the seven pages and measures what the film points at |
-| `research/` | critwall's reviews of the seven pages |
-| `sound.mjs` | A waltz and every noise in it. No samples |
+| `lines.mjs`, `times.mjs` | The scenes, how long they take, what is said, and the moments picture and sound share |
+| `verify.mjs`, `site/` | The page measured by hand, without critwall, and every page in full |
+| `layers.mjs`, `patches.mjs`, `layers/` | The page taken apart: ground, pictures, words, links, names. Close-ups and the eight focus rings |
+| `research/` | critwall's reviews of nine pages of vercel.com |
+| `lab.mjs` | The studio: sheets, cables, threads and the four instruments. All of it made in code |
+| `set.mjs` | Where everything is at every moment |
+| `stage.mjs`, `stage.html` | The light, the lens and the wet floor. Every picture is the average of many |
+| `overlay.mjs` | The words on the picture |
+| `sound.mjs` | The music and every noise. No samples |
 | `render.mjs`, `still.mjs`, `sheet.sh`, `make.mjs` | All pictures, single pictures, contact sheets, the finished files |
-| `voice/` | The words, for a voice. With a recording, give each line in `lines.mjs` its `cut` |
-| `first-cut/` | The film before this one, complete. It was rejected, and WHY.md says why |
+| `workshop/` | Test pictures on the way, a sheet of the finished film |
+| `voice/` | The words, for a voice |
+| `doll-house/`, `first-cut/` | The two films before this one, complete |
 
-`pages.mjs` covers the phone number and the mail address on the pages before it takes a picture.
+The films in the best quality and their sound alone are on the branch `film-masters`. How to put them together stands there.

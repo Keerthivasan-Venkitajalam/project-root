@@ -1,0 +1,734 @@
+{
+  "tool": "critwall",
+  "version": "1.0.0",
+  "page": "https://vercel.com/customers",
+  "title": "Customers - Vercel",
+  "when": "2026-12-29T14:20:22.479Z",
+  "how": "browser",
+  "took": 7773,
+  "findings": [
+    {
+      "id": "mouse-only-047mq",
+      "rule": "mouse-only",
+      "title": "Works with a mouse only",
+      "weight": "stops",
+      "who": "people who use the keyboard",
+      "by": [
+        "persona"
+      ],
+      "measured": "<div> with a click handler and no tabindex",
+      "limit": "reached with Tab, worked with Enter",
+      "source": "WCAG 2.2, 2.1.1 https://www.w3.org/WAI/WCAG22/Understanding/keyboard",
+      "fix": "Make it a <button>, or a link with an address.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "section:nth-of-type(1) > div > div:nth-of-type(1) > div:nth-of-type(1) > div",
+          "html": "<div class=\"size-full relative group cursor-pointer select-none\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-_R_1cclubsl5tr9abqpfivb_\" data-state=\"closed\"></div>",
+          "text": "How Rogo ships agent-written code to production in 5 minutes on Vercel.",
+          "rect": {
+            "x": 24,
+            "y": 301,
+            "w": 862.390625,
+            "h": 485.09375
+          }
+        },
+        {
+          "selector": "section:nth-of-type(1) > div > div:nth-of-type(1) > div:nth-of-type(2) > div",
+          "html": "<div class=\"size-full relative group cursor-pointer select-none\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-_R_2cclubsl5tr9abqpfivb_\" data-state=\"closed\"></div>",
+          "text": "Shopify and Vercel are rebuilding Hydrogen for faster storefronts.",
+          "rect": {
+            "x": 902.390625,
+            "y": 301,
+            "w": 862.390625,
+            "h": 485.09375
+          }
+        },
+        {
+          "selector": "section:nth-of-type(1) > div > div:nth-of-type(1) > div:nth-of-type(3) > div",
+          "html": "<div class=\"size-full relative group cursor-pointer select-none\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-_R_3cclubsl5tr9abqpfivb_\" data-state=\"closed\"></div>",
+          "text": "How Searchable ships customer-requested features in 30 minutes on Vercel .",
+          "rect": {
+            "x": 1780.78125,
+            "y": 308,
+            "w": 862.390625,
+            "h": 485.09375
+          }
+        },
+        {
+          "selector": "section:nth-of-type(1) > div > div:nth-of-type(1) > div:nth-of-type(4) > div",
+          "html": "<div class=\"size-full relative group cursor-pointer select-none\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-_R_4cclubsl5tr9abqpfivb_\" data-state=\"closed\"></div>",
+          "text": "THE WEATHER COMPANY How the Weather Company serves real-time forecasts to 350 million dai…",
+          "rect": {
+            "x": 2659.171875,
+            "y": 308,
+            "w": 862.390625,
+            "h": 485.09375
+          }
+        },
+        {
+          "selector": "section:nth-of-type(1) > div > div:nth-of-type(1) > div:nth-of-type(5) > div",
+          "html": "<div class=\"size-full relative group cursor-pointer select-none\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-_R_5cclubsl5tr9abqpfivb_\" data-state=\"closed\"></div>",
+          "text": "CODE AND THEORY How Code and Theory cut time-to-prototype 75% with v0.",
+          "rect": {
+            "x": 3537.5625,
+            "y": 308,
+            "w": 862.390625,
+            "h": 485.09375
+          }
+        }
+      ],
+      "opinions": [
+        {
+          "by": "accessibility",
+          "verdict": "confirms",
+          "how": "asked the browser what a screen reader is told",
+          "measured": "no role at all (and 4 more)"
+        }
+      ]
+    },
+    {
+      "id": "zoom-blocked-0oefj",
+      "rule": "zoom-blocked",
+      "title": "The page does not let you zoom",
+      "weight": "slows",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "width=device-width, initial-scale=1, maximum-scale=1",
+      "limit": "zoom to 200% at the least",
+      "source": "WCAG 2.2, 1.4.4 https://www.w3.org/WAI/WCAG22/Understanding/resize-text",
+      "fix": "Remove user-scalable and maximum-scale.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "head > meta:nth-of-type(2)",
+          "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1\">",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "captions-0vigg",
+      "rule": "captions",
+      "title": "A video with no caption track",
+      "weight": "slows",
+      "who": "people who cannot hear it",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "no <track kind=\"captions\">",
+      "limit": "one",
+      "source": "WCAG 2.2, 1.2.2 https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded",
+      "fix": "Add a captions file. If the words are drawn into the picture, or it has no sound, nothing is needed.",
+      "effort": "large",
+      "places": [
+        {
+          "selector": "div:nth-of-type(4) > div > mux-player >> media-theme > mux-video >> slot > video",
+          "html": "<video crossorigin=\"\" playsinline=\"\" loop=\"\" preload=\"none\" muted=\"\" src=\"https://stream.mux.com/pS00cCFmlenHXbQj6glO99wAROARreKPFkUiS…\"></video>",
+          "text": "",
+          "rect": {
+            "x": 2637.612060546875,
+            "y": 295.8726806640625,
+            "w": 905.51025390625,
+            "h": 509.348388671875
+          }
+        }
+      ],
+      "opinions": [],
+      "note": "We cannot hear the video or see words drawn into it."
+    },
+    {
+      "id": "captions-16pjo",
+      "rule": "captions",
+      "title": "A video with no caption track",
+      "weight": "slows",
+      "who": "people who cannot hear it",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "no <track kind=\"captions\">",
+      "limit": "one",
+      "source": "WCAG 2.2, 1.2.2 https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded",
+      "fix": "Add a captions file. If the words are drawn into the picture, or it has no sound, nothing is needed.",
+      "effort": "large",
+      "places": [
+        {
+          "selector": "div:nth-of-type(2) > div > mux-player >> media-theme > mux-video >> slot > video",
+          "html": "<video crossorigin=\"\" playsinline=\"\" loop=\"\" preload=\"none\" muted=\"\" src=\"https://stream.mux.com/kzlC9Yv5tb00b3dPXCF80277iWtjm00jjK01n…\"></video>",
+          "text": "",
+          "rect": {
+            "x": 880.8308715820312,
+            "y": 288.8726806640625,
+            "w": 905.5101928710938,
+            "h": 509.348388671875
+          }
+        }
+      ],
+      "opinions": [],
+      "note": "We cannot hear the video or see words drawn into it."
+    },
+    {
+      "id": "captions-1k345",
+      "rule": "captions",
+      "title": "A video with no caption track",
+      "weight": "slows",
+      "who": "people who cannot hear it",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "no <track kind=\"captions\">",
+      "limit": "one",
+      "source": "WCAG 2.2, 1.2.2 https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded",
+      "fix": "Add a captions file. If the words are drawn into the picture, or it has no sound, nothing is needed.",
+      "effort": "large",
+      "places": [
+        {
+          "selector": "div:nth-of-type(1) > div > mux-player >> media-theme > mux-video >> slot > video",
+          "html": "<video crossorigin=\"\" playsinline=\"\" loop=\"\" preload=\"none\" muted=\"\" src=\"https://stream.mux.com/rBM029sKDDK2fjBLeWPCp2i7Vq6YWAUuuL015…\"></video>",
+          "text": "",
+          "rect": {
+            "x": 2.44024658203125,
+            "y": 288.8726806640625,
+            "w": 905.5101318359375,
+            "h": 509.348388671875
+          }
+        }
+      ],
+      "opinions": [],
+      "note": "We cannot hear the video or see words drawn into it."
+    },
+    {
+      "id": "captions-1pr0e",
+      "rule": "captions",
+      "title": "A video with no caption track",
+      "weight": "slows",
+      "who": "people who cannot hear it",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "no <track kind=\"captions\">",
+      "limit": "one",
+      "source": "WCAG 2.2, 1.2.2 https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded",
+      "fix": "Add a captions file. If the words are drawn into the picture, or it has no sound, nothing is needed.",
+      "effort": "large",
+      "places": [
+        {
+          "selector": "div:nth-of-type(3) > div > mux-player >> media-theme > mux-video >> slot > video",
+          "html": "<video crossorigin=\"\" playsinline=\"\" loop=\"\" preload=\"none\" muted=\"\" src=\"https://stream.mux.com/x02sKnDVq01wLW2KGpRcQZfmd00gHnbM01KOu…\"></video>",
+          "text": "",
+          "rect": {
+            "x": 1759.221435546875,
+            "y": 295.8726806640625,
+            "w": 905.51025390625,
+            "h": 509.348388671875
+          }
+        }
+      ],
+      "opinions": [],
+      "note": "We cannot hear the video or see words drawn into it."
+    },
+    {
+      "id": "captions-1voow",
+      "rule": "captions",
+      "title": "A video with no caption track",
+      "weight": "slows",
+      "who": "people who cannot hear it",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "no <track kind=\"captions\">",
+      "limit": "one",
+      "source": "WCAG 2.2, 1.2.2 https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded",
+      "fix": "Add a captions file. If the words are drawn into the picture, or it has no sound, nothing is needed.",
+      "effort": "large",
+      "places": [
+        {
+          "selector": "div:nth-of-type(5) > div > mux-player >> media-theme > mux-video >> slot > video",
+          "html": "<video crossorigin=\"\" playsinline=\"\" loop=\"\" preload=\"none\" muted=\"\" src=\"https://stream.mux.com/CtAs4GuhVtifcNa95iBnLUZY3SjuN01GKs18Y…\"></video>",
+          "text": "",
+          "rect": {
+            "x": 3516.002685546875,
+            "y": 295.8726806640625,
+            "w": 905.510009765625,
+            "h": 509.348388671875
+          }
+        }
+      ],
+      "opinions": [],
+      "note": "We cannot hear the video or see words drawn into it."
+    },
+    {
+      "id": "new-window-1j5eu",
+      "rule": "new-window",
+      "title": "A link opens a new window without saying so",
+      "weight": "look",
+      "who": "people who listen to the page, anyone who uses Back",
+      "by": [
+        "flow"
+      ],
+      "measured": "target=\"_blank\", and the words do not say so",
+      "limit": "said before it happens",
+      "source": "WCAG 2.2, 3.2.5 (AAA) https://www.w3.org/WAI/WCAG22/Understanding/change-on-request",
+      "fix": "Add “(opens in a new tab)” to the link, or drop target=\"_blank\".",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div:nth-of-type(4) > ul > li:nth-of-type(4) > a",
+          "html": "<a href=\"https://skills.sh\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-colo…",
+          "text": "Agent Skills",
+          "rect": {
+            "x": 649.984375,
+            "y": 4858.625,
+            "w": 80.0625,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(4) > ul > li:nth-of-type(6) > a",
+          "html": "<a href=\"https://v0.app\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" style=\"font-family:var(--font-mono);font-feature-settings:tnum\" data-zone=\"null\" class=\"cursor…",
+          "text": "v0",
+          "rect": {
+            "x": 649.984375,
+            "y": 4914.625,
+            "w": 20.8125,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(5) > ul > li:nth-of-type(1) > a",
+          "html": "<a href=\"https://eve.dev/\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-color…",
+          "text": "eve New",
+          "rect": {
+            "x": 859.328125,
+            "y": 4774.625,
+            "w": 72.359375,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(6) > ul > li:nth-of-type(6) > a",
+          "html": "<a href=\"https://streamdown.ai\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-…",
+          "text": "Streamdown",
+          "rect": {
+            "x": 1068.65625,
+            "y": 4914.625,
+            "w": 85.734375,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(8) > ul > li:nth-of-type(7) > a",
+          "html": "<a href=\"https://community.vercel.com\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds…",
+          "text": "Community",
+          "rect": {
+            "x": 231.328125,
+            "y": 5262.625,
+            "w": 77.5,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(8) > ul > li:nth-of-type(8) > a",
+          "html": "<a href=\"https://is-agentic.com\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus…",
+          "text": "Is Agentic",
+          "rect": {
+            "x": 231.328125,
+            "y": 5290.625,
+            "w": 67.171875,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(11) > ul > li:nth-of-type(7) > a",
+          "html": "<a href=\"https://security.vercel.com\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-…",
+          "text": "Trust Center",
+          "rect": {
+            "x": 859.328125,
+            "y": 5262.625,
+            "w": 83.125,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(11) > ul > li:nth-of-type(8) > a",
+          "html": "<a href=\"https://www.vercel-status.com\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--d…",
+          "text": "Status",
+          "rect": {
+            "x": 859.328125,
+            "y": 5290.625,
+            "w": 45.59375,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(1) > a",
+          "html": "<a href=\"https://github.com/vercel\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-fo…",
+          "text": "GitHub",
+          "rect": {
+            "x": 1068.65625,
+            "y": 5094.625,
+            "w": 47.796875,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(2) > a",
+          "html": "<a href=\"https://x.com/vercel\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-c…",
+          "text": "X",
+          "rect": {
+            "x": 1068.65625,
+            "y": 5122.625,
+            "w": 12.484375,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(3) > a",
+          "html": "<a href=\"https://linkedin.com/company/vercel\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[v…",
+          "text": "LinkedIn",
+          "rect": {
+            "x": 1068.65625,
+            "y": 5150.625,
+            "w": 58.296875,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(4) > a",
+          "html": "<a href=\"https://youtube.com/@VercelHQ\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--d…",
+          "text": "YouTube",
+          "rect": {
+            "x": 1068.65625,
+            "y": 5178.625,
+            "w": 56.8125,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(5) > a",
+          "html": "<a href=\"https://www.instagram.com/vercel/\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var…",
+          "text": "Instagram",
+          "rect": {
+            "x": 1068.65625,
+            "y": 5206.625,
+            "w": 68.671875,
+            "h": 24
+          }
+        },
+        {
+          "selector": "footer > div > a",
+          "html": "<a href=\"https://www.vercel-status.com\" rel=\"noopener\" target=\"_blank\" data-no-border=\"false\" data-terminal-core=\"true\" data-testid=\"footer/status\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-…",
+          "text": "All systems normal.",
+          "rect": {
+            "x": 4,
+            "y": 5460.625,
+            "w": 184.8125,
+            "h": 34
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "text-tiny-1iuks",
+      "rule": "text-tiny",
+      "title": "Very small text",
+      "weight": "look",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "11 px",
+      "limit": "12 px",
+      "source": "Our own limit, not a standard: 12 px",
+      "fix": "Set this text to 12 px or more.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div:nth-of-type(1) > ul > li:nth-of-type(7) > a > span",
+          "html": "<span class=\"inline-flex shrink-0 items-center justify-center rounded-full whitespace-nowrap py-0.5 font-medium capitalize tabular-nums forced-colors:geist-contrast-edge forced-colors:focus-visible:geist-contrast-focus …",
+          "text": "",
+          "rect": {
+            "x": 52.5,
+            "y": 4944.625,
+            "w": 39.859375,
+            "h": 20
+          }
+        },
+        {
+          "selector": "nav > div > div:nth-of-type(2) > ul > li:nth-of-type(2) > a > span",
+          "html": "<span class=\"inline-flex shrink-0 items-center justify-center rounded-full whitespace-nowrap py-0.5 font-medium capitalize tabular-nums forced-colors:geist-contrast-edge forced-colors:focus-visible:geist-contrast-focus …",
+          "text": "",
+          "rect": {
+            "x": 296.75,
+            "y": 4804.625,
+            "w": 39.859375,
+            "h": 20
+          }
+        },
+        {
+          "selector": "div:nth-of-type(5) > ul > li:nth-of-type(1) > a > span",
+          "html": "<span class=\"inline-flex shrink-0 items-center justify-center rounded-full whitespace-nowrap py-0.5 font-medium capitalize tabular-nums forced-colors:geist-contrast-edge forced-colors:focus-visible:geist-contrast-focus …",
+          "text": "",
+          "rect": {
+            "x": 889.828125,
+            "y": 4776.625,
+            "w": 39.859375,
+            "h": 20
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "same-words-1qpgx",
+      "rule": "same-words",
+      "title": "The same words lead to different places",
+      "weight": "look",
+      "who": "people who listen to the page, anyone scanning",
+      "by": [
+        "flow"
+      ],
+      "measured": "14 links read “read story” and go to 14 addresses",
+      "limit": "one name for one place",
+      "source": "WCAG 2.2, 2.4.4 https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
+      "fix": "Add what each one is about to its words.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div > div > div > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(6) > a",
+          "html": "<a data-zone=\"same\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-color)] outline-offset-4 z-10 block rounded-xs absolute top-0 bottom-0 left-0 right-0 md:-left-4 md:-right-4\" href=\"/customers/ho…",
+          "text": "Read story",
+          "rect": {
+            "x": 8,
+            "y": 953.09375,
+            "w": 1264,
+            "h": 96
+          }
+        },
+        {
+          "selector": "div:nth-of-type(1) > ul > li:nth-of-type(7) > a",
+          "html": "<a data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"same\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-color)] outline-offset-4 text-gray-900 transition-colors dur…",
+          "text": "eve New",
+          "rect": {
+            "x": 22,
+            "y": 4942.625,
+            "w": 72.359375,
+            "h": 24
+          },
+          "value": "2 links read “eve new” and go to 2 addresses"
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "colour-near-0qmmr",
+      "rule": "colour-near",
+      "title": "Two colours nobody can tell apart",
+      "weight": "look",
+      "who": "everyone",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "background #fafafa (2×) and #ffffff (8×), difference 1",
+      "limit": "a difference of 2 or more",
+      "source": "Our own limit, not a standard: CIEDE2000 below 2",
+      "fix": "Use #ffffff in both places.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "html",
+          "html": "<html class=\"_3qk7PG_className nb-jMq_className _3qk7PG_variable nb-jMq_variable light-theme\" lang=\"en\" data-user-display=\"logged-out\" style=\"color-scheme: light; background-color: rgb(250, 250, 250);\"></html>",
+          "text": "Skip to content Products Resources Enterprise Pricing Get a Demo Log In Sign Up Customer …",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 5534.625
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "main-missing-1yxhk",
+      "rule": "main-missing",
+      "title": "No main landmark",
+      "weight": "look",
+      "who": "people who listen to the page",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "no <main>",
+      "limit": "one",
+      "source": "WCAG 2.2, 1.3.1 https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+      "fix": "Put the content of the page in <main>, so people can jump to it.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "html > body",
+          "html": "<body class=\"root isolate relative\"></body>",
+          "text": "Skip to content Products Resources Enterprise Pricing Get a Demo Log In Sign Up Customer …",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 5534.625
+          }
+        }
+      ],
+      "opinions": []
+    }
+  ],
+  "objected": [
+    {
+      "id": "focus-unseen-0jncy",
+      "rule": "focus-unseen",
+      "title": "Focus that cannot be seen",
+      "weight": "slows",
+      "who": "people who use the keyboard",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "nothing in its style changes when it takes focus",
+      "limit": "a change you can see",
+      "source": "WCAG 2.2, 2.4.7 https://www.w3.org/WAI/WCAG22/Understanding/focus-visible",
+      "fix": "Add :focus-visible { outline: 3px solid; outline-offset: 2px } and do not remove outlines.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+          "html": "<a role=\"link\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-cdp-track=\"{&quot;event&quot;:&quot;header_get_a_demo_clicked&quot;}\" data-zone=\"same\" class=\"outline-none m-0 p-0 border-0 align-baseline …",
+          "text": "Get a Demo",
+          "rect": {
+            "x": 992.3125,
+            "y": 16,
+            "w": 100.59375,
+            "h": 32
+          }
+        },
+        {
+          "selector": "div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+          "html": "<a role=\"link\" href=\"/login\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-cdp-track=\"{&quot;event&quot;:&quot;header_login_clicked&quot;}\" data-zone=\"2d9dc9\" class=\"outline-none m-0 p-0 border-0 alig…",
+          "text": "Log In",
+          "rect": {
+            "x": 1104.90625,
+            "y": 16,
+            "w": 63.9375,
+            "h": 32
+          }
+        },
+        {
+          "selector": "div:nth-of-type(1) > a:nth-of-type(3)",
+          "html": "<a role=\"link\" href=\"/signup\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-cdp-track=\"{&quot;event&quot;:&quot;header_signup_clicked&quot;}\" data-zone=\"2d9dc9\" class=\"outline-none m-0 p-0 border-0 al…",
+          "text": "Sign Up",
+          "rect": {
+            "x": 1180.84375,
+            "y": 16,
+            "w": 75.15625,
+            "h": 32
+          }
+        },
+        {
+          "selector": "section:nth-of-type(2) > div > div > div > div:nth-of-type(2) > a",
+          "html": "<a role=\"link\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" style=\"--themed-hover-bg:var(--ds-gray-200);--geist-icon-size:16px\" data-zone=\"same\" class=\"outline-none m-0 p-0 border-0 align-baseline no-unde…",
+          "text": "View all stories",
+          "rect": {
+            "x": 572.4375,
+            "y": 2253.09375,
+            "w": 135.125,
+            "h": 32
+          }
+        },
+        {
+          "selector": "div:nth-of-type(2) > div > div > a",
+          "html": "<a role=\"link\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-zone=\"same\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/trigger relative cursor-pointer select-none transform tr…",
+          "text": "Read story",
+          "rect": {
+            "x": 865.203125,
+            "y": 2735.65625,
+            "w": 124.796875,
+            "h": 32
+          }
+        },
+        {
+          "selector": "div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2) > button",
+          "html": "<button type=\"button\" tabindex=\"0\" data-react-aria-pressable=\"true\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/trigger relative cursor-pointer select-none transform translate-z-0 flex text-[v…",
+          "text": "Show More",
+          "rect": {
+            "x": 575.140625,
+            "y": 4448.625,
+            "w": 129.71875,
+            "h": 32
+          }
+        }
+      ],
+      "opinions": [
+        {
+          "by": "persona",
+          "verdict": "objects",
+          "how": "pressed Tab and compared pictures",
+          "measured": "the picture changes (and 5 more)"
+        }
+      ]
+    }
+  ],
+  "unjudged": [
+    {
+      "by": "aesthetic",
+      "what": "Whether it looks good",
+      "why": "That is taste. This reviewer reports counts and outliers."
+    },
+    {
+      "by": "flow",
+      "what": "What happens after a click",
+      "why": "Nothing was clicked or typed, and no form was sent, because that could change something on the site."
+    },
+    {
+      "by": "flow",
+      "what": "Links to other pages",
+      "why": "They are not opened. Only links inside this page are followed."
+    },
+    {
+      "by": "accessibility",
+      "what": "Whether descriptions and labels are true",
+      "why": "It can tell that alt text exists and is not a file name. To ask whether it fits, run it with --model."
+    },
+    {
+      "by": "persona",
+      "what": "What buttons and menus open: dialogs, mouse menus, messages",
+      "why": "Nothing is pressed unless you ask. Run it with --interact."
+    }
+  ],
+  "looked": {
+    "aesthetic": [
+      "text sizes and families, colours closer than the eye can tell, gaps and edges between neighbours, line length and line height"
+    ],
+    "flow": [
+      "the main action (“Sign Up”), 116 controls, links on this page, form labels and types"
+    ],
+    "accessibility": [
+      "contrast of 167 pieces of text, 2 of them from pixels",
+      "names, headings, landmarks, language, tables, lists, and the focus style of 111 controls"
+    ],
+    "persona": [
+      "colour as the only difference, and words that point by colour or place",
+      "400% zoom (320 × 256 px)",
+      "wider letter, word and line spacing",
+      "size and distance of targets on a 375 px phone",
+      "what still moves after asking for less motion",
+      "the pixels behind 165 pieces of text",
+      "117 real presses of Tab, all the way round",
+      "“Sign Up” after 9 presses"
+    ]
+  }
+}

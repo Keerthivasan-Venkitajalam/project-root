@@ -1,10 +1,12 @@
 // node sound.mjs <out.wav>
-// A waltz for a small house, and every noise in it, worked out from the same clock as the picture. No samples.
-// The tempo is the metronome's: 90 beats a minute, so its ticks are part of the music before anybody sees it.
+// The music of the lab, and every noise in it, worked out from the same clock as the picture. No samples.
+// 96 beats a minute, four chords. Every reviewer has an instrument: Aesthetic glass, Flow a plucked string, Accessibility a low reed, Persona a felt piano.
+// Alone they play their own line. When two disagree they are a semitone apart until one gives in. At the list all four play at once, and it fits.
 import { writeFileSync } from 'node:fs';
-import { LATE, LENGTH, SCENES } from './lines.mjs';
+import { LENGTH, SCENES } from './lines.mjs';
+import { STOPCOUNT, pressAt, RINGTIME } from './times.mjs';
 
-const RATE = 48000, N = Math.round((LENGTH + 0.5) * RATE), TAU = Math.PI * 2, BEAT = 2 / 3;
+const RATE = 48000, N = Math.round((LENGTH + 0.5) * RATE), TAU = Math.PI * 2, BEAT = 0.625, BAR = 2.5;
 const dry = [new Float32Array(N), new Float32Array(N)], wet = new Float32Array(N);
 let seed = 7; const noise = () => (seed = (seed * 16807) % 2147483647) / 1073741823.5 - 1;
 const S = Object.fromEntries(SCENES.map((s) => [s.id, s.start])), hz = (m) => 440 * 2 ** ((m - 69) / 12);
@@ -18,77 +20,51 @@ const bell = (at, m, loud = 0.1, pan = 0.15) => { const f = hz(m), e = Math.max(
 const felt = (at, m, loud = 0.08, long = 1.6, pan = -0.15) => { const f = hz(m); put(at, long, loud, (t) => { let v = 0; for (let k = 1; k < 7; k++) v += (Math.sin(TAU * f * k * Math.sqrt(1 + 0.0004 * k * k) * t) * Math.exp(-t * (1.5 + k * 1.3))) / k ** 1.7; return v * (1 - Math.exp(-t * 260)); }, pan, 0.35); };
 function pluck(at, m, loud = 0.2, pan = -0.05, dull = 0.5, stay = 0.994) { const p = Math.round(RATE / hz(m)), q = new Float32Array(p); let y = 0; for (let i = 0; i < p; i++) { y += 0.35 * (noise() - y); q[i] = y; } let i = 0; put(at, 1.3, loud, () => { const j = (i + 1) % p, v = q[i]; q[i] = stay * ((1 - dull) * q[i] + dull * q[j]); i = j; return v * 2.2; }, pan, 0.2); }
 const reed = (at, m, long, loud = 0.05, pan = 0.3) => { const f = hz(m); let ph = 0; put(at, long + 0.12, loud, (t) => { ph += (TAU * f * (1 + 0.004 * Math.sin(TAU * 5.2 * t) * Math.min(1, t * 2))) / RATE; const e = Math.min(1, t * 14) * Math.min(1, (long + 0.1 - t) * 12); return e * (Math.sin(ph) + 0.42 * Math.sin(3 * ph) + 0.16 * Math.sin(5 * ph) + 0.03 * noise()); }, pan, 0.4); };
-// ---- the waltz: bars of three beats, two seconds each
-const CH = { F: [41, 57, 60, 65], Dm: [38, 57, 62, 65], Bb: [34, 58, 62, 65], C: [36, 58, 60, 64], Am: [45, 57, 60, 64], Gm: [43, 58, 62, 67], A: [45, 57, 61, 64] };
-const A = { bars: ['F', 'Dm', 'Bb', 'C', 'F', 'Am', 'Gm', 'F'], tune: [[[0, 69], [1, 72], [2, 77]], [[0, 76], [1.5, 74], [2, 72]], [[0, 74], [1, 70], [2, 74]], [[0, 72], [2, 67]], [[0, 69], [1, 72], [2, 77]], [[0, 79], [1, 76], [2, 72]], [[0, 74], [1, 72], [1.5, 70], [2, 67]], [[0, 65]]] };
-const B = { bars: ['Dm', 'Gm', 'A', 'Dm', 'Bb', 'F', 'A', 'Dm'], tune: [[[0, 74], [1, 77], [2, 74]], [[0, 79], [1, 77], [2, 74]], [[0, 73], [1, 76], [2, 79]], [[0, 77], [2, 74]], [[0, 74], [1, 70], [2, 74]], [[0, 72], [1, 69], [2, 72]], [[0, 73], [1, 76], [1.5, 73], [2, 69]], [[0, 74]]] };
-/** Plays bars from `from` until `to`. Which instruments play is up to the scene. */
-function waltz(T, from, to, { bass = 0.2, chords = 0.05, lead = 'bell', loud = 0.085, up = 0, shift = 0 }) {
-  for (let bar = Math.ceil(from / 2 - 0.001); bar * 2 < to - 0.2; bar++) {
-    const at = bar * 2, i = (bar + shift) % 8, c = CH[T.bars[i]];
-    if (bass) pluck(at, c[0] < 38 ? c[0] + 12 : c[0], bass);
-    if (chords) for (const b of [1, 2]) if (at + b * BEAT < to) for (const n of c.slice(1)) felt(at + b * BEAT, n, chords, 0.7);
-    for (const [b, n] of T.tune[i]) { const t = at + b * BEAT; if (t >= to - 0.15 || !lead) continue; if (lead === 'bell') bell(t, n + 12 + up, loud); else if (lead === 'reed') reed(t, n + up, b === 0 && T.tune[i].length === 1 ? 1.6 : 0.52, loud * 0.62); else if (lead === 'pluck') pluck(t, n + up, loud * 2.6, 0.25, 0.42, 0.996); else felt(t, n + up, loud * 1.35, 1.8, 0.1); }
-  }
-}
-const P = Object.fromEntries(SCENES.map((x) => [x.id, x.start + (x.gag ?? 0)])), beat = (t) => Math.round(t / BEAT) * BEAT, bar = (t) => Math.ceil(t / 2 - 0.001);
-/** A tune for one room. When the real page fills the picture, a second voice joins in the same place of the tune. */
-const room = (T, id, next, how, second) => { const from = S[id] + 0.6, to = S[next] - 0.3; waltz(T, from, to, how); if (second) waltz(T, P[id], to, { bass: 0, chords: 0, shift: bar(P[id]) - bar(from), ...second }); };
-// Evening: only the tune, far apart. Then everybody joins.
-waltz(A, 0, S.four - 0.1, { bass: 0, chords: 0, loud: 0.07 }); for (const [t, n] of [[2, 41], [4, 38], [6, 34], [8, 36]]) felt(t, n + 12, 0.07, 2.6);
-waltz(A, S.four + 0.6, S.hall - 0.6, { lead: 'reed', loud: 0.1 });
-room(B, 'hall', 'home', { lead: 'pluck', chords: 0.035 }, { lead: 'bell', loud: 0.05 });
-room(A, 'home', 'about', { bass: 0, chords: 0.03, lead: 'bell', loud: 0.07 }, { lead: 'felt', bass: 0.15, loud: 0.05 });
-room(B, 'about', 'projects', { lead: 'reed', chords: 0.035 }, { lead: 'pluck', loud: 0.06 });
-room(A, 'projects', 'feats', { lead: 'pluck', chords: 0.045 }, { lead: 'reed', loud: 0.075 });
-room(B, 'feats', 'resume', { lead: 'felt', chords: 0.03, loud: 0.075 }, { lead: 'bell', loud: 0.05 });
-// Then the music goes and the ticking stays. It was the ticking all along.
-waltz(A, S.notes + 0.2, S.limit - 0.2, { chords: 0.055, bass: 0.23 }); waltz(A, S.notes + 4, S.limit - 0.2, { lead: 'reed', chords: 0, bass: 0, shift: bar(S.notes + 4) - bar(S.notes + 0.2), loud: 0.07 });
-[41, 45, 48, 50, 48].forEach((n, i) => pluck(beat(S.limit + 0.8) + i * 2 * BEAT, n, 0.2));
-const LAST = beat(S.end + 5.5); waltz(A, S.end + 0.6, LAST - 0.1, { chords: 0.05, loud: 0.09 });
-for (const [i, n] of [41, 53, 57, 60, 65, 69, 72, 77].entries()) { felt(LAST + i * 0.055, n, 0.075, 3.2); if (n > 64) bell(LAST + i * 0.055, n + 12, 0.055); }
+// ---- a pad: slow, wide, under everything
+const pad = (at, notes, long, loud = 0.02) => { for (const [i, m] of notes.entries()) for (const d of [-0.07, 0.07]) { const f = hz(m + d); put(at, long + 0.8, loud, (t) => { const e = Math.min(1, t / 0.9) * Math.min(1, (long + 0.8 - t) / 0.8); return e * (Math.sin(TAU * f * t) + 0.3 * Math.sin(TAU * 2 * f * t + 0.6 * Math.sin(t * 1.3)) + 0.1 * Math.sin(TAU * 3 * f * t)); }, d * 9 * (i % 2 ? 1 : -1), 0.5); } };
+const sub = (at, m, long, loud = 0.15) => { const f = hz(m); put(at, long, loud, (t) => Math.min(1, t * 30) * Math.exp(-t * 0.9) * (Math.sin(TAU * f * t) + 0.25 * Math.sin(TAU * 2 * f * t)), 0, 0.08); };
+// ---- four chords, a bar each: D minor, B flat, F, C
+const CH = [{ b: 38, n: [57, 62, 65, 69] }, { b: 34, n: [58, 62, 65, 69] }, { b: 41, n: [57, 60, 65, 67] }, { b: 36, n: [55, 60, 64, 67] }];
+const bars = (id, from = 0, to = 99) => { const s = SCENES.find((x) => x.id === id); return Array.from({ length: s.bars }, (_, i) => [s.start + i * BAR, CH[i % 4], i]).filter(([, , i]) => i >= from && i < to); };
+const LINE = {
+  aesthetic: (t, c, i, v = 1) => [0, 2, 1, 3, 2, 1, 3, 2].forEach((k, j) => bell(t + j * BEAT * 0.5, c.n[k] + 12 + (j === 4 ? 12 : 0), 0.055 * v * (j % 4 ? 0.7 : 1), -0.35 + j * 0.1)),
+  flow: (t, c, i, v = 1) => [0, 0.75, 1.5, 2, 2.75, 3.5].forEach((b, j) => pluck(t + b * BEAT, [c.b + 12, c.n[0], c.n[2], c.b + 24, c.n[1], c.n[3]][j], 0.17 * v, 0.35, 0.45, 0.996)),
+  access: (t, c, i, v = 1) => { const m = [[62, 65], [62, 58], [60, 57], [55, 60]][i % 4]; reed(t, m[0], 1.15, 0.05 * v, -0.3); reed(t + 2 * BEAT, m[1], 1.05, 0.045 * v, -0.3); },
+  persona: (t, c, i, v = 1) => { const m = [[74, 77, 76, 72], [74, 70, 72, 74], [72, 69, 72, 77], [76, 74, 72, 67]][i % 4]; m.forEach((n, j) => felt(t + j * BEAT, n, 0.075 * v, 1.9, 0.12)); felt(t, c.b + 12, 0.06 * v, 2.4, -0.2); },
+};
+const beds = (id, loud = 0.016, low = 0.13, from = 0, to = 99) => { for (const [t, c] of bars(id, from, to)) { pad(t, c.n.slice(0, 3), BAR, loud); if (low) sub(t, c.b < 36 ? c.b + 12 : c.b, 2.4, low); } };
+beds('page', 0.018, 0.1); for (const [t, c, i] of bars('page')) if (i) LINE.persona(t, c, i, 0.5);
+beds('layers'); bars('layers').forEach(([t, c, i]) => { if (i >= 1) LINE.aesthetic(t, c, i, 0.75); if (i >= 2) LINE.flow(t, c, i, 0.7); if (i >= 3) LINE.access(t, c, i, 0.8); });
+beds('aesthetic', 0.012, 0.1); for (const [t, c, i] of bars('aesthetic')) LINE.aesthetic(t, c, i);
+beds('flow', 0.012, 0); for (const [t, c, i] of bars('flow')) LINE.flow(t, c, i, 1.15);
+beds('access', 0.02, 0.07, 0, 5); for (const [t, c, i] of bars('access', 0, 5)) LINE.access(t, c, i, 1.15); for (const [t] of bars('access', 5)) sub(t, 38, 2.4, 0.13); for (const [t, c, i] of bars('access', 7)) LINE.access(t, c, i, 0.8);
+beds('persona', 0.012, 0.1); for (const [t, c, i] of bars('persona')) LINE.persona(t, c, i);
+// The disagreement: the reed holds a note, the piano sits a semitone above it. After the eighth ring the reed moves up.
+for (const [t, , i] of bars('compare', 0, 6)) { reed(t + 0.05, 62, 1.9, 0.05, -0.35); felt(t + BEAT, 75, 0.075, 1.4, 0.35); felt(t + 2 * BEAT, 75, 0.06, 1.4, 0.35); sub(t, i % 2 ? 34 + 12 : 38, 2.3, 0.1); }
+beds('compare', 0.02, 0.13, 6); for (const [t, c, i] of bars('compare', 6)) { LINE.access(t, c, i); LINE.persona(t, c, i, 0.8); }
+beds('pages', 0.024, 0.15); for (const [t, c, i] of bars('pages')) { LINE.flow(t, c, i, 0.8); LINE.persona(t, c, i, 0.7); }
+beds('list', 0.018, 0.16); for (const [t, c, i] of bars('list')) for (const k in LINE) LINE[k](t, c, i, k === 'access' ? 0.85 : 0.8);
+beds('end', 0.016, 0.1, 0, 2); for (const [t, c, i] of bars('end', 0, 2)) { LINE.persona(t, c, i, 0.6); LINE.aesthetic(t, c, i, 0.5); }
+{ const t = S.end + 5; pad(t, [50, 57, 62, 65, 69], 6.2, 0.017); sub(t, 38, 5, 0.18); [62, 65, 69, 74].forEach((n, i) => { felt(t + 0.15 * i, n, 0.07, 3.5); bell(t + 0.8 + i * 0.16, n + 12, 0.05, -0.4 + i * 0.27); }); }
 
 // ---- noises
-const wood = (at, loud = 0.12, f = 300, pan = 0) => put(at, 0.14, loud, (t) => Math.exp(-t * 48) * Math.sin(TAU * f * t * (1 + 0.5 * Math.exp(-t * 90))) + 0.4 * noise() * Math.exp(-t * 240), pan, 0.3);
-const thud = (at, loud = 0.35, pan = 0, f = 92) => put(at, 0.32, loud, (t) => Math.exp(-t * 17) * Math.sin(TAU * f * t * (1 + 0.8 * Math.exp(-t * 50))) + 0.35 * noise() * Math.exp(-t * 85), pan, 0.35);
-const lamp = (at, pan = 0, loud = 0.12) => { put(at, 0.03, loud, (t) => noise() * Math.exp(-t * 420) + Math.sin(TAU * 2300 * t) * Math.exp(-t * 360), pan, 0.3); put(at + 0.035, 0.03, loud * 0.6, (t) => noise() * Math.exp(-t * 500), pan, 0.3); };
-const click = (at, pan = 0) => { put(at, 0.03, 0.3, (t) => noise() * Math.exp(-t * 330) + 0.7 * Math.sin(TAU * 1500 * t) * Math.exp(-t * 240), pan, 0.15); put(at + 0.085, 0.03, 0.2, (t) => noise() * Math.exp(-t * 380) + 0.7 * Math.sin(TAU * 1900 * t) * Math.exp(-t * 300), pan, 0.15); };
-const creak = (at, long, loud = 0.035, f0 = 210, f1 = 330, pan = 0) => { let ph = 0, y = 0; put(at, long, loud, (t) => { const k = t / long, f = f0 + (f1 - f0) * k + 22 * Math.sin(t * 31) + 9 * Math.sin(t * 77); ph += f / RATE; const slip = ph % 1 < 0.13 ? 1 : -0.13; y += 0.28 * (slip * (0.6 + 0.4 * Math.sin(t * 19)) - y); return y * 2.4 * Math.sin(Math.PI * k) ** 0.6; }, pan, 0.5); };
-const swish = (at, long = 0.3, loud = 0.1, pan = 0) => { let a = 0, b = 0; put(at, long, loud, (t) => { const k = t / long, g = 0.1 + 0.4 * k; const x = noise(); a += g * (x - a); b += 0.04 * (a - b); return (a - b) * Math.sin(Math.PI * k) ** 1.4 * 1.8; }, pan, 0.3); };
-const slap = (at, pan = 0) => { swish(at, 0.3, 0.16, pan); wood(at + 0.29, 0.2, 170, pan); put(at + 0.29, 0.06, 0.16, (t) => noise() * Math.exp(-t * 95), pan, 0.25); };
-const jingle = (at, pan = 0.3) => { for (const [i, f] of [3150, 4210, 2690, 5030, 3620].entries()) put(at + i * 0.045 + 0.02 * noise(), 0.3, 0.035, (t) => Math.exp(-t * 19) * (Math.sin(TAU * f * t) + 0.5 * Math.sin(TAU * f * 1.47 * t)), pan, 0.5); wood(at, 0.1, 420, pan); };
-const steps = (from, to, every, pan, f = 300, loud = 0.09) => { const n = Math.max(1, Math.round((to - from) / every)); for (let i = 1; i <= n; i++) wood(from + (i * (to - from)) / n, loud, f * (i % 2 ? 1 : 1.1), pan); };
-const blip = (at, f, pan = 0) => put(at, 0.13, 0.05, (t) => Math.sin(TAU * f * t) * Math.exp(-t * 18), pan, 0.4);
-
-for (let i = 0; i < 7; i++) lamp(0.5 + i * 0.38, [0.3, -0.1, -0.1, 0.5, 0.2, 0.5, 0.2][i], 0.07);
-swish(4.5, 2.1, 0.05, 0.3); click(7.0, 0.15); creak(7.15, 0.9, 0.035, 240, 330, 0.15);
-{ const t = S.four; for (let i = 0; i < 4; i++) { steps(t, t + 0.9 + i * 0.35, 0.3, -0.5 + i * 0.25, 260 + i * 30, 0.08); bell(t + [3, 4, 5.1, 6][i], [81, 84, 88, 93][i], 0.06, -0.4 + i * 0.27); } creak(t + 7.6, 2.8, 0.05, 120, 210, -0.3); creak(t + 7.7, 2.7, 0.04, 140, 240, 0.4); thud(t + 10.6, 0.25); }
-{ const t = S.hall; lamp(t + 0.1); for (let i = 0; i < 5; i++) { const p = -0.55 + i * 0.25; steps(t + (i ? 0.5 + i * 0.86 + 0.14 : 0), t + 1.0 + i * 0.86, 0.28, p); thud(t + 1.3 + i * 0.86, 0.3, p, 130); } swish(t + 5.2, 1.1, 0.07); click(t + 6.42); creak(t + 6.6, 0.8, 0.03, 260, 380); bell(t + 6.9, 84, 0.07); bell(t + 7.02, 88, 0.06); }
-{ const t = S.home; swish(t, 0.9, 0.06); lamp(t + 0.35, 0.3); steps(t + 0.9, t + 1.9, 0.33, 0.4); for (const a of [2.6, 3.4, 4.2]) { jingle(t + a + 0.2); wood(t + a + 0.42, 0.14, 240, 0.4); } }
-{ const t = S.about; swish(t, 0.9, 0.06); lamp(t + 0.35, -0.4); steps(t + 0.4, t + 1.9, 0.36, -0.4); for (const a of [2.9, 4.2]) [330, 392, 294].forEach((f, i) => blip(t + a + i * 0.12, f, -0.3)); creak(t + 5.7, 0.6, 0.03, 420, 620, -0.1); wood(t + 6.4, 0.12, 500, -0.1); }
-{ const t = S.projects; swish(t, 0.9, 0.06); lamp(t + 0.35, -0.4); steps(t + 0.4, t + 1.8, 0.36, -0.2); creak(t + 2.0, 2.0, 0.045, 160, 420, -0.4); [3.55, 3.77, 3.99].forEach((a, i) => { put(t + a, 0.05, 0.13, (x) => noise() * Math.exp(-x * 160), -0.2, 0.2); wood(t + a + [0.57, 0.42, 0.24][i], 0.15, 520 + i * 90, -0.15); }); }
-{ const t = S.feats; swish(t, 0.9, 0.06); lamp(t + 0.35, 0.4); steps(t + 0.4, t + 1.5, 0.25, 0.2); steps(t + 2.5, t + 3.4, 0.25, 0.5); steps(t + 3.9, t + 4.6, 0.25, 0.4); steps(t + 5.0, t + 5.4, 0.25, 0.45); [2.0, 3.5, 4.7, 5.5].forEach((a) => bell(t + a, 79, 0.035, 0.4)); }
-{ const t = S.resume; swish(t, 0.9, 0.06); lamp(t + 0.35, -0.3); }
-for (let k = 0; k * BEAT < LENGTH; k++) { const t = k * BEAT; if (t < S.resume + 0.2 || t > S.terminal - 0.1) continue; const e = Math.min(1, 0.45 + (t - S.resume) / 3); put(t, 0.08, 0.34 * e, (x) => Math.exp(-x * 75) * Math.sin(TAU * (k % 2 ? 1180 : 960) * x) + 0.35 * noise() * Math.exp(-x * 420), -0.25, 0.4); }
-{ const t = S.terminal; swish(t, 0.9, 0.06); lamp(t + 0.35, 0.4); steps(t + 0.4, t + 1.3, 0.36, 0.4); let a = 1.7; for (let i = 0; i < 12; i++) { put(t + a, 0.04, 0.2, (x) => noise() * Math.exp(-x * 210) + 0.5 * Math.sin(TAU * 240 * x) * Math.exp(-x * 120), 0.4, 0.15); thud(t + a + 0.16, 0.34 + i * 0.012, 0.45, 104); put(t + a + 0.22, 0.1, 0.05, (x) => noise() * Math.exp(-x * 26), 0.2, 0.3); a += 0.72 + (0.36 - 0.72) * (i / 11); }
-  steps(t + 7.9, t + 8.8, 0.36, 0.4); for (const m of [38, 45]) { const f = hz(m); put(t + 0.3, 19, 0.03, (x) => Math.min(1, x / 2, (19 - x) / 1.6) * (Math.sin(TAU * f * x) + 0.35 * Math.sin(TAU * f * 2.003 * x) + 0.12 * Math.sin(TAU * f * 3 * x)) * (0.85 + 0.15 * Math.sin(x * 1.7)), 0, 0.3); } bell(t + 10.6, 74, 0.05); bell(t + 11.2, 73, 0.05); }
-{ const t = S.notes; for (let i = 0; i < 7; i++) { wood(t + 1.13 + i * 0.36, 0.17, 210 + i * 12, [-0.1, 0.4, -0.3, 0, 0.4, -0.1, 0.2][i]); bell(t + 1.15 + i * 0.36, [77, 79, 81, 82, 84, 86, 89][i], 0.045); } }
-{ const t = S.limit; lamp(t + 0.05, -0.3); swish(t + 0.6, 0.4, 0.05, -0.3); creak(t + 3.6, 0.5, 0.025, 500, 700, -0.4); wood(t + 4.2, 0.12, 620, -0.4); bell(t + 5.2, 89, 0.07); }
-{ const t = S.end; creak(t + 0.2, 2.3, 0.045, 200, 110); thud(t + 2.55, 0.42); for (let i = 0; i < 4; i++) wood(t + 4.0 + i * 0.16, 0.13, 260 + i * 40, -0.3 + i * 0.2); }
-
-// ---- the real pages: off the wall, read, marked, noted, back on the wall. The times are those of overlay.mjs.
-const pop = (at, pan = 0, f = 640) => { put(at, 0.09, 0.1, (t) => Math.sin(TAU * f * t * (1 + 1.2 * Math.exp(-t * 60))) * Math.exp(-t * 42), pan, 0.25); };
-const tap = (at, loud = 0.2) => { put(at, 0.05, loud, (x) => noise() * Math.exp(-x * 210) + 0.5 * Math.sin(TAU * 240 * x) * Math.exp(-x * 120), 0.2, 0.15); };
-const paper = (from, to) => { swish(from, to - from, 0.045); for (let t = from + 0.2; t < to - 0.15; t += 0.13) wood(t, 0.022, 900, 0.3); };
-const NOTE = { hall: 7.3, home: 4.5, about: 6.7, projects: 7.7, feats: 7.9, resume: 5.2, terminal: 6.5 };
-for (const [id, at] of Object.entries(NOTE)) { const s = SCENES.find((x) => x.id === id), t = P[id]; swish(t, 0.85, 0.13); thud(t + 0.72, 0.16, 0, 120); slap(t + at + (LATE[id] ?? 0) - 0.12, 0.35); swish(t + s.page - 0.62, 0.6, 0.11); thud(t + s.page - 0.04, 0.16, 0, 150); }
-{ const t = P.hall + LATE.hall; paper(P.hall + 1.3, P.hall + 3.3); paper(P.hall + 3.8, P.hall + 5.9); for (let i = 0; i < 5; i++) pop(t + 4 + i * 0.13, -0.2, 560 + i * 60); tap(t + 4.65, 0.3); pop(t + 4.8, 0.3, 420); click(t + 5.95, -0.1); swish(t + 6.0, 0.35, 0.09); bell(t + 6.25, 84, 0.06); bell(t + 6.37, 88, 0.05); }
-{ const t = P.home; for (let i = 0; i < 16; i++) tap(t + 1.15 + i * 0.072, 0.07); for (const a of [2.7, 3.5]) { swish(t + a, 0.3, 0.07); jingle(t + a + 0.36, 0.1); wood(t + a + 0.4, 0.15, 240); } }
-{ const t = P.about + LATE.about; paper(P.about + 1.2, P.about + 3.1); paper(P.about + 3.6, P.about + 5.5); swish(t + 4.0, 0.9, 0.09); pop(t + 5.75, -0.2); pop(t + 5.95, -0.2, 520); pop(t + 6.35, -0.2, 390); }
-{ const t = P.projects + LATE.projects; paper(P.projects + 1.2, P.projects + 4.1); for (let i = 0; i < 4; i++) pop(t + 3.45 + i * 0.2, 0.3, 480 * 1.25 ** i); paper(t + 4.5, t + 5.9); pop(t + 5.95, -0.1, 420); pop(t + 6.35, 0.2, 370); }
-{ const t = P.feats; const rows = [3, 3, 3, 2]; rows.forEach((n, r) => { paper(t + (r ? 1.4 + r * 1.35 : 1.1), t + 2.1 + r * 1.35); for (let i = 0; i < n; i++) bell(t + 2.2 + r * 1.35 + i * 0.24, 79, 0.045, -0.3 + i * 0.3); }); }
-{ const t = P.resume; pop(t + 1.35); [2.4, 2.65, 3.0, 3.35].forEach((a) => pop(t + a, -0.2, 380)); }
-{ const t = P.terminal; pop(t + 1.05); for (let i = 0; i < 12; i++) { tap(t + 1.72 + i * 0.34, 0.26); thud(t + 1.8 + i * 0.34, 0.14 + i * 0.012, 0, 104); } pop(t + 5.75, -0.2, 380); }
+const air = (at, long, loud = 0.09, pan = 0, g0 = 0.05, g1 = 0.4) => { let x = 0, y = 0; put(at, long, loud * 0.5, (t) => { const k = t / long; x += (g0 + (g1 - g0) * k) * (noise() - x); y += 0.03 * (x - y); return (x - y) * Math.sin(Math.PI * k) ** 1.5 * 1.9; }, pan, 0.4); };
+const clack = (at, loud = 0.16, pan = 0, f = 900) => put(at, 0.12, loud, (t) => 0.6 * noise() * Math.exp(-t * 260) + Math.sin(TAU * f * t) * Math.exp(-t * 75) + 0.4 * Math.sin(TAU * f * 2.71 * t) * Math.exp(-t * 110), pan, 0.45);
+const motor = (at, long, loud = 0.03, f0 = 90, f1 = 140, pan = 0) => { let p = 0; put(at, long, loud, (t) => { const k = t / long; p += (f0 + (f1 - f0) * Math.sin(Math.PI * k)) / RATE; return Math.sin(Math.PI * k) ** 0.5 * (Math.sin(TAU * p) + 0.5 * Math.sin(TAU * p * 3) + 0.25 * Math.sin(TAU * p * 7.02) + 0.12 * noise()); }, pan, 0.4); };
+const boom = (at, loud = 0.3) => put(at, 1.6, loud, (t) => Math.exp(-t * 3.4) * Math.sin(TAU * 48 * t * (1 + 0.5 * Math.exp(-t * 18))), 0, 0.5);
+const tick = (at, loud = 0.1, f = 2100, pan = 0) => put(at, 0.03, loud, (t) => noise() * Math.exp(-t * 420) + 0.7 * Math.sin(TAU * f * t) * Math.exp(-t * 260), pan, 0.2);
+boom(0.5, 0.26); clack(0.4, 0.12, -0.3, 420); air(3.6, 4.6, 0.09, 0);
+[1.3, 2.55, 3.8, 5.05].forEach((a, i) => { air(S.layers + a, 1.0, 0.13, -0.3 + i * 0.2); clack(S.layers + a + 1.0, 0.12, -0.3 + i * 0.2, 640 + i * 130); }); air(S.layers + 10.8, 1.5, 0.15); boom(S.layers + 12.3, 0.2);
+motor(S.aesthetic + 0.7, 5.9, 0.028); motor(S.aesthetic + 6.6, 1.8, 0.04, 120, 230); clack(S.aesthetic + 8.4, 0.18, 0.3, 700); for (let i = 0; i < 40; i++) tick(S.aesthetic + 0.8 + i * 0.14, 0.025, 3000, 0.2); bell(S.aesthetic + 9.5, 93, 0.05, 0.3); bell(S.aesthetic + 10, 92, 0.05, 0.3);
+for (let i = 0; i < 97; i++) pluck(S.flow + 1 + (i / 97) * 4, [62, 65, 69, 72, 74, 77, 81][(i * 5) % 7], 0.022, -0.5 + i / 97, 0.4, 0.99);
+air(S.flow + 8, 1.9, 0.12, 0.2); clack(S.flow + 9.95, 0.16, 0.3, 1100); air(S.flow + 12.8, 1.6, 0.12, 0.2); clack(S.flow + 14.4, 0.16, 0.3, 1000);
+motor(S.access + 0.3, 1.5, 0.045, 70, 120); clack(S.access + 1.7, 0.2, 0.2, 380); put(S.access + 1.5, 9, 0.022, (t) => Math.min(1, t, (9 - t) / 2) * (Math.sin(TAU * 100 * t) + 0.6 * Math.sin(TAU * 200 * t) + 0.25 * noise()), 0, 0.2); motor(S.access + 4.6, 2, 0.05, 80, 160);
+[9.7, 11.4].forEach((a) => reed(S.access + a, 69, 0.3, 0.05, 0.2)); boom(S.access + 13.3, 0.32); [16.2, 18.6].forEach((a) => clack(S.access + a, 0.16, 0.2, 520));
+for (let i = 1; i <= STOPCOUNT; i++) { const t = S.persona + pressAt(i); tick(t, i <= 11 ? 0.16 : 0.07, 1500 + (i % 5) * 160, -0.2 + 0.4 * (i % 2)); if (i === 11) { bell(t, 81, 0.09); bell(t + 0.12, 86, 0.08); } } bell(S.persona + 9.6, 86, 0.06); bell(S.persona + 9.75, 89, 0.06);
+air(S.persona + 13.4, 0.9, 0.1, 0.2, 0.3, 0.1); clack(S.persona + 14.3, 0.14, 0.3, 480); air(S.persona + 21.8, 2.2, 0.08, 0, 0.1, 0.6);
+for (let i = 0; i < 8; i++) { tick(S.compare + 1.2 + i * 0.16, 0.12, 700, 0.3); bell(S.compare + RINGTIME[i], [74, 76, 77, 79, 81, 82, 84, 86][i], 0.075, 0.3); tick(S.compare + RINGTIME[i], 0.12, 1900, 0.3); } boom(S.compare + 15, 0.22); air(S.compare + 14.6, 2.2, 0.09);
+for (let i = 0; i < 8; i++) clack(S.pages + 1.9 + i * 0.32, 0.13, (i % 2 ? 1 : -1) * (0.2 + i * 0.09), 360 + i * 20); for (let i = 0; i < 33; i++) tick(S.pages + 3.4 + i * 0.1, 0.05, 2300);
+air(S.list + 1.3, 1.7, 0.13); [1.6, 3.5, 4, 4.5, 6.5, 6.95, 7.4, 7.85, 8.3].forEach((a) => tick(S.list + a, 0.13, 1300, -0.35)); air(S.list + 13.5, 1.5, 0.13); boom(S.list + 14.9, 0.22);
 
 // ---- the room they are all in: eight echoes that feed each other
 const D = [1427, 1777, 2131, 2503, 2969, 3301, 3697, 4099].map((n) => new Float32Array(n)), at8 = D.map(() => 0), low = D.map(() => 0);

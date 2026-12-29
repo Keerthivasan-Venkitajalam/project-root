@@ -1,0 +1,1763 @@
+{
+  "tool": "critwall",
+  "version": "1.0.0",
+  "page": "https://vercel.com/pricing",
+  "title": "Vercel Pricing: Hobby, Pro, and Enterprise plans",
+  "when": "2026-12-29T14:20:04.486Z",
+  "how": "browser",
+  "took": 13781,
+  "findings": [
+    {
+      "id": "hidden-focus-1fhyz",
+      "rule": "hidden-focus",
+      "title": "A control hidden from screen readers still takes focus",
+      "weight": "stops",
+      "who": "people who listen to the page",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "inside aria-hidden=\"true\", and Tab still lands on it",
+      "limit": "hidden from both or from neither",
+      "source": "WCAG 2.2, 4.1.2 https://www.w3.org/WAI/WCAG22/Understanding/name-role-value",
+      "fix": "Remove aria-hidden, or add tabindex=\"-1\".",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div:nth-of-type(5) > div:nth-of-type(2) > a",
+          "html": "<a role=\"link\" href=\"/signup?plan=pro&amp;next=/dashboard\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-track=\"true\" data-track-intent=\"Get Started\" data-zone=\"2d9dc9\" class=\"outline-none m-0 p-0 bor…",
+          "text": "Start a free trial",
+          "rect": {
+            "x": 467,
+            "y": 902,
+            "w": 139.5,
+            "h": 36
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "focus-unseen-0jncy",
+      "rule": "focus-unseen",
+      "title": "Focus that cannot be seen",
+      "weight": "slows",
+      "who": "people who use the keyboard",
+      "by": [
+        "accessibility",
+        "persona"
+      ],
+      "measured": "nothing in its style changes when it takes focus",
+      "limit": "a change you can see",
+      "source": "WCAG 2.2, 2.4.7 https://www.w3.org/WAI/WCAG22/Understanding/focus-visible",
+      "fix": "Add :focus-visible { outline: 3px solid; outline-offset: 2px } and do not remove outlines.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "section:nth-of-type(4) > a",
+          "html": "<a href=\"https://vercel.com/docs/pricing/networking#cdn-requests\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data-z…",
+          "text": "CDN Requests",
+          "rect": {
+            "x": 24.5,
+            "y": 3115,
+            "w": 306.75,
+            "h": 52
+          }
+        },
+        {
+          "selector": "section:nth-of-type(5) > a",
+          "html": "<a href=\"https://vercel.com/docs/pricing/networking#fast-data-transfe…\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" …",
+          "text": "Fast Data Transfer",
+          "rect": {
+            "x": 24.5,
+            "y": 3170,
+            "w": 306.75,
+            "h": 52
+          }
+        },
+        {
+          "selector": "section:nth-of-type(28) > a",
+          "html": "<a href=\"https://vercel.com/docs/pricing/networking#fast-origin-trans…\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" …",
+          "text": "Fast Origin Transfer",
+          "rect": {
+            "x": 24.5,
+            "y": 7341,
+            "w": 306.75,
+            "h": 52
+          }
+        },
+        {
+          "selector": "section:nth-of-type(50) > a",
+          "html": "<a href=\"https://vercel.com/docs/observability\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data-zone=\"null\" class=\"…",
+          "text": "Observability",
+          "rect": {
+            "x": 24.5,
+            "y": 11860,
+            "w": 306.75,
+            "h": 52
+          }
+        },
+        {
+          "selector": "section:nth-of-type(52) > a",
+          "html": "<a href=\"https://vercel.com/docs/speed-insights/limits-and-pricing\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data…",
+          "text": "Speed Insights",
+          "rect": {
+            "x": 24.5,
+            "y": 12288,
+            "w": 306.75,
+            "h": 76
+          }
+        },
+        {
+          "selector": "section:nth-of-type(53) > a",
+          "html": "<a href=\"https://vercel.com/docs/speed-insights/limits-and-pricing\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data…",
+          "text": "Speed Insights Plus Events Add-On",
+          "rect": {
+            "x": 24.5,
+            "y": 12367,
+            "w": 306.75,
+            "h": 76
+          }
+        },
+        {
+          "selector": "section:nth-of-type(54) > a",
+          "html": "<a href=\"https://vercel.com/docs/analytics\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data-zone=\"null\" class=\"curs…",
+          "text": "Web Analytics Events",
+          "rect": {
+            "x": 24.5,
+            "y": 12446,
+            "w": 306.75,
+            "h": 52
+          }
+        },
+        {
+          "selector": "section:nth-of-type(56) > a",
+          "html": "<a href=\"https://vercel.com/docs/logs/runtime\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data-zone=\"null\" class=\"c…",
+          "text": "Runtime Logs",
+          "rect": {
+            "x": 24.5,
+            "y": 12662,
+            "w": 306.75,
+            "h": 76
+          }
+        },
+        {
+          "selector": "section:nth-of-type(57) > a",
+          "html": "<a href=\"https://vercel.com/docs/tracing/configure-tracing\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data-zone=\"n…",
+          "text": "Tracing Spans",
+          "rect": {
+            "x": 24.5,
+            "y": 12741,
+            "w": 306.75,
+            "h": 52
+          }
+        },
+        {
+          "selector": "section:nth-of-type(58) > a",
+          "html": "<a href=\"https://vercel.com/docs/tracing/configure-tracing#retention\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" da…",
+          "text": "Trace Retention",
+          "rect": {
+            "x": 24.5,
+            "y": 12796,
+            "w": 306.75,
+            "h": 52
+          }
+        },
+        {
+          "selector": "section:nth-of-type(59) > a",
+          "html": "<a href=\"https://vercel.com/docs/drains\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data-zone=\"null\" class=\"cursor-…",
+          "text": "Drains Volume",
+          "rect": {
+            "x": 24.5,
+            "y": 12851,
+            "w": 306.75,
+            "h": 52
+          }
+        },
+        {
+          "selector": "section:nth-of-type(64) > a",
+          "html": "<a href=\"https://vercel.com/docs/passport\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data-zone=\"null\" class=\"curso…",
+          "text": "Passport",
+          "rect": {
+            "x": 24.5,
+            "y": 13759,
+            "w": 306.75,
+            "h": 52
+          }
+        },
+        {
+          "selector": "section:nth-of-type(67) > a",
+          "html": "<a href=\"https://vercel.com/docs/connectivity/static-ips\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data-zone=\"nul…",
+          "text": "Static IPs (shared pool)",
+          "rect": {
+            "x": 24.5,
+            "y": 13924,
+            "w": 306.75,
+            "h": 76
+          }
+        },
+        {
+          "selector": "section:nth-of-type(68) > a",
+          "html": "<a href=\"https://vercel.com/docs/connectivity/secure-compute\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data-zone=…",
+          "text": "Secure Compute",
+          "rect": {
+            "x": 24.5,
+            "y": 14003,
+            "w": 306.75,
+            "h": 52
+          }
+        },
+        {
+          "selector": "div:nth-of-type(3) > div:nth-of-type(2) > a",
+          "html": "<a role=\"link\" href=\"/new\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-track=\"true\" data-track-intent=\"Get Started\" data-zone=\"2d9dc9\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underlin…",
+          "text": "Sign up for free",
+          "rect": {
+            "x": 417.34375,
+            "y": 14798,
+            "w": 137.5625,
+            "h": 36
+          }
+        },
+        {
+          "selector": "div:nth-of-type(3) > div:nth-of-type(3) > a",
+          "html": "<a role=\"link\" href=\"/signup?plan=pro&amp;next=/dashboard\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-track=\"true\" data-track-intent=\"Get Started\" data-zone=\"2d9dc9\" class=\"outline-none m-0 p-0 bor…",
+          "text": "Start a free Pro trial",
+          "rect": {
+            "x": 711.296875,
+            "y": 14798,
+            "w": 165.15625,
+            "h": 36
+          }
+        },
+        {
+          "selector": "section:nth-of-type(3) > div > div > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(4) > a",
+          "html": "<a role=\"link\" href=\"https://vercel.com/contact/sales\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-track=\"true\" data-track-intent=\"Contact Sales\" data-zone=\"null\" class=\"outline-none m-0 p-0 border-…",
+          "text": "Contact Sales",
+          "rect": {
+            "x": 1037.59375,
+            "y": 14798,
+            "w": 128.0625,
+            "h": 36
+          }
+        },
+        {
+          "selector": "#pricing-faq > details:nth-of-type(1) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "01 What currency are Vercel prices shown in, and do they include taxes?",
+          "rect": {
+            "x": 547.328125,
+            "y": 15114,
+            "w": 708.65625,
+            "h": 100
+          }
+        },
+        {
+          "selector": "details:nth-of-type(2) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "02 Which Vercel plan is right for me?",
+          "rect": {
+            "x": 547.328125,
+            "y": 15350.375,
+            "w": 708.65625,
+            "h": 68
+          }
+        },
+        {
+          "selector": "details:nth-of-type(3) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "03 Do you offer custom invoicing?",
+          "rect": {
+            "x": 547.328125,
+            "y": 15418.375,
+            "w": 708.65625,
+            "h": 68
+          }
+        },
+        {
+          "selector": "details:nth-of-type(4) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "04 What are the limits for each plan?",
+          "rect": {
+            "x": 547.328125,
+            "y": 15486.375,
+            "w": 708.65625,
+            "h": 68
+          }
+        },
+        {
+          "selector": "details:nth-of-type(5) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "05 I went over my included credit. What can I do?",
+          "rect": {
+            "x": 547.328125,
+            "y": 15554.375,
+            "w": 708.65625,
+            "h": 68
+          }
+        },
+        {
+          "selector": "details:nth-of-type(6) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "06 Can I buy additional usage?",
+          "rect": {
+            "x": 547.328125,
+            "y": 15622.375,
+            "w": 708.65625,
+            "h": 68
+          }
+        },
+        {
+          "selector": "details:nth-of-type(7) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "07 I have a Hobby account, how do I upgrade to a paid plan?",
+          "rect": {
+            "x": 547.328125,
+            "y": 15690.375,
+            "w": 708.65625,
+            "h": 68
+          }
+        },
+        {
+          "selector": "details:nth-of-type(8) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "08 Is there a limit to how many teams I can have?",
+          "rect": {
+            "x": 547.328125,
+            "y": 15758.375,
+            "w": 708.65625,
+            "h": 68
+          }
+        },
+        {
+          "selector": "details:nth-of-type(9) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "09 How does Vercel calculate usage?",
+          "rect": {
+            "x": 547.328125,
+            "y": 15826.375,
+            "w": 708.65625,
+            "h": 68
+          }
+        },
+        {
+          "selector": "details:nth-of-type(10) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "10 I want to transfer a domain name to Vercel. Is there a fee?",
+          "rect": {
+            "x": 547.328125,
+            "y": 15894.375,
+            "w": 708.65625,
+            "h": 68
+          }
+        },
+        {
+          "selector": "details:nth-of-type(11) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "11 Do cached responses affect usage?",
+          "rect": {
+            "x": 547.328125,
+            "y": 15962.375,
+            "w": 708.65625,
+            "h": 68
+          }
+        },
+        {
+          "selector": "details:nth-of-type(12) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "12 How can I manage my spend?",
+          "rect": {
+            "x": 547.328125,
+            "y": 16030.375,
+            "w": 708.65625,
+            "h": 68
+          }
+        },
+        {
+          "selector": "details:nth-of-type(13) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "13 What can I spend my included usage credit on?",
+          "rect": {
+            "x": 547.328125,
+            "y": 16098.375,
+            "w": 708.65625,
+            "h": 68
+          }
+        },
+        {
+          "selector": "details:nth-of-type(14) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "14 What is Flat Rate CDN?",
+          "rect": {
+            "x": 547.328125,
+            "y": 16166.375,
+            "w": 708.65625,
+            "h": 68
+          }
+        },
+        {
+          "selector": "div:nth-of-type(3) > section > div > div > a:nth-of-type(1)",
+          "html": "<a role=\"link\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-cdp-track=\"{&quot;event&quot;:&quot;pre_footer_cta_clicked&quot;}\" data-zone=\"same\" class=\"outline-none m-0 p-0 border-0 align-baseline no-…",
+          "text": "Talk to sales",
+          "rect": {
+            "x": 959.421875,
+            "y": 16500.375,
+            "w": 118.265625,
+            "h": 36
+          }
+        },
+        {
+          "selector": "div:nth-of-type(3) > section > div > div > a:nth-of-type(2)",
+          "html": "<a role=\"link\" href=\"/signup\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-cdp-track=\"{&quot;event&quot;:&quot;pre_footer_cta_clicked&quot;}\" data-zone=\"2d9dc9\" class=\"outline-none m-0 p-0 border-0 a…",
+          "text": "Get started for free",
+          "rect": {
+            "x": 1093.6875,
+            "y": 16500.375,
+            "w": 162.296875,
+            "h": 36
+          }
+        }
+      ],
+      "opinions": [
+        {
+          "by": "persona",
+          "verdict": "confirms",
+          "how": "pressed Tab and compared pictures",
+          "measured": "0 pixels change when Tab lands on it (and 1 more)"
+        }
+      ]
+    },
+    {
+      "id": "contrast-1es0z",
+      "rule": "contrast",
+      "title": "Text too close in colour to what is behind it",
+      "weight": "slows",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "accessibility",
+        "persona"
+      ],
+      "measured": "3.23:1, #8f8f8f on #ffffff, 14 px",
+      "limit": "4.5:1",
+      "source": "WCAG 2.2, 1.4.3 https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
+      "fix": "#757575 on the same background gives 4.6:1.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "span:nth-of-type(2) > s",
+          "html": "<s class=\"text-gray-700\"></s>",
+          "text": "Regular price $25",
+          "rect": {
+            "x": 570.421875,
+            "y": 489,
+            "w": 25.21875,
+            "h": 20
+          }
+        },
+        {
+          "selector": "section:nth-of-type(15) > div:nth-of-type(3) > div > p:nth-of-type(2)",
+          "html": "<p class=\"text-center text-copy-14 text-gray-700\"></p>",
+          "text": "$50 / month per 25K redirects",
+          "rect": {
+            "x": 695.5625,
+            "y": 5137,
+            "w": 195.609375,
+            "h": 20
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 14 px"
+        },
+        {
+          "selector": "div:nth-of-type(7) > div > p:nth-of-type(2)",
+          "html": "<p class=\"text-center text-copy-14 text-gray-700\"></p>",
+          "text": "then $250 per additional project",
+          "rect": {
+            "x": 690,
+            "y": 5911,
+            "w": 206.734375,
+            "h": 20
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 14 px"
+        },
+        {
+          "selector": "section:nth-of-type(36) > div:nth-of-type(3) > div > p:nth-of-type(2)",
+          "html": "<p class=\"text-center text-copy-14 text-gray-700\"></p>",
+          "text": "+ pass-through token cost",
+          "rect": {
+            "x": 708.96875,
+            "y": 8348,
+            "w": 168.8125,
+            "h": 20
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 14 px"
+        },
+        {
+          "selector": "div:nth-of-type(31) > div > p:nth-of-type(2)",
+          "html": "<p class=\"text-center text-copy-14 text-gray-700\"></p>",
+          "text": "then $250 for unlimited overrides",
+          "rect": {
+            "x": 686.125,
+            "y": 11453,
+            "w": 214.5,
+            "h": 20
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 14 px"
+        },
+        {
+          "selector": "div:nth-of-type(32) > div > p:nth-of-type(2)",
+          "html": "<p class=\"text-center text-copy-14 text-gray-700\"></p>",
+          "text": "then $250 for unlimited overrides",
+          "rect": {
+            "x": 993.875,
+            "y": 11453,
+            "w": 214.5,
+            "h": 20
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 14 px"
+        },
+        {
+          "selector": "details:nth-of-type(7) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "",
+          "rect": {
+            "x": 606.765625,
+            "y": 15708.375,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        },
+        {
+          "selector": "details:nth-of-type(8) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "",
+          "rect": {
+            "x": 606.765625,
+            "y": 15776.375,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        },
+        {
+          "selector": "details:nth-of-type(9) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "",
+          "rect": {
+            "x": 606.765625,
+            "y": 15844.375,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        },
+        {
+          "selector": "details:nth-of-type(10) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "",
+          "rect": {
+            "x": 606.765625,
+            "y": 15912.375,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        },
+        {
+          "selector": "details:nth-of-type(11) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "",
+          "rect": {
+            "x": 606.765625,
+            "y": 15980.375,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        },
+        {
+          "selector": "details:nth-of-type(12) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "",
+          "rect": {
+            "x": 606.765625,
+            "y": 16048.375,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        },
+        {
+          "selector": "details:nth-of-type(13) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "",
+          "rect": {
+            "x": 606.765625,
+            "y": 16116.375,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        },
+        {
+          "selector": "details:nth-of-type(14) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "",
+          "rect": {
+            "x": 606.765625,
+            "y": 16184.375,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        },
+        {
+          "selector": "#input-_R_19diav5ubsl5tr9abqpfivb_",
+          "html": "<input aria-label=\"Search\" placeholder=\"Search feature…\" aria-invalid=\"false\" autocapitalize=\"none\" autocomplete=\"off\" autocorrect=\"off\" class=\"inline-flex webkit-search-reset min-w-0 w-full border-none bg-background-10…",
+          "text": "Search",
+          "rect": {
+            "x": 52.5,
+            "y": 2152,
+            "w": 277.75,
+            "h": 36
+          }
+        }
+      ],
+      "opinions": [
+        {
+          "by": "persona",
+          "verdict": "confirms",
+          "how": "read the pixels behind the words",
+          "measured": "3.23:1 (and 5 more)"
+        }
+      ]
+    },
+    {
+      "id": "target-small-1o3wp",
+      "rule": "target-small",
+      "title": "A small target with another one close by",
+      "weight": "slows",
+      "who": "people with one thumb free, or a tremor",
+      "by": [
+        "persona"
+      ],
+      "measured": "21 × 24 px, with “Do cached responses affect us…” 0 px from its middle",
+      "limit": "24 × 24 px, or 12 px clear around the middle",
+      "source": "WCAG 2.2, 2.5.8 https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum",
+      "fix": "Give it padding until it is 24 px or more each way. 44 px is easier.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div:nth-of-type(4) > ul > li:nth-of-type(6) > a",
+          "html": "<a href=\"https://v0.app\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" style=\"font-family:var(--font-mono);font-feature-settings:tnum\" data-zone=\"null\" class=\"cursor…",
+          "text": "v0",
+          "rect": {
+            "x": 649.984375,
+            "y": 16868.375,
+            "w": 20.8125,
+            "h": 24
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "zoom-blocked-0oefj",
+      "rule": "zoom-blocked",
+      "title": "The page does not let you zoom",
+      "weight": "slows",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "width=device-width, initial-scale=1, maximum-scale=1",
+      "limit": "zoom to 200% at the least",
+      "source": "WCAG 2.2, 1.4.4 https://www.w3.org/WAI/WCAG22/Understanding/resize-text",
+      "fix": "Remove user-scalable and maximum-scale.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "head > meta:nth-of-type(2)",
+          "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1\">",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "line-long-0pzfj",
+      "rule": "line-long",
+      "title": "Long lines of text",
+      "weight": "look",
+      "who": "people who lose their place when reading",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "about 165 characters on a line",
+      "limit": "80 characters",
+      "source": "WCAG 2.2, 1.4.8 (AAA) https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation",
+      "fix": "Give this block a width, for example max-width: 65ch.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "section:nth-of-type(2) > div > div:nth-of-type(2) > p",
+          "html": "<p class=\"text-copy-13 text-gray-900 @lg:text-balance @lg:text-center\"></p>",
+          "text": "Holiday Bundle renews at $25/month until canceled, plus additional usage and taxes. All p…",
+          "rect": {
+            "x": 24,
+            "y": 995,
+            "w": 1232,
+            "h": 36
+          }
+        }
+      ],
+      "opinions": [
+        {
+          "by": "flow",
+          "verdict": "confirms",
+          "how": "measured again in a 1024 px window",
+          "measured": "about 109 characters on a line"
+        }
+      ]
+    },
+    {
+      "id": "new-window-1j5eu",
+      "rule": "new-window",
+      "title": "A link opens a new window without saying so",
+      "weight": "look",
+      "who": "people who listen to the page, anyone who uses Back",
+      "by": [
+        "flow"
+      ],
+      "measured": "target=\"_blank\", and the words do not say so",
+      "limit": "said before it happens",
+      "source": "WCAG 2.2, 3.2.5 (AAA) https://www.w3.org/WAI/WCAG22/Understanding/change-on-request",
+      "fix": "Add “(opens in a new tab)” to the link, or drop target=\"_blank\".",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "section:nth-of-type(4) > a",
+          "html": "<a href=\"https://vercel.com/docs/pricing/networking#cdn-requests\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data-z…",
+          "text": "CDN Requests",
+          "rect": {
+            "x": 24.5,
+            "y": 3115,
+            "w": 306.75,
+            "h": 52
+          }
+        },
+        {
+          "selector": "section:nth-of-type(5) > a",
+          "html": "<a href=\"https://vercel.com/docs/pricing/networking#fast-data-transfe…\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" …",
+          "text": "Fast Data Transfer",
+          "rect": {
+            "x": 24.5,
+            "y": 3170,
+            "w": 306.75,
+            "h": 52
+          }
+        },
+        {
+          "selector": "section:nth-of-type(6) > div:nth-of-type(3) > a",
+          "html": "<a href=\"https://vercel.com/docs/pricing/regional-pricing\" rel=\"noopener\" target=\"_blank\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-color)] outline-offset-4 text-gray-1000 de…",
+          "text": "Regional pricing ↗",
+          "rect": {
+            "x": 738.84375,
+            "y": 3234,
+            "w": 109.046875,
+            "h": 18
+          }
+        },
+        {
+          "selector": "section:nth-of-type(11) > div:nth-of-type(3) > a",
+          "html": "<a href=\"https://vercel.com/docs/pricing/regional-pricing\" rel=\"noopener\" target=\"_blank\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-color)] outline-offset-4 text-gray-1000 de…",
+          "text": "Regional pricing ↗",
+          "rect": {
+            "x": 738.84375,
+            "y": 4436,
+            "w": 109.046875,
+            "h": 18
+          }
+        },
+        {
+          "selector": "section:nth-of-type(20) > div:nth-of-type(3) > a",
+          "html": "<a href=\"https://vercel.com/docs/pricing/regional-pricing\" rel=\"noopener\" target=\"_blank\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-color)] outline-offset-4 text-gray-1000 de…",
+          "text": "Regional pricing ↗",
+          "rect": {
+            "x": 738.84375,
+            "y": 6012,
+            "w": 109.046875,
+            "h": 18
+          }
+        },
+        {
+          "selector": "section:nth-of-type(28) > a",
+          "html": "<a href=\"https://vercel.com/docs/pricing/networking#fast-origin-trans…\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" …",
+          "text": "Fast Origin Transfer",
+          "rect": {
+            "x": 24.5,
+            "y": 7341,
+            "w": 306.75,
+            "h": 52
+          }
+        },
+        {
+          "selector": "section:nth-of-type(32) > div:nth-of-type(3) > a",
+          "html": "<a href=\"https://vercel.com/docs/pricing/regional-pricing\" rel=\"noopener\" target=\"_blank\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-color)] outline-offset-4 text-gray-1000 de…",
+          "text": "Regional pricing ↗",
+          "rect": {
+            "x": 738.84375,
+            "y": 7782,
+            "w": 109.046875,
+            "h": 18
+          }
+        },
+        {
+          "selector": "section:nth-of-type(50) > a",
+          "html": "<a href=\"https://vercel.com/docs/observability\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data-zone=\"null\" class=\"…",
+          "text": "Observability",
+          "rect": {
+            "x": 24.5,
+            "y": 11860,
+            "w": 306.75,
+            "h": 52
+          }
+        },
+        {
+          "selector": "section:nth-of-type(52) > a",
+          "html": "<a href=\"https://vercel.com/docs/speed-insights/limits-and-pricing\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data…",
+          "text": "Speed Insights",
+          "rect": {
+            "x": 24.5,
+            "y": 12288,
+            "w": 306.75,
+            "h": 76
+          }
+        },
+        {
+          "selector": "section:nth-of-type(53) > a",
+          "html": "<a href=\"https://vercel.com/docs/speed-insights/limits-and-pricing\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data…",
+          "text": "Speed Insights Plus Events Add-On",
+          "rect": {
+            "x": 24.5,
+            "y": 12367,
+            "w": 306.75,
+            "h": 76
+          }
+        },
+        {
+          "selector": "section:nth-of-type(54) > a",
+          "html": "<a href=\"https://vercel.com/docs/analytics\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data-zone=\"null\" class=\"curs…",
+          "text": "Web Analytics Events",
+          "rect": {
+            "x": 24.5,
+            "y": 12446,
+            "w": 306.75,
+            "h": 52
+          }
+        },
+        {
+          "selector": "section:nth-of-type(56) > a",
+          "html": "<a href=\"https://vercel.com/docs/logs/runtime\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data-zone=\"null\" class=\"c…",
+          "text": "Runtime Logs",
+          "rect": {
+            "x": 24.5,
+            "y": 12662,
+            "w": 306.75,
+            "h": 76
+          }
+        },
+        {
+          "selector": "section:nth-of-type(57) > a",
+          "html": "<a href=\"https://vercel.com/docs/tracing/configure-tracing\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data-zone=\"n…",
+          "text": "Tracing Spans",
+          "rect": {
+            "x": 24.5,
+            "y": 12741,
+            "w": 306.75,
+            "h": 52
+          }
+        },
+        {
+          "selector": "section:nth-of-type(58) > a",
+          "html": "<a href=\"https://vercel.com/docs/tracing/configure-tracing#retention\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" da…",
+          "text": "Trace Retention",
+          "rect": {
+            "x": 24.5,
+            "y": 12796,
+            "w": 306.75,
+            "h": 52
+          }
+        },
+        {
+          "selector": "section:nth-of-type(59) > a",
+          "html": "<a href=\"https://vercel.com/docs/drains\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data-zone=\"null\" class=\"cursor-…",
+          "text": "Drains Volume",
+          "rect": {
+            "x": 24.5,
+            "y": 12851,
+            "w": 306.75,
+            "h": 52
+          }
+        },
+        {
+          "selector": "section:nth-of-type(60) > div:nth-of-type(3) > a",
+          "html": "<a href=\"https://vercel.com/docs/pricing/regional-pricing\" rel=\"noopener\" target=\"_blank\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-color)] outline-offset-4 text-gray-1000 de…",
+          "text": "Regional pricing ↗",
+          "rect": {
+            "x": 738.84375,
+            "y": 12915,
+            "w": 109.046875,
+            "h": 18
+          }
+        },
+        {
+          "selector": "section:nth-of-type(64) > a",
+          "html": "<a href=\"https://vercel.com/docs/passport\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data-zone=\"null\" class=\"curso…",
+          "text": "Passport",
+          "rect": {
+            "x": 24.5,
+            "y": 13759,
+            "w": 306.75,
+            "h": 52
+          }
+        },
+        {
+          "selector": "section:nth-of-type(67) > a",
+          "html": "<a href=\"https://vercel.com/docs/connectivity/static-ips\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data-zone=\"nul…",
+          "text": "Static IPs (shared pool)",
+          "rect": {
+            "x": 24.5,
+            "y": 13924,
+            "w": 306.75,
+            "h": 76
+          }
+        },
+        {
+          "selector": "section:nth-of-type(68) > a",
+          "html": "<a href=\"https://vercel.com/docs/connectivity/secure-compute\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data-zone=…",
+          "text": "Secure Compute",
+          "rect": {
+            "x": 24.5,
+            "y": 14003,
+            "w": 306.75,
+            "h": 52
+          }
+        },
+        {
+          "selector": "div:nth-of-type(4) > ul > li:nth-of-type(4) > a",
+          "html": "<a href=\"https://skills.sh\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-colo…",
+          "text": "Agent Skills",
+          "rect": {
+            "x": 649.984375,
+            "y": 16812.375,
+            "w": 80.0625,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(4) > ul > li:nth-of-type(6) > a",
+          "html": "<a href=\"https://v0.app\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" style=\"font-family:var(--font-mono);font-feature-settings:tnum\" data-zone=\"null\" class=\"cursor…",
+          "text": "v0",
+          "rect": {
+            "x": 649.984375,
+            "y": 16868.375,
+            "w": 20.8125,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(5) > ul > li:nth-of-type(1) > a",
+          "html": "<a href=\"https://eve.dev/\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-color…",
+          "text": "eve New",
+          "rect": {
+            "x": 859.328125,
+            "y": 16728.375,
+            "w": 72.359375,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(6) > ul > li:nth-of-type(6) > a",
+          "html": "<a href=\"https://streamdown.ai\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-…",
+          "text": "Streamdown",
+          "rect": {
+            "x": 1068.65625,
+            "y": 16868.375,
+            "w": 85.734375,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(8) > ul > li:nth-of-type(7) > a",
+          "html": "<a href=\"https://community.vercel.com\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds…",
+          "text": "Community",
+          "rect": {
+            "x": 231.328125,
+            "y": 17216.375,
+            "w": 77.5,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(8) > ul > li:nth-of-type(8) > a",
+          "html": "<a href=\"https://is-agentic.com\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus…",
+          "text": "Is Agentic",
+          "rect": {
+            "x": 231.328125,
+            "y": 17244.375,
+            "w": 67.171875,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(11) > ul > li:nth-of-type(7) > a",
+          "html": "<a href=\"https://security.vercel.com\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-…",
+          "text": "Trust Center",
+          "rect": {
+            "x": 859.328125,
+            "y": 17216.375,
+            "w": 83.125,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(11) > ul > li:nth-of-type(8) > a",
+          "html": "<a href=\"https://www.vercel-status.com\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--d…",
+          "text": "Status",
+          "rect": {
+            "x": 859.328125,
+            "y": 17244.375,
+            "w": 45.59375,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(1) > a",
+          "html": "<a href=\"https://github.com/vercel\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-fo…",
+          "text": "GitHub",
+          "rect": {
+            "x": 1068.65625,
+            "y": 17048.375,
+            "w": 47.796875,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(2) > a",
+          "html": "<a href=\"https://x.com/vercel\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-c…",
+          "text": "X",
+          "rect": {
+            "x": 1068.65625,
+            "y": 17076.375,
+            "w": 12.484375,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(3) > a",
+          "html": "<a href=\"https://linkedin.com/company/vercel\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[v…",
+          "text": "LinkedIn",
+          "rect": {
+            "x": 1068.65625,
+            "y": 17104.375,
+            "w": 58.296875,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(4) > a",
+          "html": "<a href=\"https://youtube.com/@VercelHQ\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--d…",
+          "text": "YouTube",
+          "rect": {
+            "x": 1068.65625,
+            "y": 17132.375,
+            "w": 56.8125,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(5) > a",
+          "html": "<a href=\"https://www.instagram.com/vercel/\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var…",
+          "text": "Instagram",
+          "rect": {
+            "x": 1068.65625,
+            "y": 17160.375,
+            "w": 68.671875,
+            "h": 24
+          }
+        },
+        {
+          "selector": "footer > div > a",
+          "html": "<a href=\"https://www.vercel-status.com\" rel=\"noopener\" target=\"_blank\" data-no-border=\"false\" data-terminal-core=\"true\" data-testid=\"footer/status\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-…",
+          "text": "Loading status…",
+          "rect": {
+            "x": 4,
+            "y": 17414.375,
+            "w": 156,
+            "h": 34
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "text-tiny-1iuks",
+      "rule": "text-tiny",
+      "title": "Very small text",
+      "weight": "look",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "11 px",
+      "limit": "12 px",
+      "source": "Our own limit, not a standard: 12 px",
+      "fix": "Set this text to 12 px or more.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "section:nth-of-type(10) > div:nth-of-type(1) > div > div > span",
+          "html": "<span class=\"min-w-0 relative inline-flex items-center [gap:inherit]\" data-slot=\"badge-label\"></span>",
+          "text": "Add-On",
+          "rect": {
+            "x": 175.46875,
+            "y": 4123,
+            "w": 41.1875,
+            "h": 20
+          }
+        },
+        {
+          "selector": "section:nth-of-type(23) > div:nth-of-type(1) > div > div > span",
+          "html": "<span class=\"min-w-0 relative inline-flex items-center [gap:inherit]\" data-slot=\"badge-label\"></span>",
+          "text": "Beta",
+          "rect": {
+            "x": 185.1875,
+            "y": 6499,
+            "w": 24.984375,
+            "h": 20
+          }
+        },
+        {
+          "selector": "section:nth-of-type(26) > div:nth-of-type(1) > div > div > span",
+          "html": "<span class=\"min-w-0 relative inline-flex items-center [gap:inherit]\" data-slot=\"badge-label\"></span>",
+          "text": "Beta",
+          "rect": {
+            "x": 149.0625,
+            "y": 7141,
+            "w": 24.984375,
+            "h": 20
+          }
+        },
+        {
+          "selector": "section:nth-of-type(30) > div:nth-of-type(1) > div > div > span",
+          "html": "<span class=\"min-w-0 relative inline-flex items-center [gap:inherit]\" data-slot=\"badge-label\"></span>",
+          "text": "Beta",
+          "rect": {
+            "x": 137.40625,
+            "y": 7626,
+            "w": 24.984375,
+            "h": 20
+          }
+        },
+        {
+          "selector": "section:nth-of-type(36) > div:nth-of-type(1) > div > div > span",
+          "html": "<span class=\"min-w-0 relative inline-flex items-center [gap:inherit]\" data-slot=\"badge-label\"></span>",
+          "text": "Beta",
+          "rect": {
+            "x": 126.609375,
+            "y": 8336,
+            "w": 24.984375,
+            "h": 20
+          }
+        },
+        {
+          "selector": "section:nth-of-type(42) > div:nth-of-type(1) > div > div > span",
+          "html": "<span class=\"min-w-0 relative inline-flex items-center [gap:inherit]\" data-slot=\"badge-label\"></span>",
+          "text": "Beta",
+          "rect": {
+            "x": 129.359375,
+            "y": 10310,
+            "w": 24.984375,
+            "h": 20
+          }
+        },
+        {
+          "selector": "section:nth-of-type(51) > div:nth-of-type(1) > div > div > span",
+          "html": "<span class=\"min-w-0 relative inline-flex items-center [gap:inherit]\" data-slot=\"badge-label\"></span>",
+          "text": "Add-On",
+          "rect": {
+            "x": 177.1875,
+            "y": 11931,
+            "w": 41.1875,
+            "h": 20
+          }
+        },
+        {
+          "selector": "a > div > div > span",
+          "html": "<span class=\"min-w-0 relative inline-flex items-center [gap:inherit]\" data-slot=\"badge-label\"></span>",
+          "text": "Add-On",
+          "rect": {
+            "x": 247.609375,
+            "y": 12395,
+            "w": 41.1875,
+            "h": 20
+          }
+        },
+        {
+          "selector": "section:nth-of-type(55) > div:nth-of-type(1) > div > div > span",
+          "html": "<span class=\"min-w-0 relative inline-flex items-center [gap:inherit]\" data-slot=\"badge-label\"></span>",
+          "text": "Add-On",
+          "rect": {
+            "x": 167.765625,
+            "y": 12517,
+            "w": 41.1875,
+            "h": 20
+          }
+        },
+        {
+          "selector": "div:nth-of-type(1) > ul > li:nth-of-type(7) > a > span",
+          "html": "<span class=\"inline-flex shrink-0 items-center justify-center rounded-full whitespace-nowrap py-0.5 font-medium capitalize tabular-nums forced-colors:geist-contrast-edge forced-colors:focus-visible:geist-contrast-focus …",
+          "text": "",
+          "rect": {
+            "x": 52.5,
+            "y": 16898.375,
+            "w": 39.859375,
+            "h": 20
+          }
+        },
+        {
+          "selector": "nav > div > div:nth-of-type(2) > ul > li:nth-of-type(2) > a > span",
+          "html": "<span class=\"inline-flex shrink-0 items-center justify-center rounded-full whitespace-nowrap py-0.5 font-medium capitalize tabular-nums forced-colors:geist-contrast-edge forced-colors:focus-visible:geist-contrast-focus …",
+          "text": "",
+          "rect": {
+            "x": 296.75,
+            "y": 16758.375,
+            "w": 39.859375,
+            "h": 20
+          }
+        },
+        {
+          "selector": "div:nth-of-type(5) > ul > li:nth-of-type(1) > a > span",
+          "html": "<span class=\"inline-flex shrink-0 items-center justify-center rounded-full whitespace-nowrap py-0.5 font-medium capitalize tabular-nums forced-colors:geist-contrast-edge forced-colors:focus-visible:geist-contrast-focus …",
+          "text": "",
+          "rect": {
+            "x": 889.828125,
+            "y": 16730.375,
+            "w": 39.859375,
+            "h": 20
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "same-words-1qpgx",
+      "rule": "same-words",
+      "title": "The same words lead to different places",
+      "weight": "look",
+      "who": "people who listen to the page, anyone scanning",
+      "by": [
+        "flow"
+      ],
+      "measured": "2 links read “observability” and go to 2 addresses",
+      "limit": "one name for one place",
+      "source": "WCAG 2.2, 2.4.4 https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
+      "fix": "Add what each one is about to its words.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "section:nth-of-type(50) > a",
+          "html": "<a href=\"https://vercel.com/docs/observability\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data-zone=\"null\" class=\"…",
+          "text": "Observability",
+          "rect": {
+            "x": 24.5,
+            "y": 11860,
+            "w": 306.75,
+            "h": 52
+          }
+        },
+        {
+          "selector": "section:nth-of-type(64) > a",
+          "html": "<a href=\"https://vercel.com/docs/passport\" rel=\"noopener noreferrer\" target=\"_blank\" data-grid-cell=\"\" style=\"--sm-grid-row:auto;--sm-grid-column:auto;--sm-cell-rows:auto…\" data-link=\"true\" data-zone=\"null\" class=\"curso…",
+          "text": "Passport",
+          "rect": {
+            "x": 24.5,
+            "y": 13759,
+            "w": 306.75,
+            "h": 52
+          },
+          "value": "2 links read “passport” and go to 2 addresses"
+        },
+        {
+          "selector": "div:nth-of-type(1) > ul > li:nth-of-type(7) > a",
+          "html": "<a data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"same\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-color)] outline-offset-4 text-gray-900 transition-colors dur…",
+          "text": "eve New",
+          "rect": {
+            "x": 22,
+            "y": 16896.375,
+            "w": 72.359375,
+            "h": 24
+          },
+          "value": "2 links read “eve new” and go to 2 addresses"
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "colour-near-0qmmr",
+      "rule": "colour-near",
+      "title": "Two colours nobody can tell apart",
+      "weight": "look",
+      "who": "everyone",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "background #fafafa (4×) and #ffffff (12×), difference 1",
+      "limit": "a difference of 2 or more",
+      "source": "Our own limit, not a standard: CIEDE2000 below 2",
+      "fix": "Use #ffffff in both places.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "html",
+          "html": "<html class=\"_3qk7PG_className nb-jMq_className _3qk7PG_variable nb-jMq_variable light-theme\" lang=\"en\" data-user-display=\"logged-out\" style=\"color-scheme: light; background-color: rgb(250, 250, 250);\"></html>",
+          "text": "Skip to content Products Resources Enterprise Pricing Get a Demo Log In Sign Up Scale you…",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 17488.375
+          }
+        },
+        {
+          "selector": "div > div:nth-of-type(2) > div:nth-of-type(1) > div > label:nth-of-type(1) > div",
+          "html": "<div class=\"flex flex-1 items-center justify-center text-[var(--ds-gray-900)] transition-colors duration-150 cursor-pointer focus-visible:outline-0 focus-visible:shadow-[var(--ds-focus-ring)] forced-colors:focus-visible…",
+          "text": "Holiday Bundle",
+          "rect": {
+            "x": 639.28125,
+            "y": 417,
+            "w": 122.453125,
+            "h": 24
+          },
+          "value": "background #f2f2f2 (2×) and #fafafa (4×), difference 1.6"
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "link-vague-18163",
+      "rule": "link-vague",
+      "title": "Link words that say nothing on their own",
+      "weight": "look",
+      "who": "people who listen to the page, anyone scanning",
+      "by": [
+        "flow"
+      ],
+      "measured": "the link reads “Learn more”",
+      "limit": "words that name the destination",
+      "source": "WCAG 2.2, 2.4.9 (AAA) https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only",
+      "fix": "Say what is behind the link, for example “Read the 2026 report”.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(2)",
+          "html": "<a role=\"link\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/trigger relative cursor-pointer select-none transform translate-z-0 flex …",
+          "text": "Learn more",
+          "rect": {
+            "x": 640.390625,
+            "y": 904,
+            "w": 109.640625,
+            "h": 32
+          }
+        },
+        {
+          "selector": "section > div:nth-of-type(1) > div > div > a:nth-of-type(2)",
+          "html": "<a role=\"link\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/trigger relative cursor-pointer select-none transform translate-z-0 flex …",
+          "text": "Learn more",
+          "rect": {
+            "x": 205.78125,
+            "y": 1314,
+            "w": 109.640625,
+            "h": 32
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "heading-skip-0jkob",
+      "rule": "heading-skip",
+      "title": "A heading level is skipped",
+      "weight": "look",
+      "who": "people who listen to the page",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "level 3 straight after level 1",
+      "limit": "level 2",
+      "source": "WCAG 2.2, 1.3.1 https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships",
+      "fix": "Make this an <h2> and set its size in CSS.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "section > div > section > div:nth-of-type(1) > div > h3",
+          "html": "<h3 class=\"text-heading-24 [--font-weight-semibold:450] text-gray-1000\"></h3>",
+          "text": "Token Pass",
+          "rect": {
+            "x": 57,
+            "y": 1160,
+            "w": 475.140625,
+            "h": 32
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "type-near-1d3jb",
+      "rule": "type-near",
+      "title": "A text size used once or twice, next to one used everywhere",
+      "weight": "look",
+      "who": "everyone",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "12 px here, 13 px in 24 other places",
+      "limit": "one size for one job",
+      "source": "Our own limit, not a standard",
+      "fix": "Use 13 px here too.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "a > div > p",
+          "html": "<p class=\"status-text text-copy-14 geist-ellipsis text-[var(--geist-secondary)] font-mono font-medium uppercase text-[12px]\"></p>",
+          "text": "",
+          "rect": {
+            "x": 40,
+            "y": 17421.375,
+            "w": 108,
+            "h": 20
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "type-count-0fqv8",
+      "rule": "type-count",
+      "title": "Many different text sizes",
+      "weight": "look",
+      "who": "everyone",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "10 sizes: 14 px (644), 20 px (28), 13 px (24), 16 px (18), 24 px (15), 11 px (12), 56 px (4), 64 px (1), 48 px (1), 12 px (1)",
+      "limit": "8 sizes",
+      "source": "Our own limit, not a standard",
+      "fix": "Start with the sizes used least: 64 px, 48 px, 12 px.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "a > div > p",
+          "html": "<p class=\"status-text text-copy-14 geist-ellipsis text-[var(--geist-secondary)] font-mono font-medium uppercase text-[12px]\"></p>",
+          "text": "",
+          "rect": {
+            "x": 40,
+            "y": 17421.375,
+            "w": 108,
+            "h": 20
+          }
+        }
+      ],
+      "opinions": []
+    }
+  ],
+  "objected": [
+    {
+      "id": "focus-unseen-0jncy",
+      "rule": "focus-unseen",
+      "title": "Focus that cannot be seen",
+      "weight": "slows",
+      "who": "people who use the keyboard",
+      "by": [
+        "accessibility",
+        "persona"
+      ],
+      "measured": "nothing in its style changes when it takes focus",
+      "limit": "a change you can see",
+      "source": "WCAG 2.2, 2.4.7 https://www.w3.org/WAI/WCAG22/Understanding/focus-visible",
+      "fix": "Add :focus-visible { outline: 3px solid; outline-offset: 2px } and do not remove outlines.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+          "html": "<a role=\"link\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-cdp-track=\"{&quot;event&quot;:&quot;header_get_a_demo_clicked&quot;}\" data-zone=\"same\" class=\"outline-none m-0 p-0 border-0 align-baseline …",
+          "text": "Get a Demo",
+          "rect": {
+            "x": 992.3125,
+            "y": 16,
+            "w": 100.59375,
+            "h": 32
+          }
+        },
+        {
+          "selector": "div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+          "html": "<a role=\"link\" href=\"/login\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-cdp-track=\"{&quot;event&quot;:&quot;header_login_clicked&quot;}\" data-zone=\"2d9dc9\" class=\"outline-none m-0 p-0 border-0 alig…",
+          "text": "Log In",
+          "rect": {
+            "x": 1104.90625,
+            "y": 16,
+            "w": 63.9375,
+            "h": 32
+          }
+        },
+        {
+          "selector": "div:nth-of-type(1) > a:nth-of-type(3)",
+          "html": "<a role=\"link\" href=\"/signup\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-cdp-track=\"{&quot;event&quot;:&quot;header_signup_clicked&quot;}\" data-zone=\"2d9dc9\" class=\"outline-none m-0 p-0 border-0 al…",
+          "text": "Sign Up",
+          "rect": {
+            "x": 1180.84375,
+            "y": 16,
+            "w": 75.15625,
+            "h": 32
+          }
+        },
+        {
+          "selector": "div:nth-of-type(1) > div:nth-of-type(4) > a",
+          "html": "<a role=\"link\" href=\"/new\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-track=\"true\" data-track-intent=\"Get Started\" data-zone=\"2d9dc9\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underlin…",
+          "text": "Start deploying",
+          "rect": {
+            "x": 57,
+            "y": 902,
+            "w": 136.671875,
+            "h": 36
+          }
+        },
+        {
+          "selector": "div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(1)",
+          "html": "<a role=\"link\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/trigger relative cursor-pointer select-none transform translate-z-0 flex …",
+          "text": "Get Holiday Bundle",
+          "rect": {
+            "x": 467,
+            "y": 902,
+            "w": 161.390625,
+            "h": 36
+          }
+        },
+        {
+          "selector": "div:nth-of-type(5) > div:nth-of-type(1) > a:nth-of-type(2)",
+          "html": "<a role=\"link\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/trigger relative cursor-pointer select-none transform translate-z-0 flex …",
+          "text": "Learn more",
+          "rect": {
+            "x": 640.390625,
+            "y": 904,
+            "w": 109.640625,
+            "h": 32
+          }
+        },
+        {
+          "selector": "section:nth-of-type(2) > div > div:nth-of-type(1) > div > div:nth-of-type(3) > div:nth-of-type(4) > a",
+          "html": "<a role=\"link\" href=\"https://vercel.com/contact/sales\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-track=\"true\" data-track-intent=\"Contact Sales\" data-zone=\"null\" class=\"outline-none m-0 p-0 border-…",
+          "text": "Get a demo",
+          "rect": {
+            "x": 877,
+            "y": 902,
+            "w": 110.984375,
+            "h": 36
+          }
+        },
+        {
+          "selector": "section > div:nth-of-type(1) > div > div > a:nth-of-type(1)",
+          "html": "<a role=\"link\" href=\"https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai-gateway%2Ft…\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/trig…",
+          "text": "Get Token Pass",
+          "rect": {
+            "x": 57,
+            "y": 1312,
+            "w": 136.78125,
+            "h": 36
+          }
+        },
+        {
+          "selector": "section > div:nth-of-type(1) > div > div > a:nth-of-type(2)",
+          "html": "<a role=\"link\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/trigger relative cursor-pointer select-none transform translate-z-0 flex …",
+          "text": "Learn more",
+          "rect": {
+            "x": 205.78125,
+            "y": 1314,
+            "w": 109.640625,
+            "h": 32
+          }
+        }
+      ],
+      "opinions": [
+        {
+          "by": "persona",
+          "verdict": "objects",
+          "how": "pressed Tab and compared pictures",
+          "measured": "the picture changes (and 8 more)"
+        }
+      ]
+    },
+    {
+      "id": "contrast-1es0z",
+      "rule": "contrast",
+      "title": "Text too close in colour to what is behind it",
+      "weight": "slows",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "accessibility",
+        "persona"
+      ],
+      "measured": "3.23:1, #8f8f8f on #ffffff, 14 px",
+      "limit": "4.5:1",
+      "source": "WCAG 2.2, 1.4.3 https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
+      "fix": "#757575 on the same background gives 4.6:1.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "details:nth-of-type(1) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "",
+          "rect": {
+            "x": 606.765625,
+            "y": 15132,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        },
+        {
+          "selector": "details:nth-of-type(2) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "",
+          "rect": {
+            "x": 606.765625,
+            "y": 15368.375,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        },
+        {
+          "selector": "details:nth-of-type(3) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "",
+          "rect": {
+            "x": 606.765625,
+            "y": 15436.375,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        },
+        {
+          "selector": "details:nth-of-type(4) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "",
+          "rect": {
+            "x": 606.765625,
+            "y": 15504.375,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        },
+        {
+          "selector": "details:nth-of-type(5) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "",
+          "rect": {
+            "x": 606.765625,
+            "y": 15572.375,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        },
+        {
+          "selector": "details:nth-of-type(6) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "",
+          "rect": {
+            "x": 606.765625,
+            "y": 15640.375,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        }
+      ],
+      "opinions": [
+        {
+          "by": "persona",
+          "verdict": "objects",
+          "how": "read the pixels behind the words",
+          "measured": "they are far enough apart (and 5 more)"
+        }
+      ]
+    }
+  ],
+  "unjudged": [
+    {
+      "by": "aesthetic",
+      "what": "Whether it looks good",
+      "why": "That is taste. This reviewer reports counts and outliers."
+    },
+    {
+      "by": "flow",
+      "what": "What happens after a click",
+      "why": "Nothing was clicked or typed, and no form was sent, because that could change something on the site."
+    },
+    {
+      "by": "flow",
+      "what": "Links to other pages",
+      "why": "They are not opened. Only links inside this page are followed."
+    },
+    {
+      "by": "accessibility",
+      "what": "Whether descriptions and labels are true",
+      "why": "It can tell that alt text exists and is not a file name. To ask whether it fits, run it with --model."
+    },
+    {
+      "by": "persona",
+      "what": "What buttons and menus open: dialogs, mouse menus, messages",
+      "why": "Nothing is pressed unless you ask. Run it with --interact."
+    },
+    {
+      "by": "persona",
+      "what": "The keyboard after 200 stops",
+      "why": "The walk stops there, or inside a frame that the page cannot see into."
+    },
+    {
+      "by": "accessibility",
+      "what": "Pixels below 12000 px",
+      "why": "The page is 16968 px tall. Checks that read the page itself covered all of it."
+    }
+  ],
+  "looked": {
+    "aesthetic": [
+      "text sizes and families, colours closer than the eye can tell, gaps and edges between neighbours, line length and line height"
+    ],
+    "flow": [
+      "the main action (“Sign Up”), 169 controls, links on this page, form labels and types"
+    ],
+    "accessibility": [
+      "contrast of 690 pieces of text, 1 of them from pixels",
+      "names, headings, landmarks, language, tables, lists, and the focus style of 142 controls"
+    ],
+    "persona": [
+      "colour as the only difference, and words that point by colour or place",
+      "400% zoom (320 × 256 px)",
+      "wider letter, word and line spacing",
+      "size and distance of targets on a 375 px phone",
+      "what still moves after asking for less motion",
+      "the pixels behind 689 pieces of text",
+      "200 real presses of Tab",
+      "“Sign Up” after 9 presses"
+    ]
+  }
+}

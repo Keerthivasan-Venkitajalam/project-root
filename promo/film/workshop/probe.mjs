@@ -1,0 +1,6 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ channel: 'msedge' }), p = await b.newPage({ viewport: { width: 1280, height: 720 } }); await p.goto('https://vercel.com/', { waitUntil: 'load' }); await p.waitForTimeout(2000);
+const sel='section > a[data-cdp-track*="homepage_latest_card"]'; await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.waitForTimeout(1500);
+console.log(await p.evaluate((s)=>[...document.querySelectorAll(s)].map(a=>{const w=[];const walk=(e,d)=>{if(d>6)return;const h=e.getAttribute('aria-hidden')||(e.inert?'inert':'');const own=[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.data.trim()).join('');w.push(' '.repeat(d)+e.tagName+(e.getAttribute('role')?' role='+e.getAttribute('role'):'')+(h?' HIDDEN='+h:'')+(own?' "'+own.slice(0,40)+'"':''));for(const c of e.children)walk(c,d+1)};walk(a,0);return [...a.attributes].map(x=>x.name+'='+x.value.slice(0,50)).join(' ; ')+'\n'+w.slice(0,26).join('\n')}).join('\n\n'),sel));
+const snap=await p.locator('main').ariaSnapshot(); const i=snap.indexOf('/backends'); console.log(snap.slice(Math.max(0,i-300),i+900));
+await Promise.race([b.close(), new Promise((r) => setTimeout(r, 4000))]); process.exit();

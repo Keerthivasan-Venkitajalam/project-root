@@ -2,30 +2,26 @@
 
 The film works without a voice. To add one, record this, with a short pause between the paragraphs, one paragraph for each scene.
 
-Voice: dry, close, a little amused, never in a hurry. Someone showing you round a house they have just inspected.
+Voice: calm, close, precise. Someone who likes the page and looks at it properly anyway.
 
 ```
-A website is a house. And you always come in the same way. Front door. Mouse in hand.
+This is a very good website. Look at it as long as you like. You will not find much.
 
-Critwall sends in four strangers. One measures. One finds the way. One listens. And one is a different visitor every time.
+But you only see the front of it. Behind that are the words. Where things lead. What things are called. And who can use them.
 
-The front page. Five projects, five doors, and not one handle. A mouse gets in. A keyboard gets a wall.
+So critwall sends four reviewers, and each one gets a different light. Aesthetic looks at what you see. It does not ask if it is pretty. It asks if the page keeps its own rules. Two whites, one step apart. Your eye would need two.
 
-Home. Somebody wants to look closer. The magnifying glass is under lock and key.
+Flow wants to get somewhere. It pulls on every link and looks where the thread ends. Deploy now goes to sign up. Further down, deploy now goes somewhere else. Same words. Different door.
 
-About. The sign says: see dee about. So you say: see dee about. Nothing. It only answers to: About page.
+Accessibility switches the picture off. What is left is what a screen reader gets. Three cards. This one says: Agents. This one says: Sandbox. And this one is a link without a name. It has words. You can see them. They are switched off for everyone who can’t.
 
-Projects. Make the words four times bigger, and the cards stay the size they were. Guess who loses.
+Persona is somebody else every time. Somebody without a mouse: a hundred and six stops, and no dead end. Somebody who needs wider letters: and the last line is gone. Somebody in bright sunlight, and a small blue word that misses the limit by four hundredths.
 
-Accomplishments. Eleven links to ten places, and every one says: view details. Of what? Good question.
+Then they compare notes. Accessibility says: in eight places, nobody can see where the keyboard is. Persona says: I was just there. Look. There is a ring around every one. So eight remarks come off the list.
 
-Résumé. Something moves. It has never stopped. You can ask it to. It will not.
+We went on to eight more pages. Seventy three times, one reviewer talked another one out of it.
 
-And the terminal. You can Tab your way in. You cannot Tab your way out. Twelve tries. Same room.
+What is left is nine notes. One stops somebody. Three slow somebody down. Five are worth a look. On a page like this, nine is a compliment.
 
-Seven pages, seven rooms. And no opinions. Every note says what was measured, where the limit is, and what to change.
-
-Is it beautiful? It has no idea. It did check the armchair. The armchair is level.
-
-Critwall. Send in the strangers, before they come on their own.
+Is it beautiful? You can see that for yourself. Critwall looks at the rest.
 ```

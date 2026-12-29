@@ -1,0 +1,1501 @@
+{
+  "tool": "critwall",
+  "version": "1.0.0",
+  "page": "https://vercel.com/security",
+  "title": "Security - Vercel",
+  "when": "2026-12-29T14:20:42.560Z",
+  "how": "browser",
+  "took": 14740,
+  "findings": [
+    {
+      "id": "contrast-0ou3z",
+      "rule": "contrast",
+      "title": "Text too close in colour to what is behind it",
+      "weight": "stops",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "accessibility",
+        "persona"
+      ],
+      "measured": "2.83:1, #969696 on #fafafa, 14 px",
+      "limit": "4.5:1",
+      "source": "WCAG 2.2, 1.4.3 https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
+      "fix": "#727272 on the same background gives 4.6:1.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div > div > span:nth-of-type(3) > span:nth-of-type(1)",
+          "html": "<span class=\"font-normal text-gray-800 opacity-80\"></span>",
+          "text": "Severity",
+          "rect": {
+            "x": 458.5625,
+            "y": 3369.5,
+            "w": 52.125,
+            "h": 20
+          }
+        },
+        {
+          "selector": "span:nth-of-type(3) > span:nth-of-type(2)",
+          "html": "<span class=\"text-gray-800\"></span>",
+          "text": "High",
+          "rect": {
+            "x": 514.6875,
+            "y": 3369.5,
+            "w": 29.8125,
+            "h": 20
+          },
+          "value": "3.94:1, #7d7d7d on #fafafa, 14 px"
+        }
+      ],
+      "opinions": [
+        {
+          "by": "persona",
+          "verdict": "confirms",
+          "how": "read the pixels behind the words",
+          "measured": "2.83:1 (and 1 more)"
+        }
+      ]
+    },
+    {
+      "id": "contrast-0wvxs",
+      "rule": "contrast",
+      "title": "Text too close in colour to what is behind it",
+      "weight": "stops",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "accessibility",
+        "persona"
+      ],
+      "measured": "1:1, #ffffff on #ffffff, 29.5 px",
+      "limit": "3:1 for large text",
+      "source": "WCAG 2.2, 1.4.3 https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
+      "fix": "#949494 on the same background gives 3.03:1.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div > div > div > span:nth-of-type(4)",
+          "html": "<span class=\"absolute font-bold leading-none tracking-[-0.01em] whitespace-nowrap text-background-100\" style=\"font-size:4.878048780487805cqw;left:2.1341463414634148cqw;te…\"></span>",
+          "text": "Dashboard",
+          "rect": {
+            "x": 991.40625,
+            "y": 2786.8125,
+            "w": 154.03125,
+            "h": 29.46875
+          }
+        }
+      ],
+      "opinions": [
+        {
+          "by": "persona",
+          "verdict": "confirms",
+          "how": "read the pixels behind the words",
+          "measured": "1:1"
+        }
+      ]
+    },
+    {
+      "id": "contrast-1es0z",
+      "rule": "contrast",
+      "title": "Text too close in colour to what is behind it",
+      "weight": "slows",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "accessibility",
+        "persona"
+      ],
+      "measured": "3.23:1, #8f8f8f on #ffffff, 14 px",
+      "limit": "4.5:1",
+      "source": "WCAG 2.2, 1.4.3 https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
+      "fix": "#757575 on the same background gives 4.6:1.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "section:nth-of-type(6) > div > div:nth-of-type(2) > div > figure > div > div > div > div > span:nth-of-type(1) > span:nth-of-type(2)",
+          "html": "<span class=\"truncate\"></span>",
+          "text": "Search vulnerabilities…",
+          "rect": {
+            "x": 108.234375,
+            "y": 3369.5,
+            "w": 145.078125,
+            "h": 20
+          }
+        },
+        {
+          "selector": "#_S_1_-accordion > details:nth-of-type(1) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "01",
+          "rect": {
+            "x": 606.765625,
+            "y": 6081.78125,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        },
+        {
+          "selector": "#_S_1_-accordion > details:nth-of-type(2) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "02",
+          "rect": {
+            "x": 606.765625,
+            "y": 6295.75,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        },
+        {
+          "selector": "#_S_1_-accordion > details:nth-of-type(3) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "03",
+          "rect": {
+            "x": 606.765625,
+            "y": 6363.75,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        },
+        {
+          "selector": "#_S_1_-accordion > details:nth-of-type(4) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "04",
+          "rect": {
+            "x": 606.765625,
+            "y": 6431.75,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        },
+        {
+          "selector": "#_S_1_-accordion > details:nth-of-type(5) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "05",
+          "rect": {
+            "x": 606.765625,
+            "y": 6499.75,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        },
+        {
+          "selector": "details:nth-of-type(6) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "06",
+          "rect": {
+            "x": 606.765625,
+            "y": 6567.75,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        },
+        {
+          "selector": "#_S_2_-accordion > details:nth-of-type(1) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "07",
+          "rect": {
+            "x": 606.765625,
+            "y": 6615.75,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        },
+        {
+          "selector": "#_S_2_-accordion > details:nth-of-type(2) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "08",
+          "rect": {
+            "x": 606.765625,
+            "y": 6683.75,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        },
+        {
+          "selector": "#_S_2_-accordion > details:nth-of-type(3) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "09",
+          "rect": {
+            "x": 606.765625,
+            "y": 6783.75,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        },
+        {
+          "selector": "#_S_2_-accordion > details:nth-of-type(4) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "10",
+          "rect": {
+            "x": 606.765625,
+            "y": 6851.75,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        },
+        {
+          "selector": "#_S_2_-accordion > details:nth-of-type(5) > summary > div > span",
+          "html": "<span aria-hidden=\"true\" class=\"tabular-nums text-copy-24 text-gray-700 w-[2ch] shrink-0 text-label-20\"></span>",
+          "text": "11",
+          "rect": {
+            "x": 606.765625,
+            "y": 6919.75,
+            "w": 26.515625,
+            "h": 32
+          },
+          "value": "3.09:1, #8f8f8f on #fafafa, 20 px"
+        }
+      ],
+      "opinions": [
+        {
+          "by": "persona",
+          "verdict": "confirms",
+          "how": "read the pixels behind the words",
+          "measured": "3.23:1 (and 11 more)"
+        }
+      ]
+    },
+    {
+      "id": "focus-unseen-0jncy",
+      "rule": "focus-unseen",
+      "title": "Focus that cannot be seen",
+      "weight": "slows",
+      "who": "people who use the keyboard",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "nothing in its style changes when it takes focus",
+      "limit": "a change you can see",
+      "source": "WCAG 2.2, 2.4.7 https://www.w3.org/WAI/WCAG22/Understanding/focus-visible",
+      "fix": "Add :focus-visible { outline: 3px solid; outline-offset: 2px } and do not remove outlines.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "details:nth-of-type(6) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "06 What infrastructure does Vercel use?",
+          "rect": {
+            "x": 547.328125,
+            "y": 6549.75,
+            "w": 708.65625,
+            "h": 68
+          }
+        },
+        {
+          "selector": "#_S_2_-accordion > details:nth-of-type(1) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "07 Does Vercel provide infrastructure segregation?",
+          "rect": {
+            "x": 547.328125,
+            "y": 6597.75,
+            "w": 708.65625,
+            "h": 68
+          }
+        },
+        {
+          "selector": "#_S_2_-accordion > details:nth-of-type(2) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "08 Does Vercel conduct regular penetration testing and vulnerability scans?",
+          "rect": {
+            "x": 547.328125,
+            "y": 6665.75,
+            "w": 708.65625,
+            "h": 100
+          }
+        },
+        {
+          "selector": "#_S_2_-accordion > details:nth-of-type(3) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "09 Does Vercel use subprocessors?",
+          "rect": {
+            "x": 547.328125,
+            "y": 6765.75,
+            "w": 708.65625,
+            "h": 68
+          }
+        },
+        {
+          "selector": "#_S_2_-accordion > details:nth-of-type(4) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "10 Does Vercel have a bug bounty program?",
+          "rect": {
+            "x": 547.328125,
+            "y": 6833.75,
+            "w": 708.65625,
+            "h": 68
+          }
+        },
+        {
+          "selector": "#_S_2_-accordion > details:nth-of-type(5) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "11 Does Vercel protect against OWASP Top 10?",
+          "rect": {
+            "x": 547.328125,
+            "y": 6901.75,
+            "w": 708.65625,
+            "h": 68
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "zoom-blocked-0oefj",
+      "rule": "zoom-blocked",
+      "title": "The page does not let you zoom",
+      "weight": "slows",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "width=device-width, initial-scale=1, maximum-scale=1",
+      "limit": "zoom to 200% at the least",
+      "source": "WCAG 2.2, 1.4.4 https://www.w3.org/WAI/WCAG22/Understanding/resize-text",
+      "fix": "Remove user-scalable and maximum-scale.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "head > meta:nth-of-type(2)",
+          "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1\">",
+          "text": "",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-0j6o4",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "138 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "li:nth-of-type(2) > span:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"truncate text-copy-14 text-gray-1000\"></span>",
+          "text": "Server-side request forgery in webhook proxy",
+          "rect": {
+            "x": 151.59375,
+            "y": 1063.5,
+            "w": 371.8125,
+            "h": 20
+          }
+        },
+        {
+          "selector": "div > div > ul > li:nth-of-type(1) > span > span:nth-of-type(2)",
+          "html": "<span class=\"truncate text-copy-14 text-gray-1000\"></span>",
+          "text": "Server-side request forgery in webhook proxy",
+          "rect": {
+            "x": 142.234375,
+            "y": 3429.5,
+            "w": 291.546875,
+            "h": 20
+          },
+          "value": "81 px of the text is past the right edge"
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-0lar4",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "119 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "li:nth-of-type(1) > span:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"truncate text-copy-14 text-gray-1000\"></span>",
+          "text": "Prototype pollution in config parser",
+          "rect": {
+            "x": 175.59375,
+            "y": 1043.5,
+            "w": 323.8125,
+            "h": 20
+          }
+        },
+        {
+          "selector": "div > div > ul > li:nth-of-type(2) > span > span:nth-of-type(2)",
+          "html": "<span class=\"truncate text-copy-14 text-gray-1000\"></span>",
+          "text": "Prototype pollution in config parser",
+          "rect": {
+            "x": 142.234375,
+            "y": 3478.5,
+            "w": 224.5,
+            "h": 20
+          },
+          "value": "14 px of the text is past the right edge"
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-188wu",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "87 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "li:nth-of-type(3) > span:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"truncate text-copy-14 text-gray-1000\"></span>",
+          "text": "Remote code execution in file upload handler",
+          "rect": {
+            "x": 127.59375,
+            "y": 1087.5,
+            "w": 419.8125,
+            "h": 20
+          }
+        },
+        {
+          "selector": "div > div > ul > li:nth-of-type(3) > span > span",
+          "html": "<span class=\"truncate text-copy-14 text-gray-1000\"></span>",
+          "text": "Remote code execution in file upload handler",
+          "rect": {
+            "x": 142.234375,
+            "y": 3527.5,
+            "w": 288.171875,
+            "h": 20
+          },
+          "value": "78 px of the text is past the right edge"
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-1yk21",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "102 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "li:nth-of-type(1) > span:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(1)",
+          "html": "<span class=\"truncate text-gray-900\"></span>",
+          "text": "Vulnerability detected",
+          "rect": {
+            "x": 175.59375,
+            "y": 1019.5,
+            "w": 119.875,
+            "h": 16
+          }
+        },
+        {
+          "selector": "li:nth-of-type(2) > span:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(1)",
+          "html": "<span class=\"truncate text-gray-900\"></span>",
+          "text": "Vulnerability detected",
+          "rect": {
+            "x": 151.59375,
+            "y": 1039.5,
+            "w": 119.875,
+            "h": 16
+          },
+          "value": "30 px of the text is past the right edge"
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-0fh2v",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "67 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "li:nth-of-type(5) > span > span:nth-of-type(2)",
+          "html": "<span class=\"truncate text-copy-14 text-gray-1000\"></span>",
+          "text": "Missing authorization on invoice downloads",
+          "rect": {
+            "x": 142.234375,
+            "y": 3625.5,
+            "w": 277.3125,
+            "h": 20
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-0rsdp",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "79 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "figure > div > div > p",
+          "html": "<p class=\"w-full truncate text-left text-copy-14 text-gray-1000\"></p>",
+          "text": "Build a customer portal with sign-in and payments|",
+          "rect": {
+            "x": 84.3125,
+            "y": 1167.5,
+            "w": 483.375,
+            "h": 20
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-0sbhe",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "36 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "div > span:nth-of-type(1) > span:nth-of-type(2) > span:nth-of-type(1)",
+          "html": "<span class=\"truncate text-label-13 font-medium text-gray-1000\"></span>",
+          "text": "churn.ipynb",
+          "rect": {
+            "x": 238.671875,
+            "y": 2371.5,
+            "w": 95.515625,
+            "h": 16
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-0sila",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "61 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "span:nth-of-type(1) > span:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"truncate text-label-12 text-gray-900\"></span>",
+          "text": "Notebook · 24 KB",
+          "rect": {
+            "x": 238.671875,
+            "y": 2387.5,
+            "w": 95.515625,
+            "h": 16
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-0u039",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "55 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "span:nth-of-type(2) > span:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"truncate text-label-12 text-gray-900\"></span>",
+          "text": "churn.vercel.app",
+          "rect": {
+            "x": 401,
+            "y": 2387.5,
+            "w": 96.328125,
+            "h": 16
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-0zy7n",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "6 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "section:nth-of-type(3) > div > div:nth-of-type(2) > div > figure",
+          "html": "<figure class=\"@container relative m-0 w-full overflow-hidden aspect-square @md:aspect-[4/3]\"></figure>",
+          "text": "Vercel Bot flagged a vulnerability: SQL injection: id is interpolated into the query. Pas…",
+          "rect": {
+            "x": 651.984375,
+            "y": 1445,
+            "w": 604,
+            "h": 453
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-10wlg",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "105 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "section:nth-of-type(6) > div > div:nth-of-type(2) > div > figure > div > div > div > div > span:nth-of-type(1) > span:nth-of-type(2)",
+          "html": "<span class=\"truncate\"></span>",
+          "text": "Search vulnerabilities…",
+          "rect": {
+            "x": 108.234375,
+            "y": 3369.5,
+            "w": 145.078125,
+            "h": 20
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-17zy1",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "21 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "figure > div > div:nth-of-type(1) > span:nth-of-type(3)",
+          "html": "<span class=\"truncate text-label-14 text-gray-900\"></span>",
+          "text": "flagged a vulnerability:",
+          "rect": {
+            "x": 829.78125,
+            "y": 1535.5,
+            "w": 145.40625,
+            "h": 20
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-at-zoom-1yaaw",
+      "rule": "cut-at-zoom",
+      "title": "Text is cut off at 400% zoom",
+      "weight": "slows",
+      "who": "people who zoom in",
+      "by": [
+        "persona"
+      ],
+      "measured": "37 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "li:nth-of-type(4) > span > span",
+          "html": "<span class=\"truncate text-copy-14 text-gray-1000\"></span>",
+          "text": "Exports not scoped to the organization",
+          "rect": {
+            "x": 142.234375,
+            "y": 3576.5,
+            "w": 247.34375,
+            "h": 20
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-when-spaced-06dsa",
+      "rule": "cut-when-spaced",
+      "title": "Text is cut off with wider letter and line spacing",
+      "weight": "slows",
+      "who": "people with dyslexia",
+      "by": [
+        "persona"
+      ],
+      "measured": "5 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.12 https://www.w3.org/WAI/WCAG22/Understanding/text-spacing",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "section:nth-of-type(6) > div > div:nth-of-type(2) > div > figure > div > div > div > div > span:nth-of-type(1) > span:nth-of-type(2)",
+          "html": "<span class=\"truncate\"></span>",
+          "text": "Search vulnerabilities…",
+          "rect": {
+            "x": 108.234375,
+            "y": 3369.5,
+            "w": 145.078125,
+            "h": 20
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-when-spaced-0kov6",
+      "rule": "cut-when-spaced",
+      "title": "Text is cut off with wider letter and line spacing",
+      "weight": "slows",
+      "who": "people with dyslexia",
+      "by": [
+        "persona"
+      ],
+      "measured": "5 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.12 https://www.w3.org/WAI/WCAG22/Understanding/text-spacing",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "li:nth-of-type(2) > span:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"truncate text-copy-14 text-gray-1000\"></span>",
+          "text": "Server-side request forgery in webhook proxy",
+          "rect": {
+            "x": 151.59375,
+            "y": 1063.5,
+            "w": 371.8125,
+            "h": 20
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-when-spaced-0ywv6",
+      "rule": "cut-when-spaced",
+      "title": "Text is cut off with wider letter and line spacing",
+      "weight": "slows",
+      "who": "people with dyslexia",
+      "by": [
+        "persona"
+      ],
+      "measured": "28 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.12 https://www.w3.org/WAI/WCAG22/Understanding/text-spacing",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "span:nth-of-type(1) > span:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"truncate text-label-12 text-gray-900\"></span>",
+          "text": "Notebook · 24 KB",
+          "rect": {
+            "x": 238.671875,
+            "y": 2387.5,
+            "w": 95.515625,
+            "h": 16
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-when-spaced-11u88",
+      "rule": "cut-when-spaced",
+      "title": "Text is cut off with wider letter and line spacing",
+      "weight": "slows",
+      "who": "people with dyslexia",
+      "by": [
+        "persona"
+      ],
+      "measured": "22 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.12 https://www.w3.org/WAI/WCAG22/Understanding/text-spacing",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "li:nth-of-type(3) > span:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(1)",
+          "html": "<span class=\"truncate text-gray-900 @max-md:hidden\"></span>",
+          "text": "Vulnerability detected",
+          "rect": {
+            "x": 127.59375,
+            "y": 1063.5,
+            "w": 119.875,
+            "h": 16
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "cut-when-spaced-1dpqo",
+      "rule": "cut-when-spaced",
+      "title": "Text is cut off with wider letter and line spacing",
+      "weight": "slows",
+      "who": "people with dyslexia",
+      "by": [
+        "persona"
+      ],
+      "measured": "16 px of the text is past the right edge",
+      "limit": "all of it in view",
+      "source": "WCAG 2.2, 1.4.12 https://www.w3.org/WAI/WCAG22/Understanding/text-spacing",
+      "fix": "Let the text wrap: remove white-space: nowrap or the fixed width.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "span:nth-of-type(2) > span:nth-of-type(2) > span:nth-of-type(2)",
+          "html": "<span class=\"truncate text-label-12 text-gray-900\"></span>",
+          "text": "churn.vercel.app",
+          "rect": {
+            "x": 401,
+            "y": 2387.5,
+            "w": 96.328125,
+            "h": 16
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "new-window-1j5eu",
+      "rule": "new-window",
+      "title": "A link opens a new window without saying so",
+      "weight": "look",
+      "who": "people who listen to the page, anyone who uses Back",
+      "by": [
+        "flow"
+      ],
+      "measured": "target=\"_blank\", and the words do not say so",
+      "limit": "said before it happens",
+      "source": "WCAG 2.2, 3.2.5 (AAA) https://www.w3.org/WAI/WCAG22/Understanding/change-on-request",
+      "fix": "Add “(opens in a new tab)” to the link, or drop target=\"_blank\".",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div:nth-of-type(4) > ul > li:nth-of-type(4) > a",
+          "html": "<a href=\"https://skills.sh\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-colo…",
+          "text": "Agent Skills",
+          "rect": {
+            "x": 649.984375,
+            "y": 7235.75,
+            "w": 80.0625,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(4) > ul > li:nth-of-type(6) > a",
+          "html": "<a href=\"https://v0.app\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" style=\"font-family:var(--font-mono);font-feature-settings:tnum\" data-zone=\"null\" class=\"cursor…",
+          "text": "v0",
+          "rect": {
+            "x": 649.984375,
+            "y": 7291.75,
+            "w": 20.8125,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(5) > ul > li:nth-of-type(1) > a",
+          "html": "<a href=\"https://eve.dev/\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-color…",
+          "text": "eve New",
+          "rect": {
+            "x": 859.328125,
+            "y": 7151.75,
+            "w": 72.359375,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(6) > ul > li:nth-of-type(6) > a",
+          "html": "<a href=\"https://streamdown.ai\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-…",
+          "text": "Streamdown",
+          "rect": {
+            "x": 1068.65625,
+            "y": 7291.75,
+            "w": 85.734375,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(8) > ul > li:nth-of-type(7) > a",
+          "html": "<a href=\"https://community.vercel.com\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds…",
+          "text": "Community",
+          "rect": {
+            "x": 231.328125,
+            "y": 7639.75,
+            "w": 77.5,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(8) > ul > li:nth-of-type(8) > a",
+          "html": "<a href=\"https://is-agentic.com\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus…",
+          "text": "Is Agentic",
+          "rect": {
+            "x": 231.328125,
+            "y": 7667.75,
+            "w": 67.171875,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(11) > ul > li:nth-of-type(7) > a",
+          "html": "<a href=\"https://security.vercel.com\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-…",
+          "text": "Trust Center",
+          "rect": {
+            "x": 859.328125,
+            "y": 7639.75,
+            "w": 83.125,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(11) > ul > li:nth-of-type(8) > a",
+          "html": "<a href=\"https://www.vercel-status.com\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--d…",
+          "text": "Status",
+          "rect": {
+            "x": 859.328125,
+            "y": 7667.75,
+            "w": 45.59375,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(1) > a",
+          "html": "<a href=\"https://github.com/vercel\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-fo…",
+          "text": "GitHub",
+          "rect": {
+            "x": 1068.65625,
+            "y": 7471.75,
+            "w": 47.796875,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(2) > a",
+          "html": "<a href=\"https://x.com/vercel\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-c…",
+          "text": "X",
+          "rect": {
+            "x": 1068.65625,
+            "y": 7499.75,
+            "w": 12.484375,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(3) > a",
+          "html": "<a href=\"https://linkedin.com/company/vercel\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[v…",
+          "text": "LinkedIn",
+          "rect": {
+            "x": 1068.65625,
+            "y": 7527.75,
+            "w": 58.296875,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(4) > a",
+          "html": "<a href=\"https://youtube.com/@VercelHQ\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--d…",
+          "text": "YouTube",
+          "rect": {
+            "x": 1068.65625,
+            "y": 7555.75,
+            "w": 56.8125,
+            "h": 24
+          }
+        },
+        {
+          "selector": "div:nth-of-type(12) > ul > li:nth-of-type(5) > a",
+          "html": "<a href=\"https://www.instagram.com/vercel/\" rel=\"noopener\" target=\"_blank\" data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-[var…",
+          "text": "Instagram",
+          "rect": {
+            "x": 1068.65625,
+            "y": 7583.75,
+            "w": 68.671875,
+            "h": 24
+          }
+        },
+        {
+          "selector": "footer > div > a",
+          "html": "<a href=\"https://www.vercel-status.com\" rel=\"noopener\" target=\"_blank\" data-no-border=\"false\" data-terminal-core=\"true\" data-testid=\"footer/status\" data-zone=\"null\" class=\"cursor-pointer focus-visible:outline-2 outline-…",
+          "text": "Loading status…",
+          "rect": {
+            "x": 4,
+            "y": 7837.75,
+            "w": 184.8125,
+            "h": 34
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "text-tiny-1iuks",
+      "rule": "text-tiny",
+      "title": "Very small text",
+      "weight": "look",
+      "who": "people with low vision, anyone in sunlight",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "11 px",
+      "limit": "12 px",
+      "source": "Our own limit, not a standard: 12 px",
+      "fix": "Set this text to 12 px or more.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "li:nth-of-type(3) > div > div > span",
+          "html": "<span class=\"min-w-0 relative inline-flex items-center [gap:inherit]\" data-slot=\"badge-label\"></span>",
+          "text": "Enterprise",
+          "rect": {
+            "x": 834.796875,
+            "y": 5316.78125,
+            "w": 54.734375,
+            "h": 20
+          }
+        },
+        {
+          "selector": "li:nth-of-type(4) > div > div > span",
+          "html": "<span class=\"min-w-0 relative inline-flex items-center [gap:inherit]\" data-slot=\"badge-label\"></span>",
+          "text": "Enterprise",
+          "rect": {
+            "x": 864.921875,
+            "y": 5452.78125,
+            "w": 54.734375,
+            "h": 20
+          }
+        },
+        {
+          "selector": "div:nth-of-type(1) > ul > li:nth-of-type(7) > a > span",
+          "html": "<span class=\"inline-flex shrink-0 items-center justify-center rounded-full whitespace-nowrap py-0.5 font-medium capitalize tabular-nums forced-colors:geist-contrast-edge forced-colors:focus-visible:geist-contrast-focus …",
+          "text": "",
+          "rect": {
+            "x": 52.5,
+            "y": 7321.75,
+            "w": 39.859375,
+            "h": 20
+          }
+        },
+        {
+          "selector": "nav > div > div:nth-of-type(2) > ul > li:nth-of-type(2) > a > span",
+          "html": "<span class=\"inline-flex shrink-0 items-center justify-center rounded-full whitespace-nowrap py-0.5 font-medium capitalize tabular-nums forced-colors:geist-contrast-edge forced-colors:focus-visible:geist-contrast-focus …",
+          "text": "",
+          "rect": {
+            "x": 296.75,
+            "y": 7181.75,
+            "w": 39.859375,
+            "h": 20
+          }
+        },
+        {
+          "selector": "div:nth-of-type(5) > ul > li:nth-of-type(1) > a > span",
+          "html": "<span class=\"inline-flex shrink-0 items-center justify-center rounded-full whitespace-nowrap py-0.5 font-medium capitalize tabular-nums forced-colors:geist-contrast-edge forced-colors:focus-visible:geist-contrast-focus …",
+          "text": "",
+          "rect": {
+            "x": 889.828125,
+            "y": 7153.75,
+            "w": 39.859375,
+            "h": 20
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "colour-near-0qmmr",
+      "rule": "colour-near",
+      "title": "Two colours nobody can tell apart",
+      "weight": "look",
+      "who": "everyone",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "background #fafafa (6×) and #ffffff (23×), difference 1",
+      "limit": "a difference of 2 or more",
+      "source": "Our own limit, not a standard: CIEDE2000 below 2",
+      "fix": "Use #ffffff in both places.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "html",
+          "html": "<html class=\"_3qk7PG_className nb-jMq_className _3qk7PG_variable nb-jMq_variable light-theme\" lang=\"en\" data-user-display=\"logged-out\" style=\"color-scheme: light; background-color: rgb(250, 250, 250);\"></html>",
+          "text": "Skip to content Products Resources Enterprise Pricing Get a Demo Log In Sign Up Ship fast…",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 1280,
+            "h": 7911.75
+          }
+        },
+        {
+          "selector": "section:nth-of-type(8) > div > div > div > a",
+          "html": "<a role=\"link\" href=\"/docs/security/secure-team-access#secure-team-access\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-zone=\"d180d7\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline …",
+          "text": "Read about secure team access",
+          "rect": {
+            "x": 122,
+            "y": 5258.78125,
+            "w": 245.4375,
+            "h": 36
+          },
+          "value": "background #ededed (1×) and #e6e6e6 (1×), difference 1.5"
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "same-words-1qpgx",
+      "rule": "same-words",
+      "title": "The same words lead to different places",
+      "weight": "look",
+      "who": "people who listen to the page, anyone scanning",
+      "by": [
+        "flow"
+      ],
+      "measured": "2 links read “eve new” and go to 2 addresses",
+      "limit": "one name for one place",
+      "source": "WCAG 2.2, 2.4.4 https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context",
+      "fix": "Add what each one is about to its words.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "div:nth-of-type(1) > ul > li:nth-of-type(7) > a",
+          "html": "<a data-cdp-track=\"{&quot;event&quot;:&quot;footer_link_clicked&quot;}\" data-zone=\"same\" class=\"cursor-pointer focus-visible:outline-2 outline-[var(--ds-focus-color)] outline-offset-4 text-gray-900 transition-colors dur…",
+          "text": "eve New",
+          "rect": {
+            "x": 22,
+            "y": 7319.75,
+            "w": 72.359375,
+            "h": 24
+          }
+        }
+      ],
+      "opinions": []
+    },
+    {
+      "id": "type-count-0fqv8",
+      "rule": "type-count",
+      "title": "Many different text sizes",
+      "weight": "look",
+      "who": "everyone",
+      "by": [
+        "aesthetic"
+      ],
+      "measured": "10 sizes: 14 px (127), 16 px (42), 13 px (24), 20 px (23), 12 px (14), 56 px (8), 18 px (6), 11 px (5), 64 px (1), 29.5 px (1)",
+      "limit": "8 sizes",
+      "source": "Our own limit, not a standard",
+      "fix": "Start with the sizes used least: 11 px, 64 px, 29.5 px.",
+      "effort": "medium",
+      "places": [
+        {
+          "selector": "div > div > div > span:nth-of-type(4)",
+          "html": "<span class=\"absolute font-bold leading-none tracking-[-0.01em] whitespace-nowrap text-background-100\" style=\"font-size:4.878048780487805cqw;left:2.1341463414634148cqw;te…\"></span>",
+          "text": "Dashboard",
+          "rect": {
+            "x": 991.40625,
+            "y": 2786.8125,
+            "w": 154.03125,
+            "h": 29.46875
+          }
+        }
+      ],
+      "opinions": []
+    }
+  ],
+  "objected": [
+    {
+      "id": "focus-unseen-0jncy",
+      "rule": "focus-unseen",
+      "title": "Focus that cannot be seen",
+      "weight": "slows",
+      "who": "people who use the keyboard",
+      "by": [
+        "accessibility"
+      ],
+      "measured": "nothing in its style changes when it takes focus",
+      "limit": "a change you can see",
+      "source": "WCAG 2.2, 2.4.7 https://www.w3.org/WAI/WCAG22/Understanding/focus-visible",
+      "fix": "Add :focus-visible { outline: 3px solid; outline-offset: 2px } and do not remove outlines.",
+      "effort": "small",
+      "places": [
+        {
+          "selector": "nav > div > button:nth-of-type(1)",
+          "html": "<button type=\"button\" class=\"group flex cursor-pointer items-center border-none bg-transparent text-copy-14 text-gray-900 outline-none data-[highlighted]:text-gray-1000 data-[open]:text-gray-1000\" data-nav-id=\"products\"…",
+          "text": "Products",
+          "rect": {
+            "x": 65,
+            "y": 16,
+            "w": 94.328125,
+            "h": 32
+          }
+        },
+        {
+          "selector": "div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(1)",
+          "html": "<a role=\"link\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-cdp-track=\"{&quot;event&quot;:&quot;header_get_a_demo_clicked&quot;}\" data-zone=\"same\" class=\"outline-none m-0 p-0 border-0 align-baseline …",
+          "text": "Get a Demo",
+          "rect": {
+            "x": 992.3125,
+            "y": 16,
+            "w": 100.59375,
+            "h": 32
+          }
+        },
+        {
+          "selector": "div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > a:nth-of-type(2)",
+          "html": "<a role=\"link\" href=\"/login\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-cdp-track=\"{&quot;event&quot;:&quot;header_login_clicked&quot;}\" data-zone=\"2d9dc9\" class=\"outline-none m-0 p-0 border-0 alig…",
+          "text": "Log In",
+          "rect": {
+            "x": 1104.90625,
+            "y": 16,
+            "w": 63.9375,
+            "h": 32
+          }
+        },
+        {
+          "selector": "div:nth-of-type(1) > a:nth-of-type(3)",
+          "html": "<a role=\"link\" href=\"/signup\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-cdp-track=\"{&quot;event&quot;:&quot;header_signup_clicked&quot;}\" data-zone=\"2d9dc9\" class=\"outline-none m-0 p-0 border-0 al…",
+          "text": "Sign Up",
+          "rect": {
+            "x": 1180.84375,
+            "y": 16,
+            "w": 75.15625,
+            "h": 32
+          }
+        },
+        {
+          "selector": "div:nth-of-type(2) > div:nth-of-type(1) > a",
+          "html": "<a role=\"link\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-zone=\"same\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/trigger relative cursor-pointer select-none transform tr…",
+          "text": "Book a demo",
+          "rect": {
+            "x": 24,
+            "y": 453.984375,
+            "w": 134,
+            "h": 40
+          }
+        },
+        {
+          "selector": "div:nth-of-type(2) > div:nth-of-type(2) > a",
+          "html": "<a role=\"link\" href=\"/docs/security\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-zone=\"d180d7\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline group/trigger relative cursor-pointer …",
+          "text": "Read the docs",
+          "rect": {
+            "x": 174,
+            "y": 453.984375,
+            "w": 143.390625,
+            "h": 40
+          }
+        },
+        {
+          "selector": "section:nth-of-type(8) > div > div > div > a",
+          "html": "<a role=\"link\" href=\"/docs/security/secure-team-access#secure-team-access\" type=\"submit\" tabindex=\"0\" data-react-aria-pressable=\"true\" data-zone=\"d180d7\" class=\"outline-none m-0 p-0 border-0 align-baseline no-underline …",
+          "text": "Read about secure team access",
+          "rect": {
+            "x": 122,
+            "y": 5258.78125,
+            "w": 245.4375,
+            "h": 36
+          }
+        },
+        {
+          "selector": "#_S_1_-accordion > details:nth-of-type(1) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "01 Is Vercel TISAX Compliant?",
+          "rect": {
+            "x": 547.328125,
+            "y": 6063.78125,
+            "w": 708.65625,
+            "h": 68
+          }
+        },
+        {
+          "selector": "#_S_1_-accordion > details:nth-of-type(2) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "02 Is Vercel certified under the Data Privacy Framework (DPF)?",
+          "rect": {
+            "x": 547.328125,
+            "y": 6277.75,
+            "w": 708.65625,
+            "h": 68
+          }
+        },
+        {
+          "selector": "#_S_1_-accordion > details:nth-of-type(3) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "03 Can I protect my deployments?",
+          "rect": {
+            "x": 547.328125,
+            "y": 6345.75,
+            "w": 708.65625,
+            "h": 68
+          }
+        },
+        {
+          "selector": "#_S_1_-accordion > details:nth-of-type(4) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "04 Does Vercel encrypt data?",
+          "rect": {
+            "x": 547.328125,
+            "y": 6413.75,
+            "w": 708.65625,
+            "h": 68
+          }
+        },
+        {
+          "selector": "#_S_1_-accordion > details:nth-of-type(5) > summary",
+          "html": "<summary class=\"grid w-full grid-cols-1 @md:grid-cols-[var(--faq-gutter,max(0px,calc(2rem-0.75rem-2ch)))_minmax(0,1fr)] @lg:grid-cols-[var(--faq-gutter,max(0px,calc((100%-9rem)/7-0.75rem-2ch)))_minmax(0,1fr)] cursor-poi…",
+          "text": "05 Does Vercel backup the data on its platform?",
+          "rect": {
+            "x": 547.328125,
+            "y": 6481.75,
+            "w": 708.65625,
+            "h": 68
+          }
+        }
+      ],
+      "opinions": [
+        {
+          "by": "persona",
+          "verdict": "objects",
+          "how": "pressed Tab and compared pictures",
+          "measured": "the picture changes (and 11 more)"
+        }
+      ]
+    }
+  ],
+  "unjudged": [
+    {
+      "by": "aesthetic",
+      "what": "Whether it looks good",
+      "why": "That is taste. This reviewer reports counts and outliers."
+    },
+    {
+      "by": "flow",
+      "what": "What happens after a click",
+      "why": "Nothing was clicked or typed, and no form was sent, because that could change something on the site."
+    },
+    {
+      "by": "flow",
+      "what": "Links to other pages",
+      "why": "They are not opened. Only links inside this page are followed."
+    },
+    {
+      "by": "accessibility",
+      "what": "Whether descriptions and labels are true",
+      "why": "It can tell that alt text exists and is not a file name. To ask whether it fits, run it with --model."
+    },
+    {
+      "by": "persona",
+      "what": "What buttons and menus open: dialogs, mouse menus, messages",
+      "why": "Nothing is pressed unless you ask. Run it with --interact."
+    }
+  ],
+  "looked": {
+    "aesthetic": [
+      "text sizes and families, colours closer than the eye can tell, gaps and edges between neighbours, line length and line height"
+    ],
+    "flow": [
+      "the main action (“Book a demo”), 133 controls, links on this page, form labels and types"
+    ],
+    "accessibility": [
+      "contrast of 241 pieces of text, 5 of them from pixels",
+      "names, headings, landmarks, language, tables, lists, and the focus style of 120 controls"
+    ],
+    "persona": [
+      "colour as the only difference, and words that point by colour or place",
+      "400% zoom (320 × 256 px)",
+      "wider letter, word and line spacing",
+      "size and distance of targets on a 375 px phone",
+      "what still moves after asking for less motion",
+      "the pixels behind 236 pieces of text",
+      "125 real presses of Tab, all the way round",
+      "“Book a demo” after 10 presses"
+    ]
+  }
+}
