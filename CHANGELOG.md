@@ -8,6 +8,10 @@ The project starts again as critwall (1.0.0, not released yet). The idea is the 
 
 ### Added
 
+- A new website: the studio of the film, live. A page hangs on cables and comes apart while you scroll, and each reviewer goes over it with its own instrument. With reduced motion or without a graphics card it shows pictures instead. It has the film, a guide for running critwall on your own computer, the setup for coding agents, and every check and option.
+- `npx github:Keerthivasan-Venkitajalam/critwall#run`: the finished tool on a branch of its own. It takes about ten seconds. The full repository, with its films, took more than four minutes.
+- `critwall connect` writes a setup that goes through `npx` when critwall itself was started that way.
+- The example pages of the rowing club have a night look. Their faults are the same.
 - Nothing is measured while it is still fading in. The page is scrolled through once and every movement that ends comes to its end first. Before, a grey of about 5:1 was read as 1.93:1 halfway through a fade.
 - One fault in many places is one finding with all its places. A calendar with 671 unlabelled days was 671 findings. Tooltips that wait for the mouse are not reported at all.
 - Links that share their words are counted as links, not as addresses.

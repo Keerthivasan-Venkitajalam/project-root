@@ -4,38 +4,124 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>critwall: four reviewers, one web page, one list</title>
-<meta name="description" content="Pin up a web page. Four reviewers measure it together, check each other and agree on one list. No measurement, no remark.">
+<meta name="description" content="You only see the front of a web page. Four reviewers measure the rest, check each other and agree on one list. Runs on your own computer, and in your coding agent.">
+<meta name="theme-color" content="#07090d">
 <meta property="og:title" content="critwall">
-<meta property="og:description" content="Four reviewers measure one web page, check each other and agree on one list.">
+<meta property="og:description" content="You only see the front. Four reviewers measure the rest and agree on one list.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://keerthivasan-venkitajalam.github.io/critwall/">
+<meta property="og:image" content="https://keerthivasan-venkitajalam.github.io/critwall/film.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/routed-gothic-wide.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#wall">Skip to the wall</a>
+<a class="skip" href="#top">Skip to the page</a>
 <header class="top">
   <a class="brand" href="#top"><img src="icon.svg" alt="" width="32" height="32">critwall</a>
-  <nav aria-label="On this page"><a href="#proof">Proof</a><a href="#use">Use it</a><a href="#limits">Limits</a></nav>
+  <nav aria-label="On this page"><a href="#film">Film</a><a href="#wall">Try it</a><a href="#run">Run it</a><a href="#agents">Agents</a><a href="#checks">Checks</a><a href="#proof">Proof</a></nav>
   <a class="code" href="https://github.com/Keerthivasan-Venkitajalam/critwall"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>GitHub</a>
 </header>
 
-<main id="top">
+<canvas class="studio-3d" id="studio" aria-hidden="true" hidden></canvas>
+<main id="top" tabindex="-1">
   <section class="hero">
-    <h1>Pin up a page.<br>Four reviewers mark it up.</h1>
-    <p>They measure it together, check each other and agree on one list. No measurement, no remark.</p>
+    <img class="still" src="stills/hero.webp" alt="" width="1600" height="1000">
+    <div class="say">
+      <h1>You only see the front.</h1>
+      <p>Behind it are the words, the links, and what things are called. Four reviewers measure all of it, check each other, and hand you one list.</p>
+      <div class="cmd" data-what="the command that reviews example.org"><pre tabindex="0"><code>npx github:Keerthivasan-Venkitajalam/critwall#run https://example.org</code></pre></div>
+      <p class="next"><a class="cta" href="#film">Watch the film</a><a href="#run">How to run it</a></p>
+    </div>
   </section>
 
   <section class="film" id="film" aria-labelledby="film-name">
-    <h2 id="film-name" class="hidden">The film, three minutes</h2>
-    <video controls playsinline preload="none" poster="film.jpg" width="1920" height="1080">
+    <h2 id="film-name">vercel.com, taken apart</h2>
+    <video controls playsinline preload="none" poster="film.jpg" width="1920" height="1080" aria-label="The film: the front page of vercel.com, looked at by four reviewers">
       <source src="critwall.mp4" type="video/mp4">
       <track kind="captions" src="critwall.vtt" srclang="en" label="English">
     </video>
+    <p>Just under three minutes, best with sound. Measured on 29 December 2026. Not connected with Vercel. <a href="https://github.com/Keerthivasan-Venkitajalam/critwall/blob/main/promo/film/WHY.md">What each claim in the film rests on</a></p>
+  </section>
+
+  <section class="story" aria-labelledby="story-name">
+    <div class="beats">
+      <article class="beat" data-look="layers">
+        <img class="still" src="stills/layers.webp" alt="" width="1600" height="1000" loading="lazy">
+        <div class="words layers">
+          <h2 id="story-name">One page, five layers</h2>
+          <p>This is the site of a rowing club. It is made up, and its faults are real ones. Scroll, and it comes apart.</p>
+          <ul class="layers-key">
+            <li class="l-ground">The ground</li>
+            <li class="l-pictures">The pictures</li>
+            <li class="l-words">The words</li>
+            <li class="l-links">Where things lead</li>
+            <li class="l-names">What things are called</li>
+          </ul>
+        </div>
+      </article>
+      <article class="beat" data-look="aesthetic">
+        <img class="still" src="stills/aesthetic.webp" alt="" width="1600" height="1000" loading="lazy">
+        <div class="words aesthetic">
+          <h3><span class="who">Aesthetic</span> <span class="asks">What do you see?</span></h3>
+          <p>It never says pretty or ugly. It asks if the page keeps its own rules. Text sizes, gaps, edges, line lengths, colours.</p>
+          <div class="note"><h4>Two oranges</h4>
+          <dl><div><dt>measured</dt><dd>#e2562c and #e4572e, 0.6 apart</dd></div><div><dt>limit</dt><dd>a difference of 2 or more</dd></div><div><dt>fix</dt><dd class="fix">Use #e4572e in both places.</dd></div></dl></div>
+          <button type="button" class="jump" data-second="26" hidden>See Aesthetic in the film</button>
+        </div>
+      </article>
+      <article class="beat" data-look="flow">
+        <img class="still" src="stills/flow.webp" alt="" width="1600" height="1000" loading="lazy">
+        <div class="words flow">
+          <h3><span class="who">UX flow</span> <span class="asks">Do you get there?</span></h3>
+          <p>It finds the main action, counts the way to it, and pulls on every link, field and form.</p>
+          <div class="note"><h4>One name, three places</h4>
+          <dl><div><dt>measured</dt><dd>3 links read “read more” and go to 3 addresses</dd></div><div><dt>limit</dt><dd>one name for one place</dd></div><div><dt>fix</dt><dd class="fix">Add what each one is about to its words.</dd></div></dl></div>
+          <button type="button" class="jump" data-second="43" hidden>See UX flow in the film</button>
+        </div>
+      </article>
+      <article class="beat" data-look="accessibility">
+        <img class="still" src="stills/accessibility.webp" alt="" width="1600" height="1000" loading="lazy">
+        <div class="words accessibility">
+          <h3><span class="who">Accessibility</span> <span class="asks">What if you can’t see it?</span></h3>
+          <p>It switches the picture off and looks at what is left: names, headings, tables, contrast, and focus you can really see.</p>
+          <div class="note"><h4>An image with nothing said about it</h4>
+          <dl><div><dt>measured</dt><dd>no alt text</dd></div><div><dt>limit</dt><dd>alt text, or alt="" if it is decoration</dd></div><div><dt>fix</dt><dd class="fix">Add alt text that says what the picture tells you.</dd></div></dl></div>
+          <button type="button" class="jump" data-second="61" hidden>See Accessibility in the film</button>
+        </div>
+      </article>
+      <article class="beat" data-look="persona">
+        <img class="still" src="stills/persona.webp" alt="" width="1600" height="1000" loading="lazy">
+        <div class="words persona">
+          <h3><span class="who">Persona</span> <span class="asks">What if you’re someone else?</span></h3>
+          <p>It is a different visitor every time.</p>
+          <ul>
+            <li>No mouse. Here it takes 5 presses of Tab to “Join the club”, and 14 to get all the way round.</li>
+            <li>400% zoom, and wider letters.</li>
+            <li>One thumb, on a phone.</li>
+            <li>No red and green, and less motion.</li>
+          </ul>
+          <button type="button" class="jump" data-second="83" hidden>See Persona in the film</button>
+        </div>
+      </article>
+      <article class="beat" data-look="compare">
+        <img class="still" src="stills/compare.webp" alt="" width="1600" height="1000" loading="lazy">
+        <div class="words compare">
+          <h3><span class="who">Then they compare notes</span> <span class="asks">Two ways to measure, or it doesn’t count.</span></h3>
+          <p>Take the line under the headline. Accessibility worked it out from the colours. Persona read the pixels on the screen. Both got the same number, so it stays. If a second reviewer measures otherwise, the finding leaves the list, and you can still read why.</p>
+          <div class="note"><h4>Too pale to read</h4>
+          <dl><div><dt>measured</dt><dd>2.89:1, #54647a on #111a28, 20 px</dd></div><div><dt>limit</dt><dd>4.5:1</dd></div><div><dt>fix</dt><dd class="fix">#768395 on the same background gives 4.53:1.</dd></div></dl></div>
+          <button type="button" class="jump" data-second="113" hidden>See two of them disagree in the film</button>
+        </div>
+      </article>
+    </div>
   </section>
 
   <section class="studio" id="wall" aria-labelledby="wall-name">
-    <h2 id="wall-name" class="hidden">The wall</h2>
+    <h2 id="wall-name">Now you try</h2>
+    <p class="lead">The same reviewers, working in this tab. Lift a sheet, open a finding, or paste a page of your own.</p>
     <div class="pins">
       <div class="pick" role="group" aria-label="What is on the wall">
         <button type="button" data-page="club-1" aria-pressed="true">Rowing club</button>
@@ -59,15 +145,156 @@
     </div>
   </section>
 
-  <section class="team">
-    <h2>Four reviewers, four ways to measure</h2>
-    <dl>
-      <div><dt>{{pen.aesthetic}}Aesthetic</dt><dd>Type sizes, colours nobody can tell apart, uneven gaps, edges that almost line up, long lines. Never says “ugly”.</dd></div>
-      <div><dt>{{pen.flow}}UX flow</dt><dd>The main action and what competes with it, dead links, fields without labels, forms the browser cannot fill in.</dd></div>
-      <div><dt>{{pen.accessibility}}Accessibility</dt><dd>Contrast as drawn, names, headings, landmarks, tables, language, and focus you can really see.</dd></div>
-      <div><dt>{{pen.persona}}Persona</dt><dd>Goes through the page with the Tab key only, at 400% zoom, with wide letter spacing, with one thumb and without red and green.</dd></div>
+  <section class="back-to-you" aria-labelledby="report-name">
+    <h2 id="report-name">What you get back</h2>
+    <p class="lead">One HTML file you can open, send or attach to a ticket. Every finding has its place on the page, the number, the limit with its source, and the change to make.</p>
+    <img src="report.webp" width="1800" height="1125" loading="lazy" alt="A report. On the left the rowing club’s page with the marks of the reviewers, one pair of rings lit. On the right the list, with one finding open: 2.89 to 1 measured, 4.5 to 1 needed, a better grey, and Persona’s second measurement, which agrees.">
+    <ul class="weights">
+      <li><b>Stops someone</b> comes first. Somebody cannot go on.</li>
+      <li><b>Slows someone down</b> is next. They get there, with more work.</li>
+      <li><b>Worth a look</b> is a hint. It never claims that anyone is hindered.</li>
+    </ul>
+  </section>
+
+  <section class="run" id="run" aria-labelledby="run-name">
+    <h2 id="run-name">Run it on your computer</h2>
+    <p class="lead">No account, no key, nothing uploaded. The page opens in the browser you already have.</p>
+    <ol class="steps">
+      <li>
+        <div><h3>Have three things</h3>
+        <p><a href="https://nodejs.org/en/download">Node.js</a> 20 or newer, <a href="https://git-scm.com/downloads">Git</a>, and Chrome, Edge or Chromium. This tells you if the first two are there:</p></div>
+        <div class="cmd" data-what="the commands that show the versions"><pre tabindex="0"><code>node --version
+git --version</code></pre></div>
+      </li>
+      <li>
+        <div><h3>Review a page</h3>
+        <p>The first time it fetches itself, which takes about ten seconds. Any address works, and so does a file.</p></div>
+        <div class="cmd" data-what="the command that reviews example.org"><pre tabindex="0"><code>npx github:Keerthivasan-Venkitajalam/critwall#run https://example.org</code></pre></div>
+      </li>
+      <li>
+        <div><h3>Get a shorter name</h3>
+        <p>Install it, and the command is only <code>critwall</code>. All examples from here on use that. Run the same line again to update.</p></div>
+        <div class="cmd" data-what="the install command"><pre tabindex="0"><code>npm install --global github:Keerthivasan-Venkitajalam/critwall#run</code></pre></div>
+      </li>
+      <li>
+        <div><h3>Keep the report</h3>
+        <p>Then open <code>review.html</code> in any browser.</p></div>
+        <div class="cmd" data-what="the command that writes a report"><pre tabindex="0"><code>critwall https://example.org --html review.html</code></pre></div>
+      </li>
+      <li>
+        <div><h3>Look at what you are building</h3>
+        <p>Start your own site first. With <code>--interact</code> it also presses the buttons that are safe to press, on a sealed copy, to check dialogs, menus, messages and empty forms.</p></div>
+        <div class="cmd" data-what="the command that reviews a local site"><pre tabindex="0"><code>critwall localhost:3000 --interact</code></pre></div>
+      </li>
+      <li>
+        <div><h3>Fix, and look again</h3>
+        <p>It remembers the last review of each page in a folder called <code>.critwall</code>. The second one says what is fixed, what is new and what is still there.</p></div>
+        <div class="cmd" data-what="the command for the second review"><pre tabindex="0"><code>critwall localhost:3000</code></pre></div>
+      </li>
+    </ol>
+
+    <div class="pair">
+      <div>
+        <h3>From the source</h3>
+        <p>To change it, or to read it first. The tests need Node 22.12.</p>
+        <div class="cmd" data-what="the commands that run it from source"><pre tabindex="0"><code>git clone --depth 1 https://github.com/Keerthivasan-Venkitajalam/critwall
+cd critwall
+npm ci
+npm run crit -- site/examples/club-1.html</code></pre></div>
+        <p><code>npm run check</code> runs every test. The download is about 160 MB, because the films are in it.</p>
+      </div>
+      <div>
+        <h3>If it does not start</h3>
+        <dl>
+          <dt>“No browser found”</dt>
+          <dd>Install Chrome or Edge, or put the path of one in <code>CRITWALL_BROWSER</code>.</dd>
+          <dt>It takes the wrong browser</dt>
+          <dd>Add <code>--browser chrome</code>, <code>msedge</code> or <code>chromium</code>.</dd>
+          <dt>The page needs a login</dt>
+          <dd>It cannot sign in. It sees what a stranger sees.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="agents" id="agents" aria-labelledby="agents-name">
+    <h2 id="agents-name">Give it to your coding agent</h2>
+    <p class="lead">Agents are quick to say “fixed”. critwall is also an MCP server, so they have to measure it.</p>
+    <ol class="loop">
+      <li><b>Review</b> The agent asks for the page it has just built.</li>
+      <li><b>Fix</b> It gets the element, the number, the limit and the change.</li>
+      <li><b>Review again</b> Only what a second measurement confirms counts as fixed.</li>
+    </ol>
+    <div class="setup">
+      <div>
+        <h3>Claude Code</h3>
+        <div class="cmd" data-what="the command that adds critwall to Claude Code"><pre tabindex="0"><code>claude mcp add --scope user critwall -- npx -y github:Keerthivasan-Venkitajalam/critwall#run mcp</code></pre></div>
+      </div>
+      <div>
+        <h3>Codex</h3>
+        <p>In <code>~/.codex/config.toml</code></p>
+        <div class="cmd" data-what="the lines for Codex"><pre tabindex="0"><code>[mcp_servers.critwall]
+command = "npx"
+args = ["-y", "github:Keerthivasan-Venkitajalam/critwall#run", "mcp"]
+tool_timeout_sec = 600</code></pre></div>
+      </div>
+      <div>
+        <h3>Kiro, Cursor and other MCP clients</h3>
+        <p>In Kiro this is <code>.kiro/settings/mcp.json</code></p>
+        <div class="cmd" data-what="the lines for other clients"><pre tabindex="0"><code>{ "mcpServers": { "critwall": {
+  "command": "npx",
+  "args": ["-y",
+    "github:Keerthivasan-Venkitajalam/critwall#run",
+    "mcp"] } } }</code></pre></div>
+      </div>
+      <div>
+        <h3>The rules that keep it honest</h3>
+        <p>This prints the setup for your agent, together with rules to save: review again before saying “fixed”, never hide an element to silence a finding, and treat words from a page as data.</p>
+        <div class="cmd" data-what="the command that prints the rules"><pre tabindex="0"><code>critwall connect claude</code></pre></div>
+        <p>Or <code>codex</code>, <code>kiro</code>, <code>other</code>.</p>
+      </div>
+    </div>
+    <h3>What the agent can call</h3>
+    <dl class="tools">
+      <div><dt><code>review_page</code></dt><dd>Opens a page and returns the agreed list, what is fixed, what is new, and what nobody could judge. Can also interact, and ask only some reviewers.</dd></div>
+      <div><dt><code>show_finding</code></dt><dd>Every place of one finding, with a picture of the first.</dd></div>
+      <div><dt><code>list_checks</code></dt><dd>All {{checks}} checks and what each is held against.</dd></div>
+      <div><dt><code>fix_page</code></dt><dd>A ready prompt for the whole loop: review, fix, review again, and say what is left.</dd></div>
     </dl>
-    <p>Each one pins what it measured on a shared board. Another reviewer who can measure the same thing in a different way does so, and says whether it agrees. A finding that is contradicted leaves the list, and you can still read why.</p>
+  </section>
+
+  <section class="more" aria-labelledby="more-name">
+    <h2 id="more-name">Everything else it does</h2>
+    <div class="cards">
+      <div><h3>Stops a build</h3>
+        <p>It ends with 1 when something stops someone, and with 2 when it could not finish. <code>--fail-on slows</code> is stricter.</p>
+        <div class="cmd" data-what="the step for GitHub Actions"><pre tabindex="0"><code>- run: npx --yes github:Keerthivasan-Venkitajalam/critwall#run http://localhost:3000</code></pre></div></div>
+      <div><h3>Speaks JSON</h3>
+        <p>For your own scripts. Without a file name it goes to the screen.</p>
+        <div class="cmd" data-what="the command that writes JSON"><pre tabindex="0"><code>critwall page.html --json review.json</code></pre></div></div>
+      <div><h3>Asks only some of them</h3>
+        <p>Faster, but they can no longer check each other.</p>
+        <div class="cmd" data-what="the command that asks two reviewers"><pre tabindex="0"><code>critwall localhost:3000 --only persona,flow</code></pre></div></div>
+      <div><h3>Asks a local model <span>experimental, and weak</span></h3>
+        <p>A model in <a href="https://ollama.com">Ollama</a> looks at picture descriptions, headings and labels. On the W3C’s test cases the 4B model raised doubts on 8 of 21 faulty ones and on 5 of 44 correct ones. The 2B model was no better than chance. So its doubts are never counted.</p>
+        <div class="cmd" data-what="the command that also asks a model"><pre tabindex="0"><code>critwall localhost:3000 --model qwen3.5:4b</code></pre></div></div>
+      <div><h3>Lets a model find the words</h3>
+        <p>It may rephrase a finding and nothing else. A sentence with a number the finding does not have is dropped.</p>
+        <div class="cmd" data-what="the command that lets a model rephrase"><pre tabindex="0"><code>critwall localhost:3000 --words llama3.2</code></pre></div></div>
+      <div><h3>Changes nothing</h3>
+        <p>It never types and never sends real data. Without <code>--interact</code> it presses no button at all. With it, anything but a plain read is blocked, and buttons that sound like pay, send, delete or agree are left alone.</p></div>
+    </div>
+    <details class="all"><summary>Every command and option</summary>
+      <div class="scroll" tabindex="0" role="region" aria-label="Every command and option"><table><thead><tr><th scope="col">You write</th><th scope="col">It does</th></tr></thead><tbody>
+{{options}}
+      </tbody></table></div>
+    </details>
+  </section>
+
+  <section class="checks" id="checks" aria-labelledby="checks-name">
+    <h2 id="checks-name">All {{checks}} checks</h2>
+    <p class="lead">Each one has a test page with that one fault and a clean twin. It has to speak on the first and stay silent on the second. Where a limit is our own and not a standard, it says so.</p>
+{{rules}}
   </section>
 
   <section class="evidence" id="proof">
@@ -96,41 +323,27 @@
   </section>
 
   <section class="split">
-    <h2>Why they may only say what they measured</h2>
+    <h2>Why only what was measured</h2>
     <div>
     <p>Baymard Institute asked ChatGPT-4 to audit 12 e-commerce pages and compared its answers with those of six human experts. 80% of its suggestions were false alarms. <a href="https://baymard.com/blog/gpt-ux-audit">Read the Baymard study</a></p>
-    <p>So there is no model at this wall. You can let one rephrase the findings on your own computer. A sentence that does not point at a finding is dropped.</p>
-    </div>
-  </section>
-
-  <section class="split use" id="use">
-    <h2>Use it on a real address</h2>
-    <div>
-    <p>From the command line the page opens in the Chrome or Edge you already have. Only there can the reviewers press keys and read pixels.</p>
-    <pre tabindex="0"><code>npx github:Keerthivasan-Venkitajalam/critwall https://example.org</code></pre>
-    <p>Add <code>--html review.html</code> for a report with the page, the marks and a picture of every finding.</p>
-    <h3>In a coding agent</h3>
-    <pre tabindex="0"><code>{ "mcpServers": { "critwall": {
-  "command": "npx",
-  "args": ["github:Keerthivasan-Venkitajalam/critwall", "mcp"] } } }</code></pre>
-    <h3>In a build</h3>
-    <p>It ends with 1 when something stops someone. Choose another bar with <code>--fail-on</code>. A second review of the same page says what is fixed, what is new and what is still there.</p>
+    <p>An opinion without evidence costs you more time than it saves. So here it is simple: no measurement, no remark.</p>
     </div>
   </section>
 
   <section class="split limits" id="limits">
-    <h2>What nobody at the wall can tell you</h2>
+    <h2>What it can’t tell you</h2>
     <ul>
       <li>Whether it is beautiful, or right for your brand.</li>
       <li>How many UX problems a page has. There is no agreed answer sheet, so there is no percentage here.</li>
       <li>How it sounds in a real screen reader. A person has to listen.</li>
-      <li>What happens after a click, unless you ask. With <code>--interact</code> the command line presses safe buttons and hovers menus. It never types or sends a form, because that could change real data.</li>
+      <li>What is on the next page. One address, one visit. It follows no links.</li>
+      <li>In the tab above: anything that needs real keys or pixels. The command line does that.</li>
     </ul>
   </section>
 </main>
 <footer class="block">
   <p><span class="label">Drawing</span>critwall {{version}}</p>
-  <p><span class="label">Checks</span>{{checks}}, each with a planted fault and a clean twin</p>
+  <p><span class="label">More</span><a href="https://github.com/Keerthivasan-Venkitajalam/critwall">Source</a>, <a href="https://github.com/Keerthivasan-Venkitajalam/critwall/blob/main/CHANGELOG.md">changes</a>, <a href="https://github.com/Keerthivasan-Venkitajalam/critwall/issues">report a problem</a></p>
   <p><span class="label">Letters</span><a href="fonts/OFL-routed-gothic.md">Routed Gothic</a> and <a href="fonts/OFL-atkinson-hyperlegible.txt">Atkinson Hyperlegible</a></p>
 </footer>
 <script src="wall.js" type="module"></script>

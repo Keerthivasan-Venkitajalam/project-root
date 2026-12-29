@@ -9,7 +9,11 @@ const { version } = read('package.json');
 
 const { parts } = await (async () => {
   const r = await build({
-    stdin: { contents: "export { pen, ORDER } from './src/report/marks.ts'; export { RULE_IDS } from './src/rules.ts';", resolveDir: '.', loader: 'ts' },
+    stdin: {
+      contents: "export { pen, ORDER } from './src/report/marks.ts'; export { RULE_IDS, RULES } from './src/rules.ts'; export { HELP } from './src/help.ts';",
+      resolveDir: '.',
+      loader: 'ts',
+    },
     bundle: true,
     write: false,
     format: 'esm',
@@ -30,7 +34,33 @@ const board = [...rows]
   .sort((a, b) => place(a) - place(b))
   .map((r) => `<i class="${['both', 'ours', 'axe', 'neither'][place(r)]}"></i>`)
   .join('');
+const safe = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// Every option, from the help text of the command line. A line that starts further in continues the one before.
+const options = [];
+for (const line of parts.HELP.split('\n')) {
+  const [, name, does] = /^ {2}(\S.*?) {2,}(\S.*)$/.exec(line) ?? [];
+  if (name) options.push([name, does]);
+  else if (/^ {10,}\S/.test(line) && options.length) options.at(-1)[1] += ` ${line.trim()}`;
+}
+
+// Every check, by reviewer. The address in a source becomes a link.
+const TEAM = { aesthetic: 'Aesthetic', flow: 'UX flow', accessibility: 'Accessibility', persona: 'Persona' };
+const source = (t) => {
+  const [, words, url] = /^(.*?) (https:\S+)$/.exec(t) ?? [];
+  return url ? `<a href="${url}">${safe(words)}</a>` : safe(t);
+};
+const rules = Object.entries(TEAM)
+  .map(([by, name]) => {
+    const mine = parts.RULE_IDS.map((id) => parts.RULES[id]).filter((x) => x.by === by);
+    const row = (x) => `<li><span>${safe(x.title)}</span> <small>${source(x.source)}</small></li>`;
+    return `    <details class="all ${by}"><summary><b>${name}</b> ${mine.length} checks</summary><ul>${mine.map(row).join('')}</ul></details>`;
+  })
+  .join('\n');
+
 const facts = {
+  options: options.map(([a, b]) => `<tr><th scope="row"><code>${safe(a)}</code></th><td>${safe(b)}</td></tr>`).join('\n'),
+  rules,
   version,
   checks: parts.RULE_IDS.length,
   planted: rows.length,
@@ -58,6 +88,9 @@ const facts = {
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out);
 cpSync('site/fonts', `${out}/fonts`, { recursive: true });
+cpSync('site/sheets', `${out}/sheets`, { recursive: true, filter: (f) => !f.endsWith('.json') });
+cpSync('site/stills', `${out}/stills`, { recursive: true });
+cpSync('site/report.webp', `${out}/report.webp`);
 cpSync('site/icon.svg', `${out}/icon.svg`);
 writeFileSync(
   `${out}/index.html`,
@@ -79,7 +112,9 @@ await build({
 });
 await build({
   entryPoints: ['site/wall.ts'],
-  outfile: `${out}/wall.js`,
+  outdir: out,
+  splitting: true,
+  chunkNames: '[name]-[hash]',
   bundle: true,
   minify: true,
   format: 'esm',

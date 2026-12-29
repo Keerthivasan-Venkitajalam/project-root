@@ -2,20 +2,19 @@
 
 Pin up a web page. Four reviewers measure it together, check each other and agree on one list. No measurement, no remark.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/wall-dark.png">
-  <img src="docs/wall-light.png" alt="A rowing club’s web page with the marks of four reviewers on it: red rings, black arrows, blue dimension lines and green dashed boxes, with numbers. Next to it the list they agreed on. 3 stop someone, 6 slow someone down, 7 are worth a look.">
-</picture>
+[![A rowing club’s web page on steel cables in a dark studio, taken apart into five sheets: ground, pictures, words, where things lead, what things are called.](docs/studio.webp)](https://keerthivasan-venkitajalam.github.io/critwall/)
+
+**[The website](https://keerthivasan-venkitajalam.github.io/critwall/)** takes a page apart while you scroll, plays the film, and lets the reviewers loose on a page of yours.
 
 https://github.com/user-attachments/assets/7034d626-ec5e-401e-a57c-2bb33e99df5a
 
 The front page of vercel.com, taken apart, and what each reviewer is there for. [Full quality](promo/film/critwall.mp4), [captions](promo/film/critwall.vtt), [how it was made and what each claim rests on](promo/film/WHY.md). Not connected with Vercel.
 
 ```bash
-npx github:Keerthivasan-Venkitajalam/critwall https://example.org
+npx github:Keerthivasan-Venkitajalam/critwall#run https://example.org
 ```
 
-It uses the Chrome or Edge you already have. No key, no account, nothing uploaded.
+It uses the Chrome or Edge you already have. No key, no account, nothing uploaded. You need Node.js 20 or newer and Git. [Every step, and what to do when it does not start](https://keerthivasan-venkitajalam.github.io/critwall/#run)
 
 |                                                       |         critwall |     axe-core 4.14.1 |
 | ----------------------------------------------------- | ---------------: | ------------------: |
@@ -32,11 +31,13 @@ Both miss most of it: 86 of the 142 planted faults were found by neither. axe-co
      stops someone: people with low vision, anyone in sunlight. Seen by Accessibility and Persona.
      at        body > div:nth-of-type(1) > a:nth-of-type(1)  “Boats”
                and 3 more
-     measured  2.5:1, #98a6ad on #ffffff, 15 px
+     measured  2.52:1, #4c5b70 on #111a28, 15 px
      limit     4.5:1  (WCAG 2.2, 1.4.3)
-     fix       #6d787d on the same background gives 4.53:1.
-     confirmed Persona read the pixels behind the words: 2.5:1 (and 3 more)
+     fix       #7b8695 on the same background gives 4.72:1.
+     confirmed Persona read the pixels behind the words: 2.52:1 (and 3 more)
 ```
+
+![The report. On the left the page with the marks of the reviewers, on the right the list, with one finding open.](docs/report.webp)
 
 ## The four, and how they agree
 
@@ -54,6 +55,8 @@ What stops somebody comes first, then what slows somebody down, then what is wor
 ## Use it
 
 ```bash
+npm install --global github:Keerthivasan-Venkitajalam/critwall#run
+
 critwall https://example.org --html review.html   # the page, the marks and a picture of every finding
 critwall page.html --json review.json
 critwall localhost:3000 --only persona,flow
@@ -82,14 +85,14 @@ The small one is no better than chance. The larger one is some help, most with f
 
 **It remembers.** The last review of a page is kept in `.critwall/`, a plain file. The next one says what is fixed, what is new and what is still there. `--no-memory` turns that off.
 
-**In a coding agent**, over MCP. The tools are `review_page`, `show_finding` and `list_checks`.
+**In a coding agent**, over MCP. The tools are `review_page`, `show_finding` and `list_checks`, and the prompt `fix_page` is the whole loop. In Claude Code: `claude mcp add --scope user critwall -- npx -y github:Keerthivasan-Venkitajalam/critwall#run mcp`
 
 ```json
 {
   "mcpServers": {
     "critwall": {
       "command": "npx",
-      "args": ["github:Keerthivasan-Venkitajalam/critwall", "mcp"]
+      "args": ["-y", "github:Keerthivasan-Venkitajalam/critwall#run", "mcp"]
     }
   }
 }
@@ -122,4 +125,12 @@ There is no figure for “UX problems found”. Nobody has an agreed answer shee
 
 ## Development
 
-`npm ci`, then `npm run check`. See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and the [changelog](CHANGELOG.md). [MIT](LICENSE). Letters on the website and in reports: [Routed Gothic](site/fonts/OFL-routed-gothic.md) and [Atkinson Hyperlegible](site/fonts/OFL-atkinson-hyperlegible.txt), both under the SIL Open Font License.
+```bash
+git clone --depth 1 https://github.com/Keerthivasan-Venkitajalam/critwall   # about 160 MB, the films are in it
+cd critwall
+npm ci
+npm run crit -- site/examples/club-1.html
+npm run check                                                              # needs Node 22.12
+```
+
+The branch `run` holds the finished tool and nothing else, so that `npx` is quick. A workflow makes it from `main`. See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and the [changelog](CHANGELOG.md). [MIT](LICENSE). The studio on the website is drawn with [three.js](https://threejs.org). Letters on the website and in reports: [Routed Gothic](site/fonts/OFL-routed-gothic.md) and [Atkinson Hyperlegible](site/fonts/OFL-atkinson-hyperlegible.txt), both under the SIL Open Font License.

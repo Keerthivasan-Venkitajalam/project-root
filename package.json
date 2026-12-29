@@ -16,7 +16,7 @@
     "type": "git",
     "url": "git+https://github.com/Keerthivasan-Venkitajalam/critwall.git"
   },
-  "homepage": "https://github.com/Keerthivasan-Venkitajalam/critwall#readme",
+  "homepage": "https://keerthivasan-venkitajalam.github.io/critwall/",
   "bugs": {
     "url": "https://github.com/Keerthivasan-Venkitajalam/critwall/issues"
   },
@@ -53,9 +53,11 @@
     "@biomejs/biome": "^2.6.12",
     "@modelcontextprotocol/sdk": "^1.32.3",
     "@types/node": "^22.20.8",
+    "@types/three": "^0.188.0",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
     "esbuild": "^0.28.2",
+    "three": "^0.188.0",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2",

@@ -19,6 +19,8 @@ const TYPES: Record<string, string> = {
   '.js': 'text/javascript',
   '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2',
+  '.webp': 'image/webp',
+  '.jpg': 'image/jpeg',
   '.mp4': 'video/mp4',
   '.vtt': 'text/vtt',
 };
@@ -127,6 +129,15 @@ describe('the website', () => {
 
   it('reviews a pasted page without running it, fetching for it, or sending it', () =>
     visit(async (p, sent) => {
+      // The pictures further down come first, so that whatever is asked for after this was asked for by the pasted page.
+      await p.evaluate(() =>
+        Promise.all(
+          Array.from(document.images, (i) => {
+            i.loading = 'eager';
+            return i.complete || new Promise((done) => i.addEventListener('load', done));
+          }),
+        ),
+      );
       const before = sent.length;
       await p.click('[data-page="yours"]');
       await p.fill(
@@ -159,6 +170,18 @@ describe('the website', () => {
       what === 'dark' ? { colorScheme: 'dark' } : { reducedMotion: 'reduce' },
     ),
   );
+  it('shows pictures of the studio to someone who asked for less motion', () =>
+    visit(
+      async (p) => {
+        expect(await p.locator('#studio').isVisible()).toBe(false);
+        for (const s of await p.locator('.still').all()) {
+          await s.scrollIntoViewIfNeeded();
+          await expect.poll(() => s.evaluate((e) => (e as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+        }
+      },
+      { reducedMotion: 'reduce' },
+    ));
+
   it('asks for no file that is not there', () => expect(asked.filter((a) => a !== '/favicon.ico')).toEqual([]));
 });
 

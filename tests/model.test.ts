@@ -40,4 +40,10 @@ it('gives each agent a server to add and the same rules', () => {
     expect(said, who).toContain(RULES_FOR_AGENTS);
   }
   expect(connect('codex', '/c.mjs')).toContain('tool_timeout_sec = 600');
+  // Started by npx, it lies in a cache that is emptied one day. No agent may be sent there.
+  for (const who of CLIENTS) {
+    const said = connect(who, 'C:\\npm-cache\\_npx\\1a2b\\node_modules\\critwall\\dist\\cli.mjs');
+    expect(said, who).toContain('github:Keerthivasan-Venkitajalam/critwall#run');
+    expect(said, who).not.toContain('_npx');
+  }
 });

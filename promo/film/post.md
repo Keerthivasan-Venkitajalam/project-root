@@ -6,6 +6,6 @@ They disagree, and that's the useful part. A remark only stays if nobody can mea
 
 Pick a site you admire and try it. It runs in the Chrome or Edge you already have:
 
-npx github:Keerthivasan-Venkitajalam/critwall your-favourite-site
+npx github:Keerthivasan-Venkitajalam/critwall#run your-favourite-site
 
 https://github.com/Keerthivasan-Venkitajalam/critwall

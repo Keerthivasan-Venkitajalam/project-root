@@ -13,6 +13,7 @@ import type { Finding, ReviewerId } from '../src/types.ts';
 import club1 from './examples/club-1.html';
 import club2 from './examples/club-2.html';
 import shop from './examples/shop.html';
+import { start } from './page.ts';
 
 declare const __VERSION__: string;
 const WIDE = 1280;
@@ -154,6 +155,7 @@ form.addEventListener('submit', (e) => {
   else status.textContent = 'Paste the HTML of a page first.';
 });
 
+start();
 wire($('.studio'));
 scale(pinned, WIDE);
 new ResizeObserver(fit).observe(pinned);
