@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>critwall, the film's thumbnail</title>
+<style>
+@font-face { font-family: Draft; src: url(fonts/routed-gothic.woff2); }
+@font-face { font-family: Read; src: url(fonts/atkinson-next.woff2); font-weight: 200 800; }
+@font-face { font-family: Mono; src: url(fonts/atkinson-mono.woff2); font-weight: 200 800; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1920px; height: 1080px; overflow: hidden; position: relative; background: #04060b; color: #f1f4f8; }
+.plate { position: absolute; inset: 0; background: url(build/thumbnail-plate.png) 0 0 / 1920px 1080px; transform: translateX(60px) scale(1.04); transform-origin: 100% 40%; filter: brightness(1.16) contrast(1.06) saturate(1.12); }
+.dark { position: absolute; inset: 0; background: linear-gradient(90deg, #04060b 0 46.500%, #04060b00 50%), linear-gradient(0deg, #04060b 12%, #04060b00 34%); }
+h1 { position: absolute; left: 92px; top: 96px; font: 400 200px/.98 Draft; letter-spacing: -.012em; white-space: nowrap; }
+ul { position: absolute; left: 100px; top: 772px; display: flex; gap: 12px; padding: 0; list-style: none; }
+li { width: 118px; height: 10px; }
+footer { position: absolute; left: 100px; bottom: 74px; display: flex; align-items: center; gap: 22px; font: 500 38px/1 Mono; }
+footer img { width: 92px; height: 92px; }
+small { position: absolute; right: 48px; bottom: 34px; font: 400 21px/1 Read; color: #a7b1be; }
+b { display: block; font: 400 64px/1 Draft; margin-bottom: 10px; }
+</style>
+<div class="plate"></div><div class="dark"></div>
+<h1>You only<br>see the<br>front.</h1>
+<ul><li style="background:#4f9dff"><li style="background:#ffad33"><li style="background:#ff5545"><li style="background:#3ddc84"></ul>
+<footer><img src="../../site/icon.svg" alt=""><div><b>critwall</b>keerthivasan-venkitajalam.github.io/critwall</div></footer>
+<small>An independent review. Not connected with Vercel.</small>
